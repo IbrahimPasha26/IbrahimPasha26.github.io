@@ -86,23 +86,23 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 h-16 border-b border-ink-rule bg-paper/90 backdrop-blur-md">
+      <header className="fixed top-0 left-0 right-0 z-50 h-16 border-b border-line bg-inkbg/80 backdrop-blur-md">
         <nav
           aria-label="Primary navigation"
           className="mx-auto flex h-full max-w-site items-center justify-between gap-4 px-6"
         >
           <a
             href="#top"
-            className="flex items-center gap-2.5 text-[15px] font-medium tracking-[-0.01em] text-ink transition-opacity duration-150 hover:opacity-75"
+            className="flex items-center gap-2.5 text-[15px] font-medium tracking-[-0.01em] text-txt-primary transition-opacity duration-150 hover:opacity-80"
           >
             <span
-              className="h-2 w-2 rounded-full bg-signal shrink-0"
+              className="h-2 w-2 rounded-full bg-sem-ok shrink-0"
               aria-hidden="true"
             />
             <span>Ibrahim Pasha J</span>
           </a>
 
-          <ul className="hidden md:flex items-center gap-6">
+          <ul className="hidden md:flex items-center gap-1">
             {NAV_ITEMS.map((item) => {
               const isActive = activeId === item.id;
               return (
@@ -110,19 +110,13 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
                   <a
                     href={item.href}
                     aria-current={isActive ? "true" : undefined}
-                    className={`relative py-1 text-[14px] transition-colors duration-150 ${
+                    className={`inline-flex items-center rounded-md px-3 h-8 text-[13px] transition-colors duration-150 ${
                       isActive
-                        ? "text-ink font-medium"
-                        : "text-ink-muted hover:text-ink"
+                        ? "bg-inkbg-raised text-txt-primary font-medium"
+                        : "text-txt-muted hover:text-txt-primary"
                     }`}
                   >
                     {item.label}
-                    {isActive && (
-                      <span
-                        className="absolute inset-x-0 -bottom-0.5 h-[1.5px] bg-signal"
-                        aria-hidden="true"
-                      />
-                    )}
                   </a>
                 </li>
               );
@@ -133,21 +127,21 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
             <button
               type="button"
               onClick={onOpenCommand}
-              className="hidden sm:inline-flex items-center gap-2 rounded-md border border-ink-ruleStrong bg-paper-bright px-2.5 h-8 text-[13px] text-ink-muted transition-colors duration-150 hover:text-ink hover:bg-paper-subtle"
+              className="hidden sm:inline-flex items-center gap-2 rounded-md border border-line-strong bg-inkbg-card px-2.5 h-8 text-xs text-txt-muted transition-colors duration-150 hover:text-txt-primary hover:bg-inkbg-raised"
               aria-label="Open command menu"
             >
               <span>Search</span>
               <span className="keycap">Ctrl K</span>
             </button>
 
-            <Link href="/resume" className="btn-ink-sm whitespace-nowrap">
+            <Link href="/resume" className="btn-primary-sm whitespace-nowrap">
               Resume
             </Link>
 
             <button
               type="button"
               onClick={() => setMenuOpen((prev) => !prev)}
-              className="md:hidden inline-flex h-8 w-8 items-center justify-center rounded-md border border-ink-ruleStrong bg-paper-bright text-ink"
+              className="md:hidden inline-flex h-8 w-8 items-center justify-center rounded-md border border-line-strong bg-inkbg-card text-txt-primary"
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
@@ -172,10 +166,10 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: prefersReducedMotion ? 0.01 : 0.18, ease: BASE_EASE }}
-            className="fixed inset-0 z-40 flex flex-col justify-between bg-paper pt-24 px-6 pb-8 md:hidden"
+            transition={{ duration: prefersReducedMotion ? 0.01 : 0.14, ease: BASE_EASE }}
+            className="fixed inset-0 z-40 flex flex-col justify-between bg-inkbg pt-24 px-6 pb-8 md:hidden"
           >
-            <ul className="divide-y divide-ink-rule rule-t rule-b">
+            <ul className="border-t border-b border-line divide-y divide-line">
               {NAV_ITEMS.map((item, idx) => {
                 const isActive = activeId === item.id;
                 return (
@@ -186,13 +180,13 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
                       className="flex items-center justify-between py-4 transition-colors duration-150"
                     >
                       <span
-                        className={`font-serif text-[28px] leading-[1.1] ${
-                          isActive ? "text-signal" : "text-ink"
+                        className={`text-2xl font-medium tracking-[-0.02em] ${
+                          isActive ? "text-cobalt-soft" : "text-txt-primary"
                         }`}
                       >
                         {item.label}
                       </span>
-                      <span className="meta-label">0{idx + 1}</span>
+                      <span className="meta-mono">0{idx + 1}</span>
                     </a>
                   </li>
                 );
@@ -203,7 +197,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
               <Link
                 href="/resume"
                 onClick={() => setMenuOpen(false)}
-                className="btn-ink w-full"
+                className="btn-primary w-full"
               >
                 Open resume
               </Link>
@@ -213,7 +207,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
                   setMenuOpen(false);
                   onOpenCommand();
                 }}
-                className="btn-paper w-full"
+                className="btn-secondary w-full"
               >
                 Search portfolio
               </button>

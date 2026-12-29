@@ -11,20 +11,17 @@ export function FaqSection() {
   const prefersReducedMotion = usePrefersReducedMotion();
 
   return (
-    <section id="faq" className="scroll-mt-16 rule-t bg-paper py-24 sm:py-28 px-6">
+    <section id="faq" className="scroll-mt-20 border-t border-line bg-inkbg py-20 sm:py-24 px-6">
       <div className="mx-auto max-w-site grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
         <RevealSection className="lg:col-span-4">
-          <div className="flex items-center gap-2 mb-4">
-            <span className="h-1.5 w-1.5 rounded-full bg-signal" aria-hidden="true" />
-            <p className="meta-label">Questions</p>
-          </div>
-          <h2 className="editorial-section">Common details</h2>
-          <p className="text-[14px] leading-[22px] text-ink-muted mt-3 max-w-[300px]">
+          <p className="meta-mono mb-3">Questions</p>
+          <h2 className="section-heading">Common details</h2>
+          <p className="text-sm leading-6 text-txt-muted mt-3 max-w-[300px]">
             Availability, time zones, troubleshooting approach, and how to start a project.
           </p>
         </RevealSection>
 
-        <RevealSection className="lg:col-span-8 rule-t rule-b divide-y divide-ink-rule">
+        <RevealSection className="lg:col-span-8 border-t border-b border-line divide-y divide-line">
           {FAQS.map((faq, idx) => {
             const isOpen = openIndex === idx;
             return (
@@ -33,16 +30,16 @@ export function FaqSection() {
                   type="button"
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
                   aria-expanded={isOpen}
-                  className="w-full py-5 flex items-center justify-between gap-4 text-left transition-colors duration-150 hover:text-signal"
+                  className="w-full py-5 flex items-center justify-between gap-4 text-left transition-colors duration-150 hover:text-txt-primary"
                 >
-                  <span className="text-[16px] leading-[24px] font-medium text-ink">
+                  <span className="text-base font-medium text-txt-primary">
                     {faq.question}
                   </span>
                   <motion.span
                     animate={{ rotate: isOpen ? 45 : 0 }}
                     transition={{ duration: 0.18, ease: BASE_EASE }}
                     className={`inline-flex h-6 w-6 shrink-0 items-center justify-center ${
-                      isOpen ? "text-signal" : "text-ink-muted"
+                      isOpen ? "text-cobalt-soft" : "text-txt-muted"
                     }`}
                     aria-hidden="true"
                   >
@@ -59,7 +56,7 @@ export function FaqSection() {
                       transition={{ duration: 0.16, ease: BASE_EASE }}
                       className="pb-5 pr-8"
                     >
-                      <p className="text-[14px] leading-[23px] text-ink-secondary max-w-[60ch]">
+                      <p className="text-sm leading-6 text-txt-secondary max-w-[60ch]">
                         {faq.answer}
                       </p>
                     </motion.div>

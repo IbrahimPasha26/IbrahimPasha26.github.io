@@ -107,27 +107,24 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contact" className="scroll-mt-16 rule-t bg-paper py-24 sm:py-28 px-6">
+    <section id="contact" className="scroll-mt-20 border-t border-line bg-inkbg-deep py-20 sm:py-24 px-6">
       <div className="mx-auto max-w-site grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
         <RevealSection className="lg:col-span-5 flex flex-col gap-6">
           <div>
-            <div className="flex items-center gap-2 mb-4">
-              <span className="h-1.5 w-1.5 rounded-full bg-signal" aria-hidden="true" />
-              <p className="meta-label">Contact</p>
-            </div>
-            <h2 className="editorial-section">Start a conversation</h2>
-            <p className="text-[15px] leading-[24px] text-ink-secondary mt-3 max-w-[42ch]">
+            <p className="meta-mono mb-3">Contact</p>
+            <h2 className="section-heading">Start a conversation</h2>
+            <p className="text-sm sm:text-base leading-6 text-txt-secondary mt-3 max-w-[42ch]">
               Available for freelance Java and Spring Boot work, Sterling OMS consulting, and backend engineering roles.
             </p>
           </div>
 
-          <div className="rule-t rule-b divide-y divide-ink-rule">
+          <div className="border-t border-b border-line divide-y divide-line">
             <div className="py-4 flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
-                <EnvelopeSimple size={16} weight="regular" className="text-ink-muted shrink-0" aria-hidden="true" />
+                <EnvelopeSimple size={16} weight="regular" className="text-txt-muted shrink-0" aria-hidden="true" />
                 <a
                   href={`mailto:${PROFILE.email}`}
-                  className="text-[14px] text-ink hover:text-signal transition-colors duration-150 truncate"
+                  className="text-sm text-txt-primary hover:text-cobalt-soft transition-colors duration-150 truncate"
                 >
                   {PROFILE.email}
                 </a>
@@ -135,12 +132,12 @@ export function ContactSection() {
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="btn-paper-sm h-7 px-2.5 text-[12px] shrink-0"
+                className="btn-secondary-sm h-7 px-2.5 shrink-0"
                 aria-label="Copy email address"
               >
                 {copiedEmail ? (
                   <>
-                    <Check size={12} weight="regular" className="text-signal-ok" aria-hidden="true" />
+                    <Check size={12} weight="regular" className="text-sem-ok" aria-hidden="true" />
                     Copied
                   </>
                 ) : (
@@ -154,34 +151,31 @@ export function ContactSection() {
 
             <a
               href={PROFILE.phoneHref}
-              className="py-4 flex items-center gap-3 text-[14px] text-ink hover:text-signal transition-colors duration-150 tabular-nums"
+              className="py-4 flex items-center gap-3 text-sm text-txt-primary hover:text-cobalt-soft transition-colors duration-150 tabular-nums"
             >
-              <Phone size={16} weight="regular" className="text-ink-muted shrink-0" aria-hidden="true" />
+              <Phone size={16} weight="regular" className="text-txt-muted shrink-0" aria-hidden="true" />
               <span>{PROFILE.phone}</span>
             </a>
 
             <div className="py-4 flex items-center justify-between gap-3">
-              <span className="text-[14px] text-ink-secondary">{PROFILE.city}</span>
-              <span className="meta-label">IST and US hours</span>
+              <span className="text-sm text-txt-secondary">{PROFILE.city}</span>
+              <span className="meta-mono">IST and US hours</span>
             </div>
           </div>
 
           <div>
-            <button type="button" onClick={downloadVCard} className="btn-paper">
+            <button type="button" onClick={downloadVCard} className="btn-secondary">
               <AddressBook size={16} weight="regular" aria-hidden="true" />
               Save contact card (.vcf)
             </button>
           </div>
         </RevealSection>
 
-        <RevealSection
-          className="lg:col-span-7 rounded-xl border border-ink-ruleStrong bg-paper-bright p-6 sm:p-8"
-          delay={0.05}
-        >
+        <RevealSection className="lg:col-span-7 surface-card p-6 sm:p-8" delay={0.05}>
           <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label htmlFor="contact-name" className="block text-[13px] font-medium text-ink mb-2">
+                <label htmlFor="contact-name" className="block text-xs font-medium text-txt-primary mb-2">
                   Name
                 </label>
                 <input
@@ -196,10 +190,10 @@ export function ContactSection() {
                     if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
                   }}
                   placeholder="Ananya Rao"
-                  className={`field-paper ${errors.name ? "!border-signal-err" : ""}`}
+                  className={`field-ink ${errors.name ? "!border-sem-err" : ""}`}
                 />
                 {errors.name && (
-                  <p className="mt-1.5 flex items-center gap-1.5 text-[12px] text-signal-err">
+                  <p className="mt-1.5 flex items-center gap-1.5 text-xs text-sem-err">
                     <Warning size={14} weight="regular" aria-hidden="true" />
                     {errors.name}
                   </p>
@@ -207,7 +201,7 @@ export function ContactSection() {
               </div>
 
               <div>
-                <label htmlFor="contact-email" className="block text-[13px] font-medium text-ink mb-2">
+                <label htmlFor="contact-email" className="block text-xs font-medium text-txt-primary mb-2">
                   Email
                 </label>
                 <input
@@ -222,10 +216,10 @@ export function ContactSection() {
                     if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
                   }}
                   placeholder="ananya@company.com"
-                  className={`field-paper ${errors.email ? "!border-signal-err" : ""}`}
+                  className={`field-ink ${errors.email ? "!border-sem-err" : ""}`}
                 />
                 {errors.email && (
-                  <p className="mt-1.5 flex items-center gap-1.5 text-[12px] text-signal-err">
+                  <p className="mt-1.5 flex items-center gap-1.5 text-xs text-sem-err">
                     <Warning size={14} weight="regular" aria-hidden="true" />
                     {errors.email}
                   </p>
@@ -234,7 +228,7 @@ export function ContactSection() {
             </div>
 
             <div>
-              <span className="block text-[13px] font-medium text-ink mb-2">Topic</span>
+              <span className="block text-xs font-medium text-txt-primary mb-2">Topic</span>
               <div className="flex flex-wrap gap-2">
                 {TOPICS.map((option) => {
                   const active = topic === option;
@@ -244,10 +238,10 @@ export function ContactSection() {
                       type="button"
                       onClick={() => setTopic(option)}
                       aria-pressed={active}
-                      className={`rounded-md border px-3 h-8 text-[13px] transition-colors duration-150 ${
+                      className={`rounded-md border px-3 h-8 text-xs transition-colors duration-150 ${
                         active
-                          ? "border-ink bg-ink text-paper font-medium"
-                          : "border-ink-ruleStrong bg-paper text-ink-secondary hover:text-ink hover:bg-paper-subtle"
+                          ? "border-txt-primary bg-txt-primary text-inkbg-deep font-medium"
+                          : "border-line-strong bg-inkbg-deep text-txt-secondary hover:text-txt-primary hover:border-line-bright"
                       }`}
                     >
                       {option}
@@ -258,7 +252,7 @@ export function ContactSection() {
             </div>
 
             <div>
-              <label htmlFor="contact-message" className="block text-[13px] font-medium text-ink mb-2">
+              <label htmlFor="contact-message" className="block text-xs font-medium text-txt-primary mb-2">
                 Message
               </label>
               <textarea
@@ -272,10 +266,10 @@ export function ContactSection() {
                   if (errors.message) setErrors((prev) => ({ ...prev, message: undefined }));
                 }}
                 placeholder="Share the scope, timeline, or role details"
-                className={`field-paper resize-y ${errors.message ? "!border-signal-err" : ""}`}
+                className={`field-ink resize-y ${errors.message ? "!border-sem-err" : ""}`}
               />
               {errors.message && (
-                <p className="mt-1.5 flex items-center gap-1.5 text-[12px] text-signal-err">
+                <p className="mt-1.5 flex items-center gap-1.5 text-xs text-sem-err">
                   <Warning size={14} weight="regular" aria-hidden="true" />
                   {errors.message}
                 </p>
@@ -283,16 +277,16 @@ export function ContactSection() {
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-              <button type="submit" disabled={status === "submitting"} className="btn-ink">
+              <button type="submit" disabled={status === "submitting"} className="btn-primary">
                 {status === "submitting" ? "Preparing message" : "Send message"}
               </button>
-              <span className="meta-label">Replies within one business day</span>
+              <span className="meta-mono">Replies within one business day</span>
             </div>
 
             {status === "success" && (
               <div
                 role="status"
-                className="rounded-lg border border-signal-ok/30 bg-signal-ok/10 px-3.5 py-3 text-[13px] text-signal-ok flex items-start gap-2"
+                className="rounded-lg border border-sem-ok/30 bg-sem-ok/10 px-3.5 py-3 text-xs text-sem-ok flex items-start gap-2"
               >
                 <Check size={16} weight="regular" className="mt-0.5 shrink-0" aria-hidden="true" />
                 <span>{statusMessage}</span>
@@ -302,7 +296,7 @@ export function ContactSection() {
             {status === "error" && (
               <div
                 role="alert"
-                className="rounded-lg border border-signal-err/30 bg-signal-err/10 px-3.5 py-3 text-[13px] text-signal-err flex items-start gap-2"
+                className="rounded-lg border border-sem-err/30 bg-sem-err/10 px-3.5 py-3 text-xs text-sem-err flex items-start gap-2"
               >
                 <Warning size={16} weight="regular" className="mt-0.5 shrink-0" aria-hidden="true" />
                 <span>{statusMessage}</span>

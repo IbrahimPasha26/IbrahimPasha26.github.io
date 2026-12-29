@@ -6,6 +6,7 @@ import { ArrowRight, AddressBook } from "@phosphor-icons/react";
 import { PROFILE, type ProjectItem } from "@/lib/portfolio-data";
 import { downloadVCard } from "@/lib/vcard";
 import { Navbar } from "./Navbar";
+import { GlyphHeroCanvas, type PipelineSimState } from "./GlyphHeroCanvas";
 import { OrderPipelineDemo } from "./OrderPipelineDemo";
 import { WorkSection } from "./WorkSection";
 import { TaglineReveal } from "./TaglineReveal";
@@ -21,6 +22,7 @@ export function PortfolioShell() {
   const [commandOpen, setCommandOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [demoTriggerCount, setDemoTriggerCount] = useState(0);
+  const [simState, setSimState] = useState<PipelineSimState>("healthy");
   const prefersReducedMotion = usePrefersReducedMotion();
 
   useEffect(() => {
@@ -35,98 +37,70 @@ export function PortfolioShell() {
   }, []);
 
   return (
-    <div id="top" className="min-h-screen bg-paper text-ink-secondary">
+    <div id="top" className="min-h-screen bg-inkbg text-txt-secondary">
       <Navbar onOpenCommand={() => setCommandOpen(true)} />
 
       <main id="main-content">
-        {/* Swiss Editorial Monograph Hero */}
-        <section className="pt-28 sm:pt-36 pb-16 sm:pb-20 px-6">
+        {/* Scene Hero + Live Glyph Matrix Sculpture + Rising OMS Console */}
+        <section className="relative overflow-x-clip pt-20 sm:pt-24 pb-20 sm:pb-24 px-6 bg-inkbg">
           <div className="mx-auto max-w-site">
-            <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0.96, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.42, ease: BASE_EASE }}
-              className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end"
-            >
-              <div className="lg:col-span-8">
-                <p className="meta-label mb-5 flex items-center gap-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-signal" aria-hidden="true" />
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-4 items-center">
+              {/* Calm left editorial column */}
+              <motion.div
+                initial={prefersReducedMotion ? false : { opacity: 0.96, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, ease: BASE_EASE }}
+                className="lg:col-span-5 relative z-10 flex flex-col gap-6 pt-6 lg:pt-0"
+              >
+                <p className="inline-flex items-center gap-2 font-mono text-xs text-txt-muted tabular-nums">
+                  <span className="h-1.5 w-1.5 rounded-full bg-sem-ok" aria-hidden="true" />
                   <span>
-                    {PROFILE.role} at {PROFILE.company} · {PROFILE.city}
+                    {PROFILE.role} · {PROFILE.company}
                   </span>
                 </p>
 
-                <h1 className="editorial-display">
+                <h1 className="hero-title max-w-[540px]">
                   Backend systems that stay calm under load
                 </h1>
-              </div>
 
-              <div className="lg:col-span-4 flex flex-col gap-6 pb-1">
-                <p className="text-[16px] leading-[26px] text-ink-secondary text-pretty">
-                  Java and Spring Boot engineering paired with daily IBM Sterling OMS production operations across US business hours.
+                <p className="text-base sm:text-lg leading-7 text-txt-secondary max-w-[440px] text-pretty">
+                  Java, Spring Boot, and IBM Sterling OMS production operations built across US business hours from Bengaluru.
                 </p>
 
-                <div className="flex flex-wrap items-center gap-3">
-                  <a href="#contact" className="btn-ink">
+                <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <a href="#contact" className="btn-primary">
                     Get in touch
                     <ArrowRight size={15} weight="regular" aria-hidden="true" />
                   </a>
                   <button
                     type="button"
                     onClick={downloadVCard}
-                    className="btn-paper"
+                    className="btn-secondary"
                   >
                     <AddressBook size={15} weight="regular" aria-hidden="true" />
                     Save contact
                   </button>
                 </div>
-              </div>
-            </motion.div>
+              </motion.div>
 
-            {/* Monograph Metadata Strip */}
-            <div className="mt-14 pt-6 pb-6 rule-t rule-b grid grid-cols-2 md:grid-cols-4 gap-6">
-              <div>
-                <div className="font-serif text-[32px] leading-[1] text-ink tabular-nums">
-                  30%
-                </div>
-                <div className="text-[13px] text-ink-muted mt-1.5">
-                  Fewer unauthorized logins
-                </div>
-              </div>
-              <div>
-                <div className="font-serif text-[32px] leading-[1] text-ink tabular-nums">
-                  500+
-                </div>
-                <div className="text-[13px] text-ink-muted mt-1.5">
-                  Users planned at KSCST
-                </div>
-              </div>
-              <div>
-                <div className="font-serif text-[32px] leading-[1] text-ink tabular-nums">
-                  90+
-                </div>
-                <div className="text-[13px] text-ink-muted mt-1.5">
-                  Lighthouse performance score
-                </div>
-              </div>
-              <div>
-                <div className="font-serif text-[32px] leading-[1] text-ink tabular-nums">
-                  2026
-                </div>
-                <div className="text-[13px] text-ink-muted mt-1.5">
-                  2x Anthropic Claude certified
-                </div>
+              {/* Right living glyph-matrix sculpture made from backend characters */}
+              <div className="lg:col-span-7 relative -mx-2 sm:mx-0">
+                <GlyphHeroCanvas simState={simState} />
               </div>
             </div>
 
-            {/* Wide Featured Interactive Plate */}
+            {/* Rising OMS Operations Console Window (connects directly with GlyphHeroCanvas!) */}
             <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0.96, y: 12 }}
+              initial={prefersReducedMotion ? false : { opacity: 0.96, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.48, delay: 0.08, ease: BASE_EASE }}
-              className="mt-12"
+              transition={{ duration: 0.55, delay: 0.1, ease: BASE_EASE }}
+              className="relative z-10 mt-2 sm:-mt-4"
             >
-              <OrderPipelineDemo externalTriggerCount={demoTriggerCount} />
+              <OrderPipelineDemo
+                externalTriggerCount={demoTriggerCount}
+                simState={simState}
+                onSimStateChange={setSimState}
+              />
             </motion.div>
           </div>
         </section>
@@ -138,7 +112,6 @@ export function PortfolioShell() {
 
         <TaglineReveal />
 
-        {/* Dramatic dark espresso-ink plate contrast band */}
         <CapabilitiesSection />
 
         <ExperienceSection />

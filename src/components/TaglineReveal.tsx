@@ -70,15 +70,15 @@ export function TaglineReveal() {
     <section
       ref={containerRef}
       aria-label="Engineering principle"
-      className="rule-t bg-paper py-24 sm:py-32 px-6"
+      className="border-t border-line bg-inkbg-deep py-24 sm:py-32 px-6"
     >
       <div className="mx-auto max-w-site">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-3 flex items-center gap-2 pt-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-signal" aria-hidden="true" />
-            <p className="meta-label">Principle</p>
-          </div>
-          <h2 className="lg:col-span-9 editorial-quote max-w-[780px]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <p className="lg:col-span-3 meta-mono pt-2 flex items-center gap-2">
+            <span className="h-1.5 w-1.5 rounded-full bg-cobalt-soft" aria-hidden="true" />
+            Principle
+          </p>
+          <h2 className="lg:col-span-9 text-3xl sm:text-4xl lg:text-5xl font-medium tracking-[-0.03em] leading-[1.12] text-txt-primary max-w-[780px]">
             {TAGLINE_LINES.map((line, lineIdx) => (
               <span key={lineIdx} className="block">
                 {line.split(" ").map((word, wIdx) => {
@@ -87,8 +87,8 @@ export function TaglineReveal() {
                   return (
                     <span
                       key={`${lineIdx}-${wIdx}`}
-                      className="inline-block mr-[0.22em] transition-opacity duration-300 ease-base"
-                      style={{ opacity: isRevealed ? 1 : 0.22 }}
+                      className="inline-block mr-[0.24em] transition-opacity duration-300 ease-base"
+                      style={{ opacity: isRevealed ? 1 : 0.24 }}
                     >
                       {word}
                     </span>

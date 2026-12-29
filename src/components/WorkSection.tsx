@@ -28,6 +28,96 @@ const PROJECT_CATEGORY: Record<string, FilterId> = {
   alumninexus: "perf",
 };
 
+function ProjectPreviewVisual({ id }: { id: string }) {
+  if (id === "hpi-galaxy-oms") {
+    return (
+      <div className="rounded-lg border border-line bg-inkbg-deep p-4 font-mono text-[11px] flex flex-col gap-2">
+        <div className="flex items-center justify-between text-txt-muted">
+          <span>order_lifecycle</span>
+          <span className="text-sem-ok">live flow</span>
+        </div>
+        <div className="grid grid-cols-5 gap-1.5 items-center pt-1">
+          {["01", "02", "03", "04", "05"].map((n, i) => (
+            <div key={n} className="flex flex-col items-center gap-1">
+              <div
+                className={`h-7 w-full rounded border flex items-center justify-center tabular-nums ${
+                  i === 2
+                    ? "border-cobalt-soft/50 bg-cobalt/15 text-cobalt-soft"
+                    : "border-line-strong bg-inkbg-card text-txt-secondary"
+                }`}
+              >
+                {n}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+  if (id === "rural-vocational-platform") {
+    return (
+      <div className="rounded-lg border border-line bg-inkbg-deep p-4 font-mono text-[11px] flex flex-col gap-2">
+        <div className="flex items-center justify-between text-txt-muted">
+          <span>roles_api</span>
+          <span className="text-cobalt-soft">REST · MongoDB</span>
+        </div>
+        <div className="flex flex-col gap-1.5 pt-1">
+          {[
+            { label: "Admin", pct: "100%" },
+            { label: "Trainer", pct: "78%" },
+            { label: "Trainee", pct: "92%" },
+          ].map((row) => (
+            <div key={row.label} className="flex items-center gap-2">
+              <span className="w-14 text-txt-secondary">{row.label}</span>
+              <div className="flex-1 h-1.5 rounded-full bg-white/5 overflow-hidden">
+                <div
+                  className="h-full rounded-full bg-cobalt-soft/80"
+                  style={{ width: row.pct }}
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+  if (id === "tender-booking-system") {
+    return (
+      <div className="rounded-lg border border-line bg-inkbg-deep p-4 font-mono text-[11px] flex flex-col gap-1.5">
+        <div className="flex items-center justify-between">
+          <span className="text-txt-muted">jwt_filter</span>
+          <span className="text-sem-ok">401 blocked</span>
+        </div>
+        <div className="flex items-center justify-between text-txt-secondary pt-1">
+          <span>No token</span>
+          <span className="text-sem-err">401</span>
+        </div>
+        <div className="flex items-center justify-between text-txt-primary">
+          <span>ROLE_BIDDER</span>
+          <span className="text-sem-ok">200</span>
+        </div>
+      </div>
+    );
+  }
+  return (
+    <div className="rounded-lg border border-line bg-inkbg-deep p-4 font-mono text-[11px] flex items-end justify-between gap-3">
+      <div>
+        <div className="text-txt-muted">query_latency</div>
+        <div className="text-txt-primary mt-1 tabular-nums">186ms → 14ms</div>
+      </div>
+      <div className="flex items-end gap-1 h-10" aria-hidden="true">
+        {[92, 68, 42, 26, 18].map((h, i) => (
+          <span
+            key={i}
+            className={`w-2 rounded-[2px] ${i === 4 ? "bg-sem-ok" : "bg-white/15"}`}
+            style={{ height: `${Math.round(h * 0.4)}px` }}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function WorkSection({ selectedProject, onSelectProject }: WorkSectionProps) {
   const [filter, setFilter] = useState<FilterId>("all");
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -64,12 +154,12 @@ export function WorkSection({ selectedProject, onSelectProject }: WorkSectionPro
   };
 
   return (
-    <section id="work" className="scroll-mt-20 py-20 sm:py-24 px-6 rule-t">
+    <section id="work" className="scroll-mt-20 py-20 sm:py-24 px-6 border-t border-line bg-inkbg">
       <div className="mx-auto max-w-site">
         <RevealSection className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div className="max-w-prose">
-            <p className="meta-label mb-3">Selected work</p>
-            <h2 className="editorial-section">
+            <p className="meta-mono mb-3">Selected work</p>
+            <h2 className="section-heading">
               Systems built and supported in practice
             </h2>
           </div>
@@ -77,7 +167,7 @@ export function WorkSection({ selectedProject, onSelectProject }: WorkSectionPro
           <div
             role="tablist"
             aria-label="Filter projects"
-            className="inline-flex flex-wrap gap-1 rounded-lg border border-ink-rule bg-paper-bright p-1 self-start md:self-auto"
+            className="inline-flex flex-wrap gap-1 rounded-lg border border-line bg-inkbg-card p-1 self-start md:self-auto"
           >
             {FILTERS.map((f) => {
               const active = filter === f.id;
@@ -88,10 +178,10 @@ export function WorkSection({ selectedProject, onSelectProject }: WorkSectionPro
                   role="tab"
                   aria-selected={active}
                   onClick={() => setFilter(f.id)}
-                  className={`whitespace-nowrap rounded-md px-3 h-8 text-[13px] transition-colors duration-150 ${
+                  className={`whitespace-nowrap rounded-md px-3 h-8 text-xs transition-colors duration-150 ${
                     active
-                      ? "bg-ink text-paper font-medium"
-                      : "text-ink-muted hover:text-ink"
+                      ? "bg-txt-primary text-inkbg-deep font-medium"
+                      : "text-txt-muted hover:text-txt-primary"
                   }`}
                 >
                   {f.label}
@@ -101,53 +191,74 @@ export function WorkSection({ selectedProject, onSelectProject }: WorkSectionPro
           </div>
         </RevealSection>
 
-        <RevealSection className="rule-t rule-b divide-y divide-ink-rule">
-          {visibleProjects.map((project, idx) => (
-            <button
-              key={project.id}
-              type="button"
-              onClick={() => onSelectProject(project)}
-              className="group w-full py-7 text-left transition-colors duration-150 hover:bg-paper-bright/80 px-2 -mx-2 rounded-lg"
-            >
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-baseline">
-                <div className="lg:col-span-6 flex items-baseline gap-5 min-w-0">
-                  <span className="meta-label w-6 shrink-0">0{idx + 1}</span>
-                  <div className="min-w-0">
-                    <h3 className="font-serif text-[28px] sm:text-[32px] leading-[1.1] text-ink group-hover:text-signal transition-colors duration-150">
+        {/* Varied asymmetric grid (7/5 + 5/7) with embedded mini telemetry previews */}
+        <RevealSection className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          {visibleProjects.map((project, idx) => {
+            const isWide =
+              visibleProjects.length === 4 && (idx === 0 || idx === 3);
+            const spanClass =
+              visibleProjects.length === 1
+                ? "lg:col-span-12"
+                : isWide
+                ? "lg:col-span-7"
+                : "lg:col-span-5";
+
+            return (
+              <button
+                key={project.id}
+                type="button"
+                onClick={() => onSelectProject(project)}
+                className={`group text-left surface-card p-6 flex flex-col justify-between gap-6 transition-[border-color,background-color] duration-200 hover:border-line-bright hover:bg-inkbg-raised/60 ${spanClass}`}
+              >
+                <div className="flex flex-col gap-5">
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="flex items-center gap-2.5 meta-mono">
+                      <span>0{idx + 1}</span>
+                      <span>·</span>
+                      <span>{project.organization}</span>
+                    </div>
+                    <ArrowUpRight
+                      size={18}
+                      weight="regular"
+                      className="text-txt-muted transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-txt-primary shrink-0"
+                      aria-hidden="true"
+                    />
+                  </div>
+
+                  <div>
+                    <h3 className="text-xl sm:text-2xl font-medium tracking-[-0.02em] text-txt-primary">
                       {project.title}
                     </h3>
-                    <p className="text-[14px] leading-[22px] text-ink-muted mt-1.5">
+                    <p className="text-sm leading-6 text-txt-secondary mt-2 max-w-[54ch]">
                       {project.subtitle}
                     </p>
                   </div>
+
+                  <ProjectPreviewVisual id={project.id} />
                 </div>
 
-                <div className="lg:col-span-3 pl-11 lg:pl-0 text-[13px] leading-[20px] text-ink-secondary">
-                  {project.stack.slice(0, 3).join(" · ")}
-                </div>
-
-                <div className="lg:col-span-2 pl-11 lg:pl-0 lg:text-right">
-                  <div className="text-[15px] font-medium text-ink tabular-nums">
-                    {project.metricValue}
+                <div className="pt-4 border-t border-line flex flex-wrap items-end justify-between gap-4">
+                  <div className="flex flex-wrap gap-1.5">
+                    {project.stack.slice(0, 3).map((tech) => (
+                      <span key={tech} className="tag-ink">
+                        {tech}
+                      </span>
+                    ))}
                   </div>
-                  <div className="meta-label">{project.metricLabel}</div>
+                  <div className="text-right shrink-0">
+                    <div className="text-base font-medium text-txt-primary tabular-nums">
+                      {project.metricValue}
+                    </div>
+                    <div className="meta-mono">{project.metricLabel}</div>
+                  </div>
                 </div>
-
-                <div className="lg:col-span-1 hidden lg:flex justify-end">
-                  <ArrowUpRight
-                    size={18}
-                    weight="regular"
-                    className="text-ink-muted transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-signal"
-                    aria-hidden="true"
-                  />
-                </div>
-              </div>
-            </button>
-          ))}
+              </button>
+            );
+          })}
         </RevealSection>
       </div>
 
-      {/* Archival paper slide-over sheet */}
+      {/* Dark ink slide-over case study drawer */}
       <AnimatePresence>
         {selectedProject && (
           <div
@@ -162,7 +273,7 @@ export function WorkSection({ selectedProject, onSelectProject }: WorkSectionPro
               exit={{ opacity: 0 }}
               transition={{ duration: 0.18, ease: BASE_EASE }}
               onClick={() => onSelectProject(null)}
-              className="fixed inset-0 bg-ink/45 backdrop-blur-[2px]"
+              className="fixed inset-0 bg-black/70 backdrop-blur-sm"
               aria-hidden="true"
             />
 
@@ -171,23 +282,23 @@ export function WorkSection({ selectedProject, onSelectProject }: WorkSectionPro
               animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, x: 0 }}
               exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: 28 }}
               transition={{ duration: 0.24, ease: BASE_EASE }}
-              className="relative z-10 flex h-full w-full max-w-[600px] flex-col overflow-y-auto border-l border-ink-ruleStrong bg-paper-bright p-6 sm:p-8"
+              className="relative z-10 flex h-full w-full max-w-[600px] flex-col overflow-y-auto border-l border-line-strong bg-inkbg-card p-6 sm:p-8"
             >
-              <div className="flex items-start justify-between gap-4 pb-6 rule-b">
+              <div className="flex items-start justify-between gap-4 pb-6 border-b border-line">
                 <div>
-                  <p className="meta-label mb-2">
+                  <p className="meta-mono mb-2">
                     {selectedProject.organization} · {selectedProject.period}
                   </p>
-                  <h3 id="drawer-title" className="font-serif text-[34px] leading-[1.06] text-ink">
+                  <h3 id="drawer-title" className="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-txt-primary">
                     {selectedProject.title}
                   </h3>
-                  <p className="text-[14px] text-ink-muted mt-1">{selectedProject.role}</p>
+                  <p className="text-sm text-txt-muted mt-1">{selectedProject.role}</p>
                 </div>
 
                 <button
                   type="button"
                   onClick={() => onSelectProject(null)}
-                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-ink-ruleStrong bg-paper text-ink hover:bg-paper-subtle"
+                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-line-strong bg-inkbg-raised text-txt-primary hover:bg-inkbg-elevated"
                   aria-label="Close case study"
                 >
                   <X size={16} weight="regular" />
@@ -195,39 +306,39 @@ export function WorkSection({ selectedProject, onSelectProject }: WorkSectionPro
               </div>
 
               <div className="flex-1 py-6 flex flex-col gap-7">
-                <div className="rounded-xl border border-ink-rule bg-paper p-5 flex items-baseline justify-between gap-4">
-                  <span className="meta-label">{selectedProject.metricLabel}</span>
-                  <span className="font-serif text-[32px] leading-[1] text-ink tabular-nums">
+                <div className="rounded-xl border border-line bg-inkbg-deep p-5 flex items-baseline justify-between gap-4">
+                  <span className="meta-mono">{selectedProject.metricLabel}</span>
+                  <span className="text-3xl font-medium text-txt-primary tabular-nums">
                     {selectedProject.metricValue}
                   </span>
                 </div>
 
                 <div>
-                  <h4 className="meta-label mb-2">Problem</h4>
-                  <p className="text-[15px] leading-[24px] text-ink-secondary">
+                  <h4 className="meta-mono mb-2">Problem</h4>
+                  <p className="text-sm leading-6 text-txt-secondary">
                     {selectedProject.problem}
                   </p>
                 </div>
 
                 <div>
-                  <h4 className="meta-label mb-2">Approach</h4>
-                  <p className="text-[15px] leading-[24px] text-ink-secondary">
+                  <h4 className="meta-mono mb-2">Approach</h4>
+                  <p className="text-sm leading-6 text-txt-secondary">
                     {selectedProject.solution}
                   </p>
                 </div>
 
                 <div>
-                  <h4 className="meta-label mb-3">Architecture steps</h4>
+                  <h4 className="meta-mono mb-3">Architecture steps</h4>
                   <div className="flex flex-wrap gap-2 mb-3">
                     {selectedProject.architecture.map((node, index) => (
                       <button
                         key={node.step}
                         type="button"
                         onClick={() => setActiveArchStep(index)}
-                        className={`rounded-md border px-3 h-8 text-[13px] transition-colors duration-150 ${
+                        className={`rounded-md border px-3 h-8 text-xs transition-colors duration-150 ${
                           activeArchStep === index
-                            ? "border-ink bg-ink text-paper font-medium"
-                            : "border-ink-ruleStrong bg-paper text-ink-secondary hover:text-ink"
+                            ? "border-txt-primary bg-txt-primary text-inkbg-deep font-medium"
+                            : "border-line-strong bg-inkbg-deep text-txt-secondary hover:text-txt-primary"
                         }`}
                       >
                         <span className="font-mono text-[11px] mr-1.5 opacity-75">
@@ -237,22 +348,22 @@ export function WorkSection({ selectedProject, onSelectProject }: WorkSectionPro
                       </button>
                     ))}
                   </div>
-                  <div className="rounded-lg border border-ink-rule bg-paper p-4">
-                    <div className="text-[14px] font-medium text-ink">
+                  <div className="rounded-lg border border-line bg-inkbg-deep p-4">
+                    <div className="text-sm font-medium text-txt-primary">
                       {selectedProject.architecture[activeArchStep]?.step}
                     </div>
-                    <p className="text-[14px] leading-[22px] text-ink-secondary mt-1">
+                    <p className="text-sm leading-6 text-txt-secondary mt-1">
                       {selectedProject.architecture[activeArchStep]?.detail}
                     </p>
                   </div>
                 </div>
 
                 <div>
-                  <h4 className="meta-label mb-3">Highlights</h4>
+                  <h4 className="meta-mono mb-3">Highlights</h4>
                   <ul className="flex flex-col gap-2">
                     {selectedProject.highlights.map((item) => (
-                      <li key={item} className="text-[14px] leading-[22px] text-ink-secondary flex items-start gap-2.5">
-                        <span className="mt-2.5 h-1 w-1 rounded-full bg-signal shrink-0" aria-hidden="true" />
+                      <li key={item} className="text-sm leading-6 text-txt-secondary flex items-start gap-2.5">
+                        <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-sem-ok shrink-0" aria-hidden="true" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -260,37 +371,37 @@ export function WorkSection({ selectedProject, onSelectProject }: WorkSectionPro
                 </div>
 
                 <div>
-                  <h4 className="meta-label mb-3">Stack</h4>
+                  <h4 className="meta-mono mb-3">Stack</h4>
                   <div className="flex flex-wrap gap-2">
                     {selectedProject.stack.map((tech) => (
-                      <span key={tech} className="tag-paper">
+                      <span key={tech} className="tag-ink">
                         {tech}
                       </span>
                     ))}
                   </div>
                 </div>
 
-                <p className="text-[12px] leading-[18px] text-ink-muted">
+                <p className="text-xs leading-5 text-txt-muted">
                   {selectedProject.availabilityNote}
                 </p>
               </div>
 
-              <div className="pt-5 rule-t flex flex-wrap items-center gap-3">
+              <div className="pt-5 border-t border-line flex flex-wrap items-center gap-3">
                 <a
                   href="#contact"
                   onClick={() => onSelectProject(null)}
-                  className="btn-ink h-9 px-4 text-[13px]"
+                  className="btn-primary-sm h-9 px-4"
                 >
                   Discuss similar work
                 </a>
                 <button
                   type="button"
                   onClick={() => handleCopySummary(selectedProject)}
-                  className="btn-paper-sm h-9 px-3.5"
+                  className="btn-secondary-sm h-9 px-3.5"
                 >
                   {copiedId === selectedProject.id ? (
                     <>
-                      <Check size={14} weight="regular" className="text-signal-ok" aria-hidden="true" />
+                      <Check size={14} weight="regular" className="text-sem-ok" aria-hidden="true" />
                       Copied
                     </>
                   ) : (

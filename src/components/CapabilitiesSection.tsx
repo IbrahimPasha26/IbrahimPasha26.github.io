@@ -69,32 +69,27 @@ export function CapabilitiesSection() {
   return (
     <section
       id="capabilities"
-      className="scroll-mt-16 bg-obsidian text-obsidian-ink py-24 sm:py-28 px-6"
+      className="scroll-mt-20 border-t border-line bg-inkbg py-20 sm:py-24 px-6"
     >
       <div className="mx-auto max-w-site">
-        <RevealSection className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12">
-          <div className="lg:col-span-8">
-            <div className="flex items-center gap-2 mb-4">
-              <span className="h-1.5 w-1.5 rounded-full bg-signal" aria-hidden="true" />
-              <p className="font-mono text-[12px] leading-[16px] text-obsidian-muted tabular-nums">
-                Workbench · Fig. 02
-              </p>
-            </div>
-            <h2 className="font-serif text-[36px] sm:text-[48px] leading-[1.04] font-normal tracking-[-0.02em] text-obsidian-ink text-balance">
+        <RevealSection className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-12">
+          <div className="lg:col-span-7">
+            <p className="meta-mono mb-3">Workbench</p>
+            <h2 className="section-heading">
               Code patterns from daily backend work
             </h2>
           </div>
-          <p className="lg:col-span-4 text-[14px] leading-[22px] text-obsidian-secondary">
+          <p className="lg:col-span-5 text-sm leading-6 text-txt-secondary">
             Select a module and run the sample to preview expected output. All snippets are illustrative and contain no internal employer data.
           </p>
         </RevealSection>
 
-        <RevealSection className="rounded-xl border border-obsidian-rule bg-obsidian-surface overflow-hidden">
-          {/* Tab bar with Braun signal-orange active underline */}
+        <RevealSection className="console-shell">
+          {/* Tab bar with cobalt active underline */}
           <div
             role="tablist"
             aria-label="Backend modules"
-            className="flex flex-wrap items-center gap-1 border-b border-obsidian-rule bg-obsidian px-4 sm:px-6"
+            className="flex flex-wrap items-center gap-1 border-b border-line bg-inkbg-deep px-4 sm:px-6"
           >
             {CAPABILITY_TABS.map((tab) => {
               const isSelected = tab.id === activeTab.id;
@@ -110,16 +105,16 @@ export function CapabilitiesSection() {
                     setCopiedCode(false);
                     setRunState("idle");
                   }}
-                  className={`relative px-3.5 h-12 text-[13px] transition-colors duration-150 ${
+                  className={`relative px-3.5 h-12 text-xs sm:text-[13px] transition-colors duration-150 ${
                     isSelected
-                      ? "text-obsidian-ink font-medium"
-                      : "text-obsidian-muted hover:text-obsidian-ink"
+                      ? "text-txt-primary font-medium"
+                      : "text-txt-muted hover:text-txt-primary"
                   }`}
                 >
                   {tab.label}
                   {isSelected && (
                     <span
-                      className="absolute inset-x-3 bottom-0 h-[2px] bg-signal"
+                      className="absolute inset-x-3 bottom-0 h-[2px] bg-cobalt-soft"
                       aria-hidden="true"
                     />
                   )}
@@ -133,7 +128,7 @@ export function CapabilitiesSection() {
             role="tabpanel"
             className="grid grid-cols-1 lg:grid-cols-12"
           >
-            <div className="lg:col-span-5 p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-obsidian-rule flex flex-col justify-between gap-8">
+            <div className="lg:col-span-5 p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-line flex flex-col justify-between gap-8">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeTab.id}
@@ -142,22 +137,17 @@ export function CapabilitiesSection() {
                   exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
                   transition={{ duration: 0.18, ease: BASE_EASE }}
                 >
-                  <p className="font-mono text-[12px] text-obsidian-muted mb-3">
-                    {activeTab.codeLanguage}
-                  </p>
-                  <h3 className="font-serif text-[28px] leading-[32px] font-normal tracking-[-0.015em] text-obsidian-ink">
+                  <p className="meta-mono mb-3">{activeTab.codeLanguage}</p>
+                  <h3 className="text-xl sm:text-2xl font-medium tracking-[-0.02em] text-txt-primary">
                     {activeTab.title}
                   </h3>
-                  <p className="text-[14px] leading-[22px] text-obsidian-secondary mt-3">
+                  <p className="text-sm leading-6 text-txt-secondary mt-3">
                     {activeTab.description}
                   </p>
 
                   <div className="mt-6 flex flex-wrap gap-2">
                     {activeTab.skills.map((skill) => (
-                      <span
-                        key={skill}
-                        className="inline-flex items-center rounded border border-obsidian-rule bg-obsidian-raised px-2.5 py-0.5 font-mono text-[12px] text-obsidian-secondary"
-                      >
+                      <span key={skill} className="tag-ink">
                         {skill}
                       </span>
                     ))}
@@ -165,14 +155,14 @@ export function CapabilitiesSection() {
                 </motion.div>
               </AnimatePresence>
 
-              <p className="font-mono text-[11px] leading-[16px] text-obsidian-muted">
+              <p className="meta-mono text-[11px]">
                 Simulated client-side output for illustration
               </p>
             </div>
 
-            <div className="lg:col-span-7 bg-obsidian flex flex-col">
-              <div className="flex flex-wrap items-center justify-between gap-3 px-5 sm:px-6 py-3 border-b border-obsidian-rule bg-obsidian-surface/60">
-                <span className="font-mono text-[12px] text-obsidian-ink truncate">
+            <div className="lg:col-span-7 bg-inkbg-deep flex flex-col">
+              <div className="flex flex-wrap items-center justify-between gap-3 px-5 sm:px-6 py-3 border-b border-line bg-inkbg-card/60">
+                <span className="font-mono text-xs text-txt-primary truncate">
                   {activeTab.codeTitle}
                 </span>
 
@@ -181,7 +171,7 @@ export function CapabilitiesSection() {
                     type="button"
                     onClick={handleRun}
                     disabled={runState === "running"}
-                    className="inline-flex items-center justify-center gap-1.5 rounded-md bg-signal hover:bg-signal-hover px-3.5 h-8 text-[12px] font-medium text-paper transition-[background-color,transform] duration-150 ease-base active:scale-[0.98] disabled:opacity-50"
+                    className="btn-primary-sm"
                   >
                     <Play size={12} weight="fill" aria-hidden="true" />
                     {runState === "running" ? "Running" : "Run sample"}
@@ -189,11 +179,11 @@ export function CapabilitiesSection() {
                   <button
                     type="button"
                     onClick={handleCopyCode}
-                    className="inline-flex items-center justify-center gap-1.5 rounded-md border border-obsidian-rule bg-obsidian-raised hover:bg-[#312d28] px-3 h-8 text-[12px] font-medium text-obsidian-ink transition-colors duration-150"
+                    className="btn-secondary-sm"
                   >
                     {copiedCode ? (
                       <>
-                        <Check size={12} weight="regular" className="text-[#87C9A5]" aria-hidden="true" />
+                        <Check size={12} weight="regular" className="text-sem-ok" aria-hidden="true" />
                         Copied
                       </>
                     ) : (
@@ -220,19 +210,19 @@ export function CapabilitiesSection() {
                 </AnimatePresence>
               </div>
 
-              <div className="border-t border-obsidian-rule bg-obsidian-surface/60 px-5 sm:px-6 py-4">
+              <div className="border-t border-line bg-inkbg-card/60 px-5 sm:px-6 py-4">
                 {runState === "done" ? (
                   <div>
-                    <div className="flex items-center justify-between gap-2 mb-2 font-mono text-[12px] tabular-nums">
-                      <span className="text-[#87C9A5]">{simOutput.status}</span>
-                      <span className="text-obsidian-muted">{simOutput.latency} simulated</span>
+                    <div className="flex items-center justify-between gap-2 mb-2 font-mono text-xs tabular-nums">
+                      <span className="text-sem-ok">{simOutput.status}</span>
+                      <span className="text-txt-muted">{simOutput.latency} simulated</span>
                     </div>
-                    <pre className="overflow-x-auto font-mono text-[12px] leading-[20px] text-obsidian-ink tabular-nums">
+                    <pre className="overflow-x-auto font-mono text-xs leading-5 text-txt-primary tabular-nums">
                       <code>{simOutput.output}</code>
                     </pre>
                   </div>
                 ) : (
-                  <p className="font-mono text-[12px] text-obsidian-muted">
+                  <p className="meta-mono">
                     {runState === "running"
                       ? "Executing sample"
                       : "Press Run sample to preview expected output"}
@@ -243,17 +233,16 @@ export function CapabilitiesSection() {
           </div>
         </RevealSection>
 
-        {/* Quiet hairline technical stack index on dark ink */}
-        <RevealSection className="mt-14 border-t border-b border-obsidian-rule divide-y divide-obsidian-rule">
+        <RevealSection className="mt-12 border-t border-b border-line divide-y divide-line">
           {TOOL_GROUPS.map((group) => (
             <div
               key={group.category}
               className="py-4 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline"
             >
-              <div className="md:col-span-3 font-mono text-[12px] text-obsidian-muted">
+              <div className="md:col-span-3 meta-mono">
                 {group.category}
               </div>
-              <div className="md:col-span-9 text-[14px] leading-[22px] text-obsidian-ink">
+              <div className="md:col-span-9 text-sm leading-6 text-txt-primary">
                 {group.items.join(" · ")}
               </div>
             </div>

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { PROFILE } from "@/lib/portfolio-data";
 
@@ -17,16 +17,8 @@ const geistMono = Geist_Mono({
   weight: ["400", "500"],
 });
 
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  variable: "--font-serif",
-  display: "swap",
-  weight: ["400"],
-  style: ["normal"],
-});
-
 export const viewport: Viewport = {
-  themeColor: "#F4F2EC",
+  themeColor: "#0B0D14",
   width: "device-width",
   initialScale: 1,
 };
@@ -78,14 +70,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${geist.variable} ${geistMono.variable} ${instrumentSerif.variable}`}
-    >
-      <body className="font-sans bg-paper text-ink-secondary antialiased">
+    <html lang="en" className={`${geist.variable} ${geistMono.variable}`}>
+      <body className="font-sans bg-inkbg text-txt-secondary antialiased">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-md focus:bg-ink focus:px-3 focus:py-2 focus:text-[13px] focus:font-medium focus:text-paper"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-md focus:bg-txt-primary focus:px-3 focus:py-2 focus:text-xs focus:font-medium focus:text-inkbg-deep"
         >
           Skip to main content
         </a>

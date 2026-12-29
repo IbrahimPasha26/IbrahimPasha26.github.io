@@ -10,46 +10,42 @@ const config: Config = {
     extend: {
       fontFamily: {
         sans: ["var(--font-geist)", "Geist", "system-ui", "sans-serif"],
-        serif: ["var(--font-serif)", "Instrument Serif", "Georgia", "serif"],
         mono: ["var(--font-geist-mono)", "Geist Mono", "ui-monospace", "monospace"],
       },
       colors: {
-        // Warm Archival Paper & Ink — Swiss Monograph Palette
-        paper: {
-          DEFAULT: "#F4F2EC",
-          bright: "#FAF9F5",
-          subtle: "#EAE6DC",
-          dim: "#DFDAD0",
+        // Ink dark ramp (unslop tokens.md)
+        inkbg: {
+          deep: "#07080D",
+          DEFAULT: "#0B0D14",
+          card: "#11141C",
+          raised: "#1A1E28",
+          elevated: "#222735",
         },
-        ink: {
-          DEFAULT: "#161412",
-          secondary: "#4D4841",
-          muted: "#706A61",
-          rule: "rgba(22, 20, 18, 0.12)",
-          ruleStrong: "rgba(22, 20, 18, 0.24)",
+        txt: {
+          primary: "#EEF0F5",
+          secondary: "#A3A9B8",
+          muted: "#7A8296",
         },
-        // Single Braun-inspired signal accent (used sparingly)
-        signal: {
-          DEFAULT: "#C84317",
-          hover: "#A93711",
-          ok: "#1A7A4C",
-          warn: "#A66A08",
-          err: "#B92B2B",
+        line: {
+          DEFAULT: "rgba(238, 240, 245, 0.08)",
+          strong: "rgba(238, 240, 245, 0.14)",
+          bright: "rgba(238, 240, 245, 0.22)",
         },
-        // Dramatic dark-ink contrast band (Workbench only)
-        obsidian: {
-          DEFAULT: "#151412",
-          surface: "#1D1B18",
-          raised: "#26231F",
-          rule: "rgba(244, 242, 236, 0.12)",
-          ink: "#F4F2EC",
-          secondary: "#C4BEB4",
-          muted: "#8C857A",
+        // Single world accent (cobalt telemetry) + semantic states
+        cobalt: {
+          DEFAULT: "#3B82F6",
+          soft: "#60A5FA",
+          deep: "#1D4ED8",
+        },
+        sem: {
+          ok: "#4CC38A",
+          warn: "#E5A93C",
+          err: "#E5484D",
         },
       },
       maxWidth: {
-        site: "1180px",
-        prose: "620px",
+        site: "1240px",
+        prose: "640px",
       },
       transitionTimingFunction: {
         base: "cubic-bezier(0.22, 1, 0.36, 1)",
