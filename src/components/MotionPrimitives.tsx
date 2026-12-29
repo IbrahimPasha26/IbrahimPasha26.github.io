@@ -1,8 +1,55 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode, type MouseEvent } from "react";
 
 export const BASE_EASE = [0.22, 1, 0.36, 1] as const;
+
+export function MagneticWrap({
+  children,
+  maxOffset = 3,
+  className = "",
+}: {
+  children: ReactNode;
+  maxOffset?: number;
+  className?: string;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const prefersReducedMotion = usePrefersReducedMotion();
+
+  const handleMove = (e: MouseEvent<HTMLDivElement>) => {
+    if (prefersReducedMotion) return;
+    if (typeof window !== "undefined" && !window.matchMedia("(pointer: fine)").matches) return;
+    const el = ref.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const relX = (e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2 || 1);
+    const relY = (e.clientY - (rect.top + rect.height / 2)) / (rect.height / 2 || 1);
+    setOffset({
+      x: Math.max(-maxOffset, Math.min(maxOffset, relX * maxOffset)),
+      y: Math.max(-maxOffset, Math.min(maxOffset, relY * maxOffset)),
+    });
+  };
+
+  const handleLeave = () => {
+    setOffset({ x: 0, y: 0 });
+  };
+
+  return (
+    <div
+      ref={ref}
+      onMouseMove={handleMove}
+      onMouseLeave={handleLeave}
+      className={`inline-flex ${className}`}
+      style={{
+        transform: `translate3d(${offset.x.toFixed(2)}px, ${offset.y.toFixed(2)}px, 0)`,
+        transition: "transform 220ms cubic-bezier(0.22, 1, 0.36, 1)",
+      }}
+    >
+      {children}
+    </div>
+  );
+}
 
 export function usePrefersReducedMotion(): boolean {
   const [reduced, setReduced] = useState(false);

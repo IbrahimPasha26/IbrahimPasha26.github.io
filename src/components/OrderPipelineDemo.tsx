@@ -173,14 +173,22 @@ export function OrderPipelineDemo({
                   key={item.id}
                   type="button"
                   onClick={() => setViewMode(item.id)}
-                  className={`flex items-center gap-2.5 rounded-md px-2.5 h-8 text-left text-[13px] transition-colors duration-150 ${
+                  className={`relative flex items-center gap-2.5 rounded-md px-2.5 h-8 text-left text-[13px] transition-colors duration-150 ${
                     active
-                      ? "bg-inkbg-raised text-txt-primary font-medium"
+                      ? "text-txt-primary font-medium"
                       : "text-txt-muted hover:text-txt-primary hover:bg-inkbg-raised/40"
                   }`}
                 >
-                  <Icon size={15} weight="regular" aria-hidden="true" />
-                  <span>{item.label}</span>
+                  {active && (
+                    <motion.span
+                      layoutId="console-sidebar-pill"
+                      transition={{ duration: prefersReducedMotion ? 0.01 : 0.24, ease: BASE_EASE }}
+                      className="absolute inset-0 rounded-md bg-inkbg-raised"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <Icon size={15} weight="regular" className="relative z-10" aria-hidden="true" />
+                  <span className="relative z-10">{item.label}</span>
                 </button>
               );
             })}
@@ -255,13 +263,21 @@ export function OrderPipelineDemo({
                 key={item.id}
                 type="button"
                 onClick={() => setViewMode(item.id)}
-                className={`flex-1 rounded-md h-8 text-xs font-medium transition-colors duration-150 ${
+                className={`relative flex-1 rounded-md h-8 text-xs font-medium transition-colors duration-150 ${
                   viewMode === item.id
-                    ? "bg-inkbg-raised text-txt-primary"
+                    ? "text-txt-primary"
                     : "text-txt-muted"
                 }`}
               >
-                {item.label}
+                {viewMode === item.id && (
+                  <motion.span
+                    layoutId="console-mobile-pill"
+                    transition={{ duration: prefersReducedMotion ? 0.01 : 0.24, ease: BASE_EASE }}
+                    className="absolute inset-0 rounded-md bg-inkbg-raised"
+                    aria-hidden="true"
+                  />
+                )}
+                <span className="relative z-10">{item.label}</span>
               </button>
             ))}
           </div>

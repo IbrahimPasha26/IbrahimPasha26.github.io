@@ -222,10 +222,11 @@ export function CommandPalette({
           />
 
           <motion.div
-            initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}
-            animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
-            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 6 }}
-            transition={{ duration: 0.18, ease: BASE_EASE }}
+            initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: -8 }}
+            animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
+            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: -6 }}
+            transition={{ duration: prefersReducedMotion ? 0.01 : 0.2, ease: BASE_EASE }}
+            style={{ transformOrigin: "72% 0%" }}
             className="relative z-10 w-full max-w-[540px] rounded-xl border border-line-strong bg-inkbg-card shadow-2xl overflow-hidden"
           >
             <div className="flex items-center gap-3 border-b border-line px-4 h-12">

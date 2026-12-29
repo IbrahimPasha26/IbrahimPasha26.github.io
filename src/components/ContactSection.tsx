@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { motion } from "framer-motion";
 import {
   AddressBook,
   Check,
@@ -11,7 +12,7 @@ import {
 } from "@phosphor-icons/react";
 import { PROFILE } from "@/lib/portfolio-data";
 import { downloadVCard } from "@/lib/vcard";
-import { RevealSection } from "./MotionPrimitives";
+import { BASE_EASE, RevealSection, usePrefersReducedMotion } from "./MotionPrimitives";
 
 const TOPICS = [
   "Freelance backend build",
@@ -35,6 +36,7 @@ export function ContactSection() {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [statusMessage, setStatusMessage] = useState("");
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const prefersReducedMotion = usePrefersReducedMotion();
 
   const validate = (): FormErrors => {
     const next: FormErrors = {};
@@ -238,13 +240,21 @@ export function ContactSection() {
                       type="button"
                       onClick={() => setTopic(option)}
                       aria-pressed={active}
-                      className={`rounded-md border px-3 h-8 text-xs transition-colors duration-150 ${
+                      className={`relative rounded-md border px-3 h-8 text-xs transition-colors duration-150 ${
                         active
-                          ? "border-txt-primary bg-txt-primary text-inkbg-deep font-medium"
+                          ? "border-txt-primary text-inkbg-deep font-medium"
                           : "border-line-strong bg-inkbg-deep text-txt-secondary hover:text-txt-primary hover:border-line-bright"
                       }`}
                     >
-                      {option}
+                      {active && (
+                        <motion.span
+                          layoutId="contact-topic-pill"
+                          transition={{ duration: prefersReducedMotion ? 0.01 : 0.24, ease: BASE_EASE }}
+                          className="absolute inset-0 rounded-[5px] bg-txt-primary"
+                          aria-hidden="true"
+                        />
+                      )}
+                      <span className="relative z-10">{option}</span>
                     </button>
                   );
                 })}

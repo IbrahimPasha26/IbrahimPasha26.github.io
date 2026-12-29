@@ -110,13 +110,21 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
                   <a
                     href={item.href}
                     aria-current={isActive ? "true" : undefined}
-                    className={`inline-flex items-center rounded-md px-3 h-8 text-[13px] transition-colors duration-150 ${
+                    className={`relative inline-flex items-center rounded-md px-3 h-8 text-[13px] transition-colors duration-150 ${
                       isActive
-                        ? "bg-inkbg-raised text-txt-primary font-medium"
+                        ? "text-txt-primary font-medium"
                         : "text-txt-muted hover:text-txt-primary"
                     }`}
                   >
-                    {item.label}
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-active-pill"
+                        transition={{ duration: prefersReducedMotion ? 0.01 : 0.28, ease: BASE_EASE }}
+                        className="absolute inset-0 rounded-md bg-inkbg-raised border border-line"
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span className="relative z-10">{item.label}</span>
                   </a>
                 </li>
               );
@@ -163,10 +171,11 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
             role="dialog"
             aria-modal="true"
             aria-label="Navigation menu"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: prefersReducedMotion ? 0.01 : 0.14, ease: BASE_EASE }}
+            initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: -6 }}
+            animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
+            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: -6 }}
+            transition={{ duration: prefersReducedMotion ? 0.01 : 0.18, ease: BASE_EASE }}
+            style={{ transformOrigin: "top right" }}
             className="fixed inset-0 z-40 flex flex-col justify-between bg-inkbg pt-24 px-6 pb-8 md:hidden"
           >
             <ul className="border-t border-b border-line divide-y divide-line">

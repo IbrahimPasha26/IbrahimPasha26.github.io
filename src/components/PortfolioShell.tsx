@@ -16,7 +16,7 @@ import { FaqSection } from "./FaqSection";
 import { ContactSection } from "./ContactSection";
 import { CommandPalette } from "./CommandPalette";
 import { Footer } from "./Footer";
-import { BASE_EASE, usePrefersReducedMotion } from "./MotionPrimitives";
+import { BASE_EASE, MagneticWrap, usePrefersReducedMotion } from "./MotionPrimitives";
 
 export function PortfolioShell() {
   const [commandOpen, setCommandOpen] = useState(false);
@@ -68,10 +68,12 @@ export function PortfolioShell() {
                 </p>
 
                 <div className="flex flex-wrap items-center gap-3 pt-1">
-                  <a href="#contact" className="btn-primary">
-                    Get in touch
-                    <ArrowRight size={15} weight="regular" aria-hidden="true" />
-                  </a>
+                  <MagneticWrap maxOffset={3}>
+                    <a href="#contact" className="btn-primary">
+                      Get in touch
+                      <ArrowRight size={15} weight="regular" aria-hidden="true" />
+                    </a>
+                  </MagneticWrap>
                   <button
                     type="button"
                     onClick={downloadVCard}

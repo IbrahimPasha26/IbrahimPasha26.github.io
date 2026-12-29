@@ -63,7 +63,7 @@ export function CapabilitiesSection() {
     setRunState("running");
     window.setTimeout(() => {
       setRunState("done");
-    }, prefersReducedMotion ? 40 : 220);
+    }, prefersReducedMotion ? 40 : 380);
   };
 
   return (
@@ -113,7 +113,9 @@ export function CapabilitiesSection() {
                 >
                   {tab.label}
                   {isSelected && (
-                    <span
+                    <motion.span
+                      layoutId="workbench-tab-underline"
+                      transition={{ duration: prefersReducedMotion ? 0.01 : 0.26, ease: BASE_EASE }}
                       className="absolute inset-x-3 bottom-0 h-[2px] bg-cobalt-soft"
                       aria-hidden="true"
                     />
@@ -171,10 +173,34 @@ export function CapabilitiesSection() {
                     type="button"
                     onClick={handleRun}
                     disabled={runState === "running"}
-                    className="btn-primary-sm"
+                    className="btn-primary-sm relative overflow-hidden min-w-[108px]"
                   >
-                    <Play size={12} weight="fill" aria-hidden="true" />
-                    {runState === "running" ? "Running" : "Run sample"}
+                    {/* Button-to-Progress inline sweep using scaleX (transform only) */}
+                    {runState === "running" && (
+                      <motion.span
+                        initial={{ scaleX: 0 }}
+                        animate={{ scaleX: 1 }}
+                        transition={{ duration: prefersReducedMotion ? 0.01 : 0.36, ease: BASE_EASE }}
+                        style={{ transformOrigin: "left center" }}
+                        className="absolute inset-0 bg-cobalt-soft/35"
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span className="relative z-10 inline-flex items-center gap-1.5">
+                      {runState === "done" ? (
+                        <>
+                          <Check size={12} weight="regular" className="text-sem-ok" aria-hidden="true" />
+                          Run again
+                        </>
+                      ) : runState === "running" ? (
+                        <>Running</>
+                      ) : (
+                        <>
+                          <Play size={12} weight="fill" aria-hidden="true" />
+                          Run sample
+                        </>
+                      )}
+                    </span>
                   </button>
                   <button
                     type="button"
@@ -210,24 +236,56 @@ export function CapabilitiesSection() {
                 </AnimatePresence>
               </div>
 
-              <div className="border-t border-line bg-inkbg-card/60 px-5 sm:px-6 py-4">
-                {runState === "done" ? (
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-2 font-mono text-xs tabular-nums">
-                      <span className="text-sem-ok">{simOutput.status}</span>
-                      <span className="text-txt-muted">{simOutput.latency} simulated</span>
-                    </div>
-                    <pre className="overflow-x-auto font-mono text-xs leading-5 text-txt-primary tabular-nums">
-                      <code>{simOutput.output}</code>
-                    </pre>
-                  </div>
-                ) : (
-                  <p className="meta-mono">
-                    {runState === "running"
-                      ? "Executing sample"
-                      : "Press Run sample to preview expected output"}
-                  </p>
-                )}
+              <div className="border-t border-line bg-inkbg-card/60 px-5 sm:px-6 py-4 min-h-[104px] flex flex-col justify-center">
+                <AnimatePresence mode="wait">
+                  {runState === "running" ? (
+                    <motion.div
+                      key="skeleton"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: prefersReducedMotion ? 0.01 : 0.14, ease: BASE_EASE }}
+                      aria-label="Executing sample"
+                      className="flex flex-col gap-2.5"
+                    >
+                      {/* Skeleton Handoff shaped like the real status + output rows */}
+                      <div className="flex items-center justify-between gap-4">
+                        <div className="h-3 w-40 rounded bg-white/[0.08]" />
+                        <div className="h-3 w-16 rounded bg-white/[0.05]" />
+                      </div>
+                      <div className="h-3 w-full max-w-[360px] rounded bg-white/[0.06]" />
+                      <div className="h-3 w-full max-w-[300px] rounded bg-white/[0.05]" />
+                      <div className="h-3 w-full max-w-[260px] rounded bg-white/[0.04]" />
+                    </motion.div>
+                  ) : runState === "done" ? (
+                    <motion.div
+                      key={`done-${activeTab.id}`}
+                      initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 4 }}
+                      animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: prefersReducedMotion ? 0.01 : 0.2, ease: BASE_EASE }}
+                    >
+                      <div className="flex items-center justify-between gap-2 mb-2 font-mono text-xs tabular-nums">
+                        <span className="text-sem-ok">{simOutput.status}</span>
+                        <span className="text-txt-muted">{simOutput.latency} simulated</span>
+                      </div>
+                      <pre className="overflow-x-auto font-mono text-xs leading-5 text-txt-primary tabular-nums">
+                        <code>{simOutput.output}</code>
+                      </pre>
+                    </motion.div>
+                  ) : (
+                    <motion.p
+                      key="idle"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.12, ease: BASE_EASE }}
+                      className="meta-mono"
+                    >
+                      Press Run sample to preview expected output
+                    </motion.p>
+                  )}
+                </AnimatePresence>
               </div>
             </div>
           </div>

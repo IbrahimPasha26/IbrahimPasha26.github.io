@@ -178,13 +178,21 @@ export function WorkSection({ selectedProject, onSelectProject }: WorkSectionPro
                   role="tab"
                   aria-selected={active}
                   onClick={() => setFilter(f.id)}
-                  className={`whitespace-nowrap rounded-md px-3 h-8 text-xs transition-colors duration-150 ${
+                  className={`relative whitespace-nowrap rounded-md px-3 h-8 text-xs transition-colors duration-150 ${
                     active
-                      ? "bg-txt-primary text-inkbg-deep font-medium"
+                      ? "text-inkbg-deep font-medium"
                       : "text-txt-muted hover:text-txt-primary"
                   }`}
                 >
-                  {f.label}
+                  {active && (
+                    <motion.span
+                      layoutId="work-filter-pill"
+                      transition={{ duration: prefersReducedMotion ? 0.01 : 0.28, ease: BASE_EASE }}
+                      className="absolute inset-0 rounded-md bg-txt-primary"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span className="relative z-10">{f.label}</span>
                 </button>
               );
             })}
