@@ -4,9 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { usePrefersReducedMotion } from "./MotionPrimitives";
 
 const TAGLINE_LINES = [
-  "Production reliability is not guesswork",
+  "Production reliability is not guesswork.",
   "It is calm tracing, clear contracts, and",
-  "every order reaching its final state",
+  "every order reaching its final state.",
 ];
 
 export function TaglineReveal() {
@@ -70,29 +70,34 @@ export function TaglineReveal() {
     <section
       ref={containerRef}
       aria-label="Engineering principle"
-      className="hairline-t py-24 sm:py-32 px-6"
+      className="rule-t bg-paper py-24 sm:py-32 px-6"
     >
       <div className="mx-auto max-w-site">
-        <p className="meta mb-5">Working principle</p>
-        <h2 className="text-[30px] sm:text-[42px] lg:text-[48px] leading-[1.1] font-medium tracking-[-0.025em] max-w-[680px] text-ink-primary">
-          {TAGLINE_LINES.map((line, lineIdx) => (
-            <span key={lineIdx} className="block">
-              {line.split(" ").map((word, wIdx) => {
-                const index = wordCursor++;
-                const isRevealed = prefersReducedMotion || index < activeCount;
-                return (
-                  <span
-                    key={`${lineIdx}-${wIdx}`}
-                    className="inline-block mr-[0.26em] transition-opacity duration-300 ease-base"
-                    style={{ opacity: isRevealed ? 1 : 0.26 }}
-                  >
-                    {word}
-                  </span>
-                );
-              })}
-            </span>
-          ))}
-        </h2>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="lg:col-span-3 flex items-center gap-2 pt-2">
+            <span className="h-1.5 w-1.5 rounded-full bg-signal" aria-hidden="true" />
+            <p className="meta-label">Principle</p>
+          </div>
+          <h2 className="lg:col-span-9 editorial-quote max-w-[780px]">
+            {TAGLINE_LINES.map((line, lineIdx) => (
+              <span key={lineIdx} className="block">
+                {line.split(" ").map((word, wIdx) => {
+                  const index = wordCursor++;
+                  const isRevealed = prefersReducedMotion || index < activeCount;
+                  return (
+                    <span
+                      key={`${lineIdx}-${wIdx}`}
+                      className="inline-block mr-[0.22em] transition-opacity duration-300 ease-base"
+                      style={{ opacity: isRevealed ? 1 : 0.22 }}
+                    >
+                      {word}
+                    </span>
+                  );
+                })}
+              </span>
+            ))}
+          </h2>
+        </div>
       </div>
     </section>
   );

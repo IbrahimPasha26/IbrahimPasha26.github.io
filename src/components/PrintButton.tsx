@@ -7,7 +7,7 @@ export function PrintButton() {
     <button
       type="button"
       onClick={() => window.print()}
-      className="btn-primary h-8 px-3 rounded-md text-[13px]"
+      className="btn-ink-sm"
     >
       <Printer size={14} weight="regular" aria-hidden="true" />
       Print or save PDF

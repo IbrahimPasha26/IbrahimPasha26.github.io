@@ -35,79 +35,96 @@ export function PortfolioShell() {
   }, []);
 
   return (
-    <div id="top" className="min-h-screen bg-canvas text-ink-secondary">
+    <div id="top" className="min-h-screen bg-paper text-ink-secondary">
       <Navbar onOpenCommand={() => setCommandOpen(true)} />
 
       <main id="main-content">
-        {/* Asymmetric editorial hero — calm space on left, working OMS inspector on right */}
-        <section className="pt-28 sm:pt-32 pb-20 sm:pb-24 px-6">
-          <div className="mx-auto max-w-site grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-center">
+        {/* Swiss Editorial Monograph Hero */}
+        <section className="pt-28 sm:pt-36 pb-16 sm:pb-20 px-6">
+          <div className="mx-auto max-w-site">
             <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0.96, y: 8 }}
+              initial={prefersReducedMotion ? false : { opacity: 0.96, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, ease: BASE_EASE }}
-              className="lg:col-span-6"
+              transition={{ duration: 0.42, ease: BASE_EASE }}
+              className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end"
             >
-              <p className="meta mb-5">
-                {PROFILE.role} at {PROFILE.company} · Bengaluru
-              </p>
+              <div className="lg:col-span-8">
+                <p className="meta-label mb-5 flex items-center gap-2">
+                  <span className="h-1.5 w-1.5 rounded-full bg-signal" aria-hidden="true" />
+                  <span>
+                    {PROFILE.role} at {PROFILE.company} · {PROFILE.city}
+                  </span>
+                </p>
 
-              <h1 className="display-hero max-w-[14ch]">
-                Backend systems that stay calm under load
-              </h1>
-
-              <p className="body-lg max-w-[34rem] mt-6">
-                I build Java and Spring Boot APIs and support IBM Sterling OMS order lifecycles during US business hours, keeping inventory feeds and cross system integrations reliable.
-              </p>
-
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <a href="#contact" className="btn-primary">
-                  Get in touch
-                  <ArrowRight size={16} weight="regular" aria-hidden="true" />
-                </a>
-                <button
-                  type="button"
-                  onClick={downloadVCard}
-                  className="btn-secondary"
-                >
-                  <AddressBook size={16} weight="regular" aria-hidden="true" />
-                  Save contact
-                </button>
+                <h1 className="editorial-display">
+                  Backend systems that stay calm under load
+                </h1>
               </div>
 
-              <div className="mt-10 pt-6 hairline-t grid grid-cols-3 gap-6 max-w-[440px]">
-                <div>
-                  <div className="text-[28px] leading-[1] font-medium text-ink-primary tabular-nums">
-                    30%
-                  </div>
-                  <div className="text-[12px] leading-[16px] text-ink-muted mt-2">
-                    Fewer unauthorized logins
-                  </div>
-                </div>
-                <div>
-                  <div className="text-[28px] leading-[1] font-medium text-ink-primary tabular-nums">
-                    500+
-                  </div>
-                  <div className="text-[12px] leading-[16px] text-ink-muted mt-2">
-                    Users planned at KSCST
-                  </div>
-                </div>
-                <div>
-                  <div className="text-[28px] leading-[1] font-medium text-ink-primary tabular-nums">
-                    90+
-                  </div>
-                  <div className="text-[12px] leading-[16px] text-ink-muted mt-2">
-                    Lighthouse score
-                  </div>
+              <div className="lg:col-span-4 flex flex-col gap-6 pb-1">
+                <p className="text-[16px] leading-[26px] text-ink-secondary text-pretty">
+                  Java and Spring Boot engineering paired with daily IBM Sterling OMS production operations across US business hours.
+                </p>
+
+                <div className="flex flex-wrap items-center gap-3">
+                  <a href="#contact" className="btn-ink">
+                    Get in touch
+                    <ArrowRight size={15} weight="regular" aria-hidden="true" />
+                  </a>
+                  <button
+                    type="button"
+                    onClick={downloadVCard}
+                    className="btn-paper"
+                  >
+                    <AddressBook size={15} weight="regular" aria-hidden="true" />
+                    Save contact
+                  </button>
                 </div>
               </div>
             </motion.div>
 
+            {/* Monograph Metadata Strip */}
+            <div className="mt-14 pt-6 pb-6 rule-t rule-b grid grid-cols-2 md:grid-cols-4 gap-6">
+              <div>
+                <div className="font-serif text-[32px] leading-[1] text-ink tabular-nums">
+                  30%
+                </div>
+                <div className="text-[13px] text-ink-muted mt-1.5">
+                  Fewer unauthorized logins
+                </div>
+              </div>
+              <div>
+                <div className="font-serif text-[32px] leading-[1] text-ink tabular-nums">
+                  500+
+                </div>
+                <div className="text-[13px] text-ink-muted mt-1.5">
+                  Users planned at KSCST
+                </div>
+              </div>
+              <div>
+                <div className="font-serif text-[32px] leading-[1] text-ink tabular-nums">
+                  90+
+                </div>
+                <div className="text-[13px] text-ink-muted mt-1.5">
+                  Lighthouse performance score
+                </div>
+              </div>
+              <div>
+                <div className="font-serif text-[32px] leading-[1] text-ink tabular-nums">
+                  2026
+                </div>
+                <div className="text-[13px] text-ink-muted mt-1.5">
+                  2x Anthropic Claude certified
+                </div>
+              </div>
+            </div>
+
+            {/* Wide Featured Interactive Plate */}
             <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0.96, y: 10 }}
+              initial={prefersReducedMotion ? false : { opacity: 0.96, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.06, ease: BASE_EASE }}
-              className="lg:col-span-6"
+              transition={{ duration: 0.48, delay: 0.08, ease: BASE_EASE }}
+              className="mt-12"
             >
               <OrderPipelineDemo externalTriggerCount={demoTriggerCount} />
             </motion.div>
@@ -121,6 +138,7 @@ export function PortfolioShell() {
 
         <TaglineReveal />
 
+        {/* Dramatic dark espresso-ink plate contrast band */}
         <CapabilitiesSection />
 
         <ExperienceSection />

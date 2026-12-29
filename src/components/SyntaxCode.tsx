@@ -29,7 +29,7 @@ const KEYWORDS = new Set([
 function highlightLine(line: string, lineIndex: number) {
   const trimmed = line.trimStart();
   if (trimmed.startsWith("//") || trimmed.startsWith("--")) {
-    return <span className="text-[#6e6e75]">{line}</span>;
+    return <span className="text-[#7E786E]">{line}</span>;
   }
 
   const parts = line.split(
@@ -40,41 +40,41 @@ function highlightLine(line: string, lineIndex: number) {
     if (!part) return null;
     if (part.startsWith('"') || part.startsWith("'")) {
       return (
-        <span key={`${lineIndex}-${idx}`} className="text-[#80c7a2]">
+        <span key={`${lineIndex}-${idx}`} className="text-[#93C9A7]">
           {part}
         </span>
       );
     }
     if (part.startsWith("@")) {
       return (
-        <span key={`${lineIndex}-${idx}`} className="text-[#c4b5d6]">
+        <span key={`${lineIndex}-${idx}`} className="text-[#C7B4DF]">
           {part}
         </span>
       );
     }
     if (/^\d+$/.test(part)) {
       return (
-        <span key={`${lineIndex}-${idx}`} className="text-[#d6b485]">
+        <span key={`${lineIndex}-${idx}`} className="text-[#E5C597]">
           {part}
         </span>
       );
     }
     if (KEYWORDS.has(part)) {
       return (
-        <span key={`${lineIndex}-${idx}`} className="text-[#9ec3e6] font-medium">
+        <span key={`${lineIndex}-${idx}`} className="text-[#9EC3E6] font-medium">
           {part}
         </span>
       );
     }
     if (/^[A-Z][A-Za-z0-9_]+$/.test(part)) {
       return (
-        <span key={`${lineIndex}-${idx}`} className="text-[#e3c89e]">
+        <span key={`${lineIndex}-${idx}`} className="text-[#E5C597]">
           {part}
         </span>
       );
     }
     return (
-      <span key={`${lineIndex}-${idx}`} className="text-[#c9c9ce]">
+      <span key={`${lineIndex}-${idx}`} className="text-[#D8D2C8]">
         {part}
       </span>
     );
@@ -89,7 +89,7 @@ export function SyntaxCode({ code }: SyntaxCodeProps) {
         {lines.map((line, idx) => (
           <div key={idx} className="flex">
             <span
-              className="select-none w-8 pr-4 text-right text-[#55555c] shrink-0"
+              className="select-none w-8 pr-4 text-right text-[#615B52] shrink-0"
               aria-hidden="true"
             >
               {idx + 1}

@@ -62,7 +62,7 @@ export function CommandPalette({
         id: "demo",
         label: "Simulate stuck order",
         group: "Actions",
-        hint: "Hero",
+        hint: "Fig. 01",
         icon: "demo",
         run: () => {
           onClose();
@@ -217,7 +217,7 @@ export function CommandPalette({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.16, ease: BASE_EASE }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/65"
+            className="fixed inset-0 bg-ink/40"
             aria-hidden="true"
           />
 
@@ -226,23 +226,23 @@ export function CommandPalette({
             animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
             exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 6 }}
             transition={{ duration: 0.18, ease: BASE_EASE }}
-            className="relative z-10 w-full max-w-[540px] rounded-xl border border-lineStrong bg-surface overflow-hidden"
+            className="relative z-10 w-full max-w-[540px] rounded-xl border border-ink-ruleStrong bg-paper-bright shadow-lg overflow-hidden"
           >
-            <div className="flex items-center gap-3 border-b border-line px-4 h-12">
+            <div className="flex items-center gap-3 rule-b px-4 h-12">
               <MagnifyingGlass size={16} weight="regular" className="text-ink-muted shrink-0" aria-hidden="true" />
               <input
                 ref={inputRef}
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search"
-                className="w-full bg-transparent text-[14px] text-ink-primary placeholder:text-ink-muted focus:outline-none"
+                placeholder="Search pages, projects, or actions"
+                className="w-full bg-transparent text-[14px] text-ink placeholder:text-ink-muted focus:outline-none"
                 aria-label="Search commands"
               />
               <button
                 type="button"
                 onClick={onClose}
-                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded border border-line bg-raised text-ink-muted hover:text-ink-primary"
+                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded border border-ink-rule bg-paper text-ink-muted hover:text-ink"
                 aria-label="Close"
               >
                 <X size={14} weight="regular" />
@@ -251,11 +251,11 @@ export function CommandPalette({
 
             <div className="max-h-[320px] overflow-y-auto p-2">
               {copiedNotice ? (
-                <div className="p-6 text-center text-[13px] text-status-ok">
+                <div className="p-6 text-center text-[13px] text-signal-ok">
                   Email copied to clipboard
                 </div>
               ) : filtered.length === 0 ? (
-                <div className="p-6 text-center body-sm text-ink-muted">
+                <div className="p-6 text-center text-[14px] text-ink-muted">
                   No matching commands
                 </div>
               ) : (
@@ -272,8 +272,8 @@ export function CommandPalette({
                           aria-selected={active}
                           className={`w-full h-9 flex items-center justify-between gap-3 rounded-md px-3 text-left transition-colors duration-100 ${
                             active
-                              ? "bg-raised text-ink-primary"
-                              : "text-ink-secondary hover:bg-raised/60"
+                              ? "bg-paper-subtle text-ink"
+                              : "text-ink-secondary hover:bg-paper-subtle/60"
                           }`}
                         >
                           <span className="flex items-center gap-2.5 min-w-0">
@@ -282,7 +282,7 @@ export function CommandPalette({
                             </span>
                             <span className="text-[14px] truncate">{action.label}</span>
                           </span>
-                          <span className="meta shrink-0">{action.hint}</span>
+                          <span className="keycap shrink-0">{action.hint}</span>
                         </button>
                       </li>
                     );
@@ -291,7 +291,7 @@ export function CommandPalette({
               )}
             </div>
 
-            <div className="flex items-center justify-between border-t border-line bg-canvas px-4 py-2 meta">
+            <div className="flex items-center justify-between rule-t bg-paper px-4 py-2 meta-label">
               <span>Arrows to move</span>
               <span>Enter to select · Esc to close</span>
             </div>

@@ -4,20 +4,20 @@
 
 @layer base {
   html {
-    color-scheme: dark;
-    background-color: #111112;
-    color: #ededed;
+    color-scheme: light;
+    background-color: #f4f2ec;
+    color: #161412;
     scroll-behavior: smooth;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    scrollbar-color: #2f2f34 #111112;
+    scrollbar-color: #c9c3b7 #f4f2ec;
     scrollbar-width: thin;
   }
 
   body {
-    background-color: #111112;
-    color: #a1a1a6;
+    background-color: #f4f2ec;
+    color: #4d4841;
     overflow-x: clip;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
@@ -28,16 +28,16 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: #111112;
+    background: #f4f2ec;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #2f2f34;
+    background: #c9c3b7;
     border-radius: 4px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #3f3f46;
+    background: #a8a194;
   }
 
   em,
@@ -46,89 +46,72 @@
   }
 
   ::selection {
-    background-color: rgba(237, 237, 237, 0.16);
-    color: #ededed;
+    background-color: #161412;
+    color: #f4f2ec;
   }
 
   :focus-visible {
-    outline: 2px solid #ededed;
+    outline: 2px solid #c84317;
     outline-offset: 2px;
   }
 }
 
 @layer components {
-  /* Strict 400 / 500 type hierarchy — size and color do the work */
-  .display-hero {
-    @apply text-[38px] sm:text-[48px] lg:text-[56px] leading-[1.05] font-medium tracking-[-0.03em] text-ink-primary text-balance;
+  /* Instrument Serif editorial display — zero italics, tight tracking */
+  .editorial-display {
+    @apply font-serif text-[46px] sm:text-[64px] lg:text-[74px] leading-[0.98] font-normal tracking-[-0.025em] text-ink text-balance;
+    font-style: normal;
   }
 
-  .section-title {
-    @apply text-[28px] sm:text-[34px] leading-[1.15] font-medium tracking-[-0.02em] text-ink-primary text-balance;
+  .editorial-section {
+    @apply font-serif text-[36px] sm:text-[46px] leading-[1.04] font-normal tracking-[-0.02em] text-ink text-balance;
+    font-style: normal;
   }
 
-  .card-title {
-    @apply text-[16px] leading-[22px] font-medium text-ink-primary;
+  .editorial-quote {
+    @apply font-serif text-[34px] sm:text-[48px] lg:text-[56px] leading-[1.08] font-normal tracking-[-0.02em] text-ink;
+    font-style: normal;
   }
 
-  .body-lg {
-    @apply text-[16px] sm:text-[18px] leading-[26px] sm:leading-[28px] font-normal text-ink-secondary text-pretty;
-  }
-
-  .body-base {
-    @apply text-[15px] leading-[24px] font-normal text-ink-secondary text-pretty;
-  }
-
-  .body-sm {
-    @apply text-[14px] leading-[22px] font-normal text-ink-secondary text-pretty;
-  }
-
-  .meta {
-    @apply text-[12px] leading-[16px] font-normal font-mono text-ink-muted tabular-nums;
+  .meta-label {
+    @apply font-mono text-[12px] leading-[16px] font-normal text-ink-muted tabular-nums;
   }
 
   .keycap {
-    @apply inline-flex items-center justify-center rounded border border-line bg-raised px-1.5 py-0.5 font-mono text-[11px] leading-[14px] text-ink-muted tabular-nums;
+    @apply inline-flex items-center justify-center rounded border border-ink-rule bg-paper px-1.5 py-0.5 font-mono text-[11px] leading-[14px] text-ink-muted tabular-nums;
   }
 
-  .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-ink-primary px-4 h-10 text-[14px] font-medium text-canvas transition-[background-color,transform] duration-150 ease-base hover:bg-[#d8d8da] active:scale-[0.98] disabled:opacity-40 disabled:pointer-events-none;
+  /* Crisp tactile buttons — nested radius 8px */
+  .btn-ink {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-ink px-5 h-11 text-[14px] font-medium text-paper transition-[background-color,transform] duration-150 ease-base hover:bg-[#2a2622] active:scale-[0.98] disabled:opacity-40 disabled:pointer-events-none;
   }
 
-  .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-raised px-4 h-10 text-[14px] font-medium text-ink-primary transition-[background-color,border-color,transform] duration-150 ease-base hover:bg-hover hover:border-lineStrong active:scale-[0.98] disabled:opacity-40 disabled:pointer-events-none;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  .btn-paper {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-ink-ruleStrong bg-paper-bright px-5 h-11 text-[14px] font-medium text-ink transition-[background-color,border-color,transform] duration-150 ease-base hover:bg-paper-subtle active:scale-[0.98] disabled:opacity-40 disabled:pointer-events-none;
   }
 
-  .btn-sm {
-    @apply inline-flex items-center justify-center gap-2 rounded-md border border-line bg-raised px-3 h-8 text-[13px] font-medium text-ink-primary transition-[background-color,border-color,transform] duration-150 ease-base hover:bg-hover hover:border-lineStrong active:scale-[0.98] disabled:opacity-40 disabled:pointer-events-none;
+  .btn-ink-sm {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md bg-ink px-3.5 h-8 text-[13px] font-medium text-paper transition-[background-color,transform] duration-150 ease-base hover:bg-[#2a2622] active:scale-[0.98] disabled:opacity-40 disabled:pointer-events-none;
   }
 
-  .btn-nav {
-    @apply inline-flex items-center justify-center gap-2 rounded-md bg-ink-primary px-3 h-8 text-[13px] font-medium text-canvas transition-[background-color,transform] duration-150 ease-base hover:bg-[#d8d8da] active:scale-[0.98];
+  .btn-paper-sm {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md border border-ink-ruleStrong bg-paper-bright px-3 h-8 text-[13px] font-medium text-ink transition-[background-color,transform] duration-150 ease-base hover:bg-paper-subtle active:scale-[0.98] disabled:opacity-40 disabled:pointer-events-none;
   }
 
-  .panel {
-    @apply rounded-2xl border border-line bg-surface;
+  .field-paper {
+    @apply w-full rounded-lg border border-ink-ruleStrong bg-paper-bright px-3.5 py-2.5 text-[14px] leading-[22px] text-ink placeholder:text-ink-muted transition-[border-color,background-color] duration-150 ease-base focus:outline-none focus:border-ink;
   }
 
-  .card {
-    @apply rounded-xl border border-line bg-surface;
+  .tag-paper {
+    @apply inline-flex items-center rounded border border-ink-rule bg-paper-subtle px-2 py-0.5 font-mono text-[12px] leading-[16px] text-ink-secondary;
   }
 
-  .field {
-    @apply w-full rounded-lg border border-line bg-canvas px-3 py-2 text-[14px] leading-[22px] text-ink-primary placeholder:text-ink-muted transition-[border-color,background-color] duration-150 ease-base focus:outline-none focus:border-lineStrong;
+  .rule-t {
+    border-top: 1px solid rgba(22, 20, 18, 0.12);
   }
 
-  .tag {
-    @apply inline-flex items-center rounded border border-line bg-raised px-2 py-0.5 font-mono text-[12px] leading-[16px] text-ink-secondary;
-  }
-
-  .hairline-t {
-    border-top: 1px solid rgba(237, 237, 237, 0.08);
-  }
-
-  .hairline-b {
-    border-bottom: 1px solid rgba(237, 237, 237, 0.08);
+  .rule-b {
+    border-bottom: 1px solid rgba(22, 20, 18, 0.12);
   }
 }
 

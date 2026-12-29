@@ -67,24 +67,34 @@ export function CapabilitiesSection() {
   };
 
   return (
-    <section id="capabilities" className="scroll-mt-20 hairline-t py-20 sm:py-24 px-6">
+    <section
+      id="capabilities"
+      className="scroll-mt-16 bg-obsidian text-obsidian-ink py-24 sm:py-28 px-6"
+    >
       <div className="mx-auto max-w-site">
-        <RevealSection className="max-w-prose mb-10">
-          <p className="meta mb-3">Workbench</p>
-          <h2 className="section-title">
-            Code patterns from daily backend work
-          </h2>
-          <p className="body-base mt-3">
-            Select a module and run the sample to preview expected output. Snippets are illustrative and contain no internal employer data.
+        <RevealSection className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12">
+          <div className="lg:col-span-8">
+            <div className="flex items-center gap-2 mb-4">
+              <span className="h-1.5 w-1.5 rounded-full bg-signal" aria-hidden="true" />
+              <p className="font-mono text-[12px] leading-[16px] text-obsidian-muted tabular-nums">
+                Workbench · Fig. 02
+              </p>
+            </div>
+            <h2 className="font-serif text-[36px] sm:text-[48px] leading-[1.04] font-normal tracking-[-0.02em] text-obsidian-ink text-balance">
+              Code patterns from daily backend work
+            </h2>
+          </div>
+          <p className="lg:col-span-4 text-[14px] leading-[22px] text-obsidian-secondary">
+            Select a module and run the sample to preview expected output. All snippets are illustrative and contain no internal employer data.
           </p>
         </RevealSection>
 
-        <RevealSection className="panel overflow-hidden">
-          {/* Tab bar */}
+        <RevealSection className="rounded-xl border border-obsidian-rule bg-obsidian-surface overflow-hidden">
+          {/* Tab bar with Braun signal-orange active underline */}
           <div
             role="tablist"
             aria-label="Backend modules"
-            className="flex flex-wrap items-center gap-1 border-b border-line bg-surface px-4 py-2"
+            className="flex flex-wrap items-center gap-1 border-b border-obsidian-rule bg-obsidian px-4 sm:px-6"
           >
             {CAPABILITY_TABS.map((tab) => {
               const isSelected = tab.id === activeTab.id;
@@ -100,13 +110,19 @@ export function CapabilitiesSection() {
                     setCopiedCode(false);
                     setRunState("idle");
                   }}
-                  className={`rounded-md px-3 h-8 text-[13px] transition-colors duration-150 ${
+                  className={`relative px-3.5 h-12 text-[13px] transition-colors duration-150 ${
                     isSelected
-                      ? "bg-raised text-ink-primary font-medium"
-                      : "text-ink-muted hover:text-ink-primary"
+                      ? "text-obsidian-ink font-medium"
+                      : "text-obsidian-muted hover:text-obsidian-ink"
                   }`}
                 >
                   {tab.label}
+                  {isSelected && (
+                    <span
+                      className="absolute inset-x-3 bottom-0 h-[2px] bg-signal"
+                      aria-hidden="true"
+                    />
+                  )}
                 </button>
               );
             })}
@@ -117,7 +133,7 @@ export function CapabilitiesSection() {
             role="tabpanel"
             className="grid grid-cols-1 lg:grid-cols-12"
           >
-            <div className="lg:col-span-5 p-6 border-b lg:border-b-0 lg:border-r border-line flex flex-col justify-between gap-6">
+            <div className="lg:col-span-5 p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-obsidian-rule flex flex-col justify-between gap-8">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeTab.id}
@@ -126,17 +142,22 @@ export function CapabilitiesSection() {
                   exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
                   transition={{ duration: 0.18, ease: BASE_EASE }}
                 >
-                  <p className="meta mb-2">{activeTab.codeLanguage}</p>
-                  <h3 className="text-[20px] leading-[26px] font-medium text-ink-primary">
+                  <p className="font-mono text-[12px] text-obsidian-muted mb-3">
+                    {activeTab.codeLanguage}
+                  </p>
+                  <h3 className="font-serif text-[28px] leading-[32px] font-normal tracking-[-0.015em] text-obsidian-ink">
                     {activeTab.title}
                   </h3>
-                  <p className="body-sm text-ink-secondary mt-3">
+                  <p className="text-[14px] leading-[22px] text-obsidian-secondary mt-3">
                     {activeTab.description}
                   </p>
 
-                  <div className="mt-5 flex flex-wrap gap-2">
+                  <div className="mt-6 flex flex-wrap gap-2">
                     {activeTab.skills.map((skill) => (
-                      <span key={skill} className="tag">
+                      <span
+                        key={skill}
+                        className="inline-flex items-center rounded border border-obsidian-rule bg-obsidian-raised px-2.5 py-0.5 font-mono text-[12px] text-obsidian-secondary"
+                      >
                         {skill}
                       </span>
                     ))}
@@ -144,14 +165,14 @@ export function CapabilitiesSection() {
                 </motion.div>
               </AnimatePresence>
 
-              <p className="text-[12px] leading-[16px] text-ink-muted">
-                Simulated client side output for illustration
+              <p className="font-mono text-[11px] leading-[16px] text-obsidian-muted">
+                Simulated client-side output for illustration
               </p>
             </div>
 
-            <div className="lg:col-span-7 bg-canvas flex flex-col">
-              <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 border-b border-line bg-surface/60">
-                <span className="meta text-ink-primary truncate">
+            <div className="lg:col-span-7 bg-obsidian flex flex-col">
+              <div className="flex flex-wrap items-center justify-between gap-3 px-5 sm:px-6 py-3 border-b border-obsidian-rule bg-obsidian-surface/60">
+                <span className="font-mono text-[12px] text-obsidian-ink truncate">
                   {activeTab.codeTitle}
                 </span>
 
@@ -160,19 +181,19 @@ export function CapabilitiesSection() {
                     type="button"
                     onClick={handleRun}
                     disabled={runState === "running"}
-                    className="btn-primary h-7 px-3 rounded-md text-[12px]"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-md bg-signal hover:bg-signal-hover px-3.5 h-8 text-[12px] font-medium text-paper transition-[background-color,transform] duration-150 ease-base active:scale-[0.98] disabled:opacity-50"
                   >
-                    <Play size={12} weight="regular" aria-hidden="true" />
-                    {runState === "running" ? "Running" : "Run"}
+                    <Play size={12} weight="fill" aria-hidden="true" />
+                    {runState === "running" ? "Running" : "Run sample"}
                   </button>
                   <button
                     type="button"
                     onClick={handleCopyCode}
-                    className="btn-sm h-7 px-2.5 text-[12px]"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-md border border-obsidian-rule bg-obsidian-raised hover:bg-[#312d28] px-3 h-8 text-[12px] font-medium text-obsidian-ink transition-colors duration-150"
                   >
                     {copiedCode ? (
                       <>
-                        <Check size={12} weight="regular" className="text-status-ok" aria-hidden="true" />
+                        <Check size={12} weight="regular" className="text-[#87C9A5]" aria-hidden="true" />
                         Copied
                       </>
                     ) : (
@@ -185,7 +206,7 @@ export function CapabilitiesSection() {
                 </div>
               </div>
 
-              <div className="p-5 flex-1">
+              <div className="p-5 sm:p-6 flex-1">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeTab.id}
@@ -199,22 +220,22 @@ export function CapabilitiesSection() {
                 </AnimatePresence>
               </div>
 
-              <div className="border-t border-line bg-surface/40 px-5 py-4">
+              <div className="border-t border-obsidian-rule bg-obsidian-surface/60 px-5 sm:px-6 py-4">
                 {runState === "done" ? (
                   <div>
-                    <div className="flex items-center justify-between gap-2 mb-2 meta">
-                      <span className="text-status-ok">{simOutput.status}</span>
-                      <span>{simOutput.latency} simulated</span>
+                    <div className="flex items-center justify-between gap-2 mb-2 font-mono text-[12px] tabular-nums">
+                      <span className="text-[#87C9A5]">{simOutput.status}</span>
+                      <span className="text-obsidian-muted">{simOutput.latency} simulated</span>
                     </div>
-                    <pre className="overflow-x-auto font-mono text-[12px] leading-[20px] text-ink-primary tabular-nums">
+                    <pre className="overflow-x-auto font-mono text-[12px] leading-[20px] text-obsidian-ink tabular-nums">
                       <code>{simOutput.output}</code>
                     </pre>
                   </div>
                 ) : (
-                  <p className="meta">
+                  <p className="font-mono text-[12px] text-obsidian-muted">
                     {runState === "running"
                       ? "Executing sample"
-                      : "Press Run to preview sample output"}
+                      : "Press Run sample to preview expected output"}
                   </p>
                 )}
               </div>
@@ -222,17 +243,17 @@ export function CapabilitiesSection() {
           </div>
         </RevealSection>
 
-        {/* Quiet hairline skills index — zero icon boxes */}
-        <RevealSection className="mt-12 hairline-t hairline-b divide-y divide-line">
+        {/* Quiet hairline technical stack index on dark ink */}
+        <RevealSection className="mt-14 border-t border-b border-obsidian-rule divide-y divide-obsidian-rule">
           {TOOL_GROUPS.map((group) => (
             <div
               key={group.category}
               className="py-4 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline"
             >
-              <div className="md:col-span-3 text-[13px] font-medium text-ink-primary">
+              <div className="md:col-span-3 font-mono text-[12px] text-obsidian-muted">
                 {group.category}
               </div>
-              <div className="md:col-span-9 text-[14px] leading-[22px] text-ink-secondary">
+              <div className="md:col-span-9 text-[14px] leading-[22px] text-obsidian-ink">
                 {group.items.join(" · ")}
               </div>
             </div>

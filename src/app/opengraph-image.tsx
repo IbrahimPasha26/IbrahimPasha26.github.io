@@ -15,10 +15,10 @@ export default async function OgImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#111112",
+          backgroundColor: "#F4F2EC",
           padding: "72px",
-          color: "#EDEDED",
-          border: "1px solid rgba(237,237,237,0.1)",
+          color: "#161412",
+          border: "1px solid rgba(22,20,18,0.12)",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
@@ -28,14 +28,14 @@ export default async function OgImage() {
                 width: "12px",
                 height: "12px",
                 borderRadius: "9999px",
-                backgroundColor: "#4CC38A",
+                backgroundColor: "#C84317",
               }}
             />
-            <div style={{ fontSize: "24px", fontWeight: 500, color: "#EDEDED" }}>
+            <div style={{ fontSize: "24px", fontWeight: 500, color: "#161412" }}>
               Ibrahim Pasha J
             </div>
           </div>
-          <div style={{ fontSize: "18px", color: "#85858B" }}>
+          <div style={{ fontSize: "18px", color: "#706A61" }}>
             Bengaluru · IST and US hours
           </div>
         </div>
@@ -44,15 +44,15 @@ export default async function OgImage() {
           <div
             style={{
               fontSize: "64px",
-              fontWeight: 500,
-              lineHeight: 1.06,
-              letterSpacing: "-0.03em",
-              color: "#EDEDED",
+              fontWeight: 400,
+              lineHeight: 1.04,
+              letterSpacing: "-0.025em",
+              color: "#161412",
             }}
           >
             Backend systems that stay calm under load
           </div>
-          <div style={{ fontSize: "26px", color: "#A1A1A6" }}>
+          <div style={{ fontSize: "26px", color: "#4D4841" }}>
             Java · Spring Boot · SQL · IBM Sterling OMS
           </div>
         </div>
@@ -62,10 +62,10 @@ export default async function OgImage() {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderTop: "1px solid rgba(237,237,237,0.1)",
+            borderTop: "1px solid rgba(22,20,18,0.12)",
             paddingTop: "24px",
             fontSize: "20px",
-            color: "#85858B",
+            color: "#706A61",
           }}
         >
           <div>Software Engineer Analyst at Capgemini</div>
