@@ -2,42 +2,21 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import {
-  Check,
-  Copy,
-  Play,
-  Code,
-  Cpu,
-  Database,
-  PlugsConnected,
-  Layout,
-  CircleNotch,
-} from "@phosphor-icons/react";
+import { Check, Copy, Play } from "@phosphor-icons/react";
 import { CAPABILITY_TABS, TOOL_GROUPS } from "@/lib/portfolio-data";
 import { BASE_EASE, RevealSection, usePrefersReducedMotion } from "./MotionPrimitives";
 import { SyntaxCode } from "./SyntaxCode";
-import { TiltCard } from "./TiltCard";
-
-const ICONS = [Code, Cpu, PlugsConnected, Database, Layout];
-const TONES = [
-  "text-cyber-cyan border-cyber-cyan/35 bg-cyber-cyan/10",
-  "text-[#C4B5FD] border-cyber-violet/40 bg-cyber-violet/15",
-  "text-cyber-magenta border-cyber-magenta/35 bg-cyber-magenta/10",
-  "text-cyber-emerald border-cyber-emerald/35 bg-cyber-emerald/10",
-  "text-cyber-amber border-cyber-amber/35 bg-cyber-amber/10",
-];
 
 const SIMULATED_OUTPUTS: Record<string, { status: string; latency: string; output: string }> = {
   oms: {
-    status: "QUERY OK · 2 rows (sample)",
+    status: "2 rows returned (sample)",
     latency: "18ms",
-    output: `ORDER_NO      | STATUS | HOLD | ACTION
---------------+--------+------+-------------------------
-ORD_48291     | 3200   | Y    | Replay SAP confirmation
-ORD_48294     | 1500   | Y    | Verify inventory feed`,
+    output: `ORDER_NO    STATUS  HOLD  NEXT_ACTION
+ORD_48291   3200    Y     Replay SAP confirmation
+ORD_48294   1500    Y     Verify inventory feed`,
   },
   backend: {
-    status: "HTTP 200 OK · JSON",
+    status: "200 OK · application/json",
     latency: "12ms",
     output: `{
   "traineeId": "TRN-204",
@@ -47,16 +26,16 @@ ORD_48294     | 1500   | Y    | Verify inventory feed`,
 }`,
   },
   security: {
-    status: "HTTP 401 -> 200 OK · JWT Verified",
+    status: "Access check verified",
     latency: "9ms",
-    output: `GET /api/tenders/active  [no token]   -> 401 Unauthorized
-GET /api/tenders/active  [ROLE_BIDDER] -> 200 OK (signature valid)`,
+    output: `GET /api/tenders/active  [no token]     401 Unauthorized
+GET /api/tenders/active  [ROLE_BIDDER]  200 OK`,
   },
   data: {
-    status: "HIBERNATE FETCH · 1 SQL round trip",
+    status: "1 query executed",
     latency: "14ms",
-    output: `BEFORE (N+1) : 41 SQL queries  |  186ms
-AFTER  (JOIN):  1 SQL query    |   14ms  (Lighthouse 90+)`,
+    output: `Before (N+1)     41 SQL queries   186ms
+After (FETCH)     1 SQL query      14ms`,
   },
 };
 
@@ -84,28 +63,28 @@ export function CapabilitiesSection() {
     setRunState("running");
     window.setTimeout(() => {
       setRunState("done");
-    }, prefersReducedMotion ? 50 : 280);
+    }, prefersReducedMotion ? 40 : 220);
   };
 
   return (
-    <section id="capabilities" className="scroll-mt-24 hud-divider relative py-20 md:py-24 px-4 sm:px-6">
+    <section id="capabilities" className="scroll-mt-20 hairline-t py-20 sm:py-24 px-6">
       <div className="mx-auto max-w-site">
-        <RevealSection className="max-w-hero mb-10">
-          <span className="hud-eyebrow mb-4">HOLO_WORKBENCH // EXECUTABLE</span>
-          <h2 className="heading-2 text-white">
-            Architecture patterns &amp;{" "}
-            <span className="cyber-accent-text">interactive console</span>
+        <RevealSection className="max-w-prose mb-10">
+          <p className="meta mb-3">Workbench</p>
+          <h2 className="section-title">
+            Code patterns from daily backend work
           </h2>
-          <p className="body-6 text-ink-muted mt-3">
-            Switch modules and hit <strong className="text-cyber-emerald font-semibold">RUN</strong> to preview simulated output for each backend pattern.
+          <p className="body-base mt-3">
+            Select a module and run the sample to preview expected output. Snippets are illustrative and contain no internal employer data.
           </p>
         </RevealSection>
 
-        <RevealSection>
+        <RevealSection className="panel overflow-hidden">
+          {/* Tab bar */}
           <div
             role="tablist"
-            aria-label="Engineering workbench tabs"
-            className="inline-flex flex-wrap gap-1.5 rounded-2xl border border-cyber-cyan/25 bg-[#070B1E]/85 p-1.5 backdrop-blur-xl mb-6"
+            aria-label="Backend modules"
+            className="flex flex-wrap items-center gap-1 border-b border-line bg-surface px-4 py-2"
           >
             {CAPABILITY_TABS.map((tab) => {
               const isSelected = tab.id === activeTab.id;
@@ -121,22 +100,13 @@ export function CapabilitiesSection() {
                     setCopiedCode(false);
                     setRunState("idle");
                   }}
-                  className={`relative rounded-xl px-4 py-2 font-mono text-xs font-semibold transition-colors ${
-                    isSelected ? "text-[#02050E]" : "text-ink-muted hover:text-white"
+                  className={`rounded-md px-3 h-8 text-[13px] transition-colors duration-150 ${
+                    isSelected
+                      ? "bg-raised text-ink-primary font-medium"
+                      : "text-ink-muted hover:text-ink-primary"
                   }`}
                 >
-                  {isSelected && (
-                    <motion.span
-                      layoutId="cyber-tab-beam"
-                      transition={{ duration: prefersReducedMotion ? 0.01 : 0.32, ease: BASE_EASE }}
-                      className="absolute inset-0 rounded-xl shadow-[0_0_24px_-6px_rgba(0,240,255,0.85)]"
-                      style={{
-                        background: "linear-gradient(115deg, #00F0FF 0%, #8B5CF6 60%, #10F5A0 100%)",
-                      }}
-                      aria-hidden="true"
-                    />
-                  )}
-                  <span className="relative z-10">{tab.label}</span>
+                  {tab.label}
                 </button>
               );
             })}
@@ -145,26 +115,28 @@ export function CapabilitiesSection() {
           <div
             id={`panel-${activeTab.id}`}
             role="tabpanel"
-            className="hud-panel hud-corners grid grid-cols-1 lg:grid-cols-12 gap-6 p-5 sm:p-6 overflow-hidden"
+            className="grid grid-cols-1 lg:grid-cols-12"
           >
-            <div className="lg:col-span-5 flex flex-col justify-between gap-6">
+            <div className="lg:col-span-5 p-6 border-b lg:border-b-0 lg:border-r border-line flex flex-col justify-between gap-6">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeTab.id}
-                  initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}
+                  initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 6 }}
                   animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
-                  exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
-                  transition={{ duration: 0.24, ease: BASE_EASE }}
+                  exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
+                  transition={{ duration: 0.18, ease: BASE_EASE }}
                 >
-                  <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-cyber-cyan mb-2">
-                    MODULE // {activeTab.codeLanguage}
-                  </div>
-                  <h3 className="heading-5 text-white">{activeTab.title}</h3>
-                  <p className="body-6 text-ink-muted mt-3">{activeTab.description}</p>
+                  <p className="meta mb-2">{activeTab.codeLanguage}</p>
+                  <h3 className="text-[20px] leading-[26px] font-medium text-ink-primary">
+                    {activeTab.title}
+                  </h3>
+                  <p className="body-sm text-ink-secondary mt-3">
+                    {activeTab.description}
+                  </p>
 
                   <div className="mt-5 flex flex-wrap gap-2">
                     {activeTab.skills.map((skill) => (
-                      <span key={skill} className="term-chip">
+                      <span key={skill} className="tag">
                         {skill}
                       </span>
                     ))}
@@ -172,141 +144,99 @@ export function CapabilitiesSection() {
                 </motion.div>
               </AnimatePresence>
 
-              <p className="font-mono text-[11px] text-ink-subtle">
-                Click RUN inside the editor to simulate sample output. No live database connected.
+              <p className="text-[12px] leading-[16px] text-ink-muted">
+                Simulated client side output for illustration
               </p>
             </div>
 
-            <div className="lg:col-span-7 rounded-2xl border border-cyber-cyan/25 bg-[#030510] overflow-hidden flex flex-col">
-              <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 border-b border-cyber-cyan/15 bg-[#070B1E]/90">
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="hidden sm:flex items-center gap-1.5" aria-hidden="true">
-                    <span className="h-2.5 w-2.5 rounded-full bg-cyber-crimson/80" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-cyber-amber/80" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-cyber-emerald/80" />
-                  </div>
-                  <span className="font-mono text-xs text-white truncate">
-                    {activeTab.codeTitle}
-                  </span>
-                </div>
+            <div className="lg:col-span-7 bg-canvas flex flex-col">
+              <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 border-b border-line bg-surface/60">
+                <span className="meta text-ink-primary truncate">
+                  {activeTab.codeTitle}
+                </span>
 
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={handleRun}
                     disabled={runState === "running"}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-cyber-emerald/45 bg-cyber-emerald/15 px-3 py-1 font-mono text-[11px] font-semibold text-cyber-emerald hover:bg-cyber-emerald/25 transition-colors disabled:opacity-60"
+                    className="btn-primary h-7 px-3 rounded-md text-[12px]"
                   >
-                    {runState === "running" ? (
-                      <>
-                        <CircleNotch size={12} weight="bold" className="animate-spin" aria-hidden="true" />
-                        RUNNING
-                      </>
-                    ) : (
-                      <>
-                        <Play size={12} weight="fill" aria-hidden="true" />
-                        RUN
-                      </>
-                    )}
+                    <Play size={12} weight="regular" aria-hidden="true" />
+                    {runState === "running" ? "Running" : "Run"}
                   </button>
-
                   <button
                     type="button"
                     onClick={handleCopyCode}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-cyber-cyan/25 bg-cyber-cyan/10 px-2.5 py-1 font-mono text-[11px] text-cyber-cyan hover:bg-cyber-cyan/20 transition-colors"
+                    className="btn-sm h-7 px-2.5 text-[12px]"
                   >
                     {copiedCode ? (
                       <>
-                        <Check size={12} weight="bold" className="text-cyber-emerald" aria-hidden="true" />
-                        COPIED
+                        <Check size={12} weight="regular" className="text-status-ok" aria-hidden="true" />
+                        Copied
                       </>
                     ) : (
                       <>
-                        <Copy size={12} weight="bold" aria-hidden="true" />
-                        COPY
+                        <Copy size={12} weight="regular" aria-hidden="true" />
+                        Copy
                       </>
                     )}
                   </button>
                 </div>
               </div>
 
-              <div className="p-4 flex-1">
+              <div className="p-5 flex-1">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeTab.id}
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    transition={{ duration: 0.2, ease: BASE_EASE }}
+                    transition={{ duration: 0.16, ease: BASE_EASE }}
                   >
                     <SyntaxCode code={activeTab.codeSnippet} />
                   </motion.div>
                 </AnimatePresence>
               </div>
 
-              {/* Interactive Simulated Output Console */}
-              <div className="border-t border-cyber-cyan/15 bg-[#050816] px-4 py-3">
-                <AnimatePresence mode="wait">
-                  {runState === "done" ? (
-                    <motion.div
-                      key={`out-${activeTab.id}`}
-                      initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 4 }}
-                      animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ duration: 0.2, ease: BASE_EASE }}
-                    >
-                      <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider mb-2">
-                        <span className="text-cyber-emerald font-semibold">{simOutput.status}</span>
-                        <span className="text-cyber-cyan">{simOutput.latency} (simulated)</span>
-                      </div>
-                      <pre className="overflow-x-auto font-mono text-[11px] leading-5 text-ink-secondary">
-                        <code>{simOutput.output}</code>
-                      </pre>
-                    </motion.div>
-                  ) : (
-                    <div className="flex items-center justify-between font-mono text-[11px] text-ink-subtle">
-                      <span>
-                        {runState === "running"
-                          ? "Executing illustrative sample..."
-                          : "Output console ready — press RUN to simulate execution"}
-                      </span>
-                      <span className="text-cyber-cyan/70">{activeTab.codeLanguage}</span>
+              <div className="border-t border-line bg-surface/40 px-5 py-4">
+                {runState === "done" ? (
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-2 meta">
+                      <span className="text-status-ok">{simOutput.status}</span>
+                      <span>{simOutput.latency} simulated</span>
                     </div>
-                  )}
-                </AnimatePresence>
+                    <pre className="overflow-x-auto font-mono text-[12px] leading-[20px] text-ink-primary tabular-nums">
+                      <code>{simOutput.output}</code>
+                    </pre>
+                  </div>
+                ) : (
+                  <p className="meta">
+                    {runState === "running"
+                      ? "Executing sample"
+                      : "Press Run to preview sample output"}
+                  </p>
+                )}
               </div>
             </div>
           </div>
         </RevealSection>
 
-        <RevealSection className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          {TOOL_GROUPS.map((group, idx) => {
-            const Icon = ICONS[idx % ICONS.length];
-            const tone = TONES[idx % TONES.length];
-            return (
-              <TiltCard
-                key={group.category}
-                maxTilt={5}
-                className="hud-card p-5 hover:border-cyber-cyan/35 transition-colors"
-              >
-                <span
-                  className={`inline-flex h-9 w-9 items-center justify-center rounded-xl border mb-4 ${tone}`}
-                >
-                  <Icon size={18} weight="duotone" aria-hidden="true" />
-                </span>
-                <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-white mb-3">
-                  {group.category}
-                </h3>
-                <ul className="flex flex-col gap-1.5">
-                  {group.items.map((item) => (
-                    <li key={item} className="caption-2 text-ink-muted">
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </TiltCard>
-            );
-          })}
+        {/* Quiet hairline skills index — zero icon boxes */}
+        <RevealSection className="mt-12 hairline-t hairline-b divide-y divide-line">
+          {TOOL_GROUPS.map((group) => (
+            <div
+              key={group.category}
+              className="py-4 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline"
+            >
+              <div className="md:col-span-3 text-[13px] font-medium text-ink-primary">
+                {group.category}
+              </div>
+              <div className="md:col-span-9 text-[14px] leading-[22px] text-ink-secondary">
+                {group.items.join(" · ")}
+              </div>
+            </div>
+          ))}
         </RevealSection>
       </div>
     </section>

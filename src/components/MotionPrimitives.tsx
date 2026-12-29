@@ -5,7 +5,6 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 export const BASE_EASE = [0.22, 1, 0.36, 1] as const;
 
 export function usePrefersReducedMotion(): boolean {
-  // Always start false so SSR and first client hydration render match identically
   const [reduced, setReduced] = useState(false);
 
   useEffect(() => {
@@ -31,7 +30,7 @@ export function RevealSection({
   children,
   className = "",
   delay = 0,
-  yOffset = 32,
+  yOffset = 12,
 }: RevealSectionProps) {
   const ref = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = usePrefersReducedMotion();
@@ -76,9 +75,7 @@ export function RevealSection({
     const onScrollFallback = () => {
       if (rafId) return;
       rafId = window.requestAnimationFrame(() => {
-        if (checkAlreadyPast()) {
-          observer.disconnect();
-        }
+        if (checkAlreadyPast()) observer.disconnect();
         rafId = 0;
       });
     };
@@ -104,9 +101,8 @@ export function RevealSection({
         opacity: show ? 1 : 0,
         transform: show || prefersReducedMotion ? "translateY(0px)" : `translateY(${yOffset}px)`,
         transition: prefersReducedMotion
-          ? "opacity 200ms cubic-bezier(0.22, 1, 0.36, 1)"
-          : `opacity 650ms cubic-bezier(0.22, 1, 0.36, 1) ${delay}s, transform 650ms cubic-bezier(0.22, 1, 0.36, 1) ${delay}s`,
-        willChange: show ? "auto" : "opacity, transform",
+          ? "opacity 160ms cubic-bezier(0.22, 1, 0.36, 1)"
+          : `opacity 420ms cubic-bezier(0.22, 1, 0.36, 1) ${delay}s, transform 420ms cubic-bezier(0.22, 1, 0.36, 1) ${delay}s`,
       }}
     >
       {children}

@@ -2,20 +2,20 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import {
-  MagnifyingGlass,
+  AddressBook,
   ArrowRight,
-  WarningCircle,
   Copy,
   FileText,
   FolderOpen,
-  AddressBook,
+  MagnifyingGlass,
+  Warning,
   X,
 } from "@phosphor-icons/react";
 import { PROFILE, PROJECTS, type ProjectItem } from "@/lib/portfolio-data";
 import { downloadVCard } from "@/lib/vcard";
-import { BASE_EASE } from "./MotionPrimitives";
+import { BASE_EASE, usePrefersReducedMotion } from "./MotionPrimitives";
 
 interface CommandAction {
   id: string;
@@ -44,7 +44,7 @@ export function CommandPalette({
   const [query, setQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [copiedNotice, setCopiedNotice] = useState(false);
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = usePrefersReducedMotion();
 
   const actions: CommandAction[] = useMemo(() => {
     const goTo = (hash: string) => {
@@ -60,22 +60,23 @@ export function CommandPalette({
     const base: CommandAction[] = [
       {
         id: "demo",
-        label: "Simulate stuck order incident",
-        group: "Interactive",
-        hint: "Hero demo",
+        label: "Simulate stuck order",
+        group: "Actions",
+        hint: "Hero",
         icon: "demo",
         run: () => {
           onClose();
           onTriggerDemo();
-          const el = document.getElementById("pipeline-demo");
-          el?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "center" });
+          document
+            .getElementById("pipeline-demo")
+            ?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "center" });
         },
       },
       {
         id: "copy-email",
         label: `Copy email (${PROFILE.email})`,
-        group: "Quick actions",
-        hint: "Clipboard",
+        group: "Actions",
+        hint: "Copy",
         icon: "copy",
         run: async () => {
           try {
@@ -84,16 +85,27 @@ export function CommandPalette({
             window.setTimeout(() => {
               setCopiedNotice(false);
               onClose();
-            }, 900);
+            }, 800);
           } catch {
             onClose();
           }
         },
       },
       {
+        id: "vcard",
+        label: "Save contact card (.vcf)",
+        group: "Actions",
+        hint: "Download",
+        icon: "vcard",
+        run: () => {
+          downloadVCard();
+          onClose();
+        },
+      },
+      {
         id: "resume",
-        label: "Open printable resume",
-        group: "Quick actions",
+        label: "Open resume",
+        group: "Pages",
         hint: "/resume",
         icon: "resume",
         run: () => {
@@ -101,29 +113,18 @@ export function CommandPalette({
           router.push("/resume");
         },
       },
-      {
-        id: "vcard",
-        label: "Download contact card (.vcf)",
-        group: "Quick actions",
-        hint: "vCard",
-        icon: "vcard",
-        run: () => {
-          downloadVCard();
-          onClose();
-        },
-      },
-      { id: "nav-work", label: "Go to selected systems", group: "Navigate", hint: "#work", icon: "nav", run: () => goTo("work") },
-      { id: "nav-craft", label: "Go to technical craft", group: "Navigate", hint: "#capabilities", icon: "nav", run: () => goTo("capabilities") },
-      { id: "nav-exp", label: "Go to experience and credentials", group: "Navigate", hint: "#experience", icon: "nav", run: () => goTo("experience") },
-      { id: "nav-faq", label: "Go to FAQ", group: "Navigate", hint: "#faq", icon: "nav", run: () => goTo("faq") },
-      { id: "nav-contact", label: "Go to contact form", group: "Navigate", hint: "#contact", icon: "nav", run: () => goTo("contact") },
+      { id: "nav-work", label: "Work", group: "Sections", hint: "#work", icon: "nav", run: () => goTo("work") },
+      { id: "nav-craft", label: "Workbench", group: "Sections", hint: "#capabilities", icon: "nav", run: () => goTo("capabilities") },
+      { id: "nav-exp", label: "Experience", group: "Sections", hint: "#experience", icon: "nav", run: () => goTo("experience") },
+      { id: "nav-faq", label: "Questions", group: "Sections", hint: "#faq", icon: "nav", run: () => goTo("faq") },
+      { id: "nav-contact", label: "Contact", group: "Sections", hint: "#contact", icon: "nav", run: () => goTo("contact") },
     ];
 
-    const projectActions: CommandAction[] = PROJECTS.map((project) => ({
+    const projectActions: CommandAction[] = PROJECTS.map((project, idx) => ({
       id: `proj-${project.id}`,
       label: project.title,
-      group: "Case studies",
-      hint: project.code,
+      group: "Projects",
+      hint: `0${idx + 1}`,
       icon: "project",
       run: () => {
         onClose();
@@ -148,7 +149,7 @@ export function CommandPalette({
       setSelectedIndex(0);
       setCopiedNotice(false);
       document.body.style.overflow = "hidden";
-      window.setTimeout(() => inputRef.current?.focus(), 40);
+      window.setTimeout(() => inputRef.current?.focus(), 30);
     } else {
       document.body.style.overflow = "";
     }
@@ -184,19 +185,20 @@ export function CommandPalette({
   }, [open, filtered, selectedIndex, onClose]);
 
   const renderIcon = (kind: CommandAction["icon"]) => {
+    const props = { size: 16, weight: "regular" as const, className: "text-ink-muted" };
     switch (kind) {
       case "demo":
-        return <WarningCircle size={16} weight="bold" className="text-signal-warn" />;
+        return <Warning {...props} />;
       case "copy":
-        return <Copy size={16} weight="bold" className="text-ink-muted" />;
+        return <Copy {...props} />;
       case "resume":
-        return <FileText size={16} weight="bold" className="text-ink-muted" />;
+        return <FileText {...props} />;
       case "vcard":
-        return <AddressBook size={16} weight="bold" className="text-ink-muted" />;
+        return <AddressBook {...props} />;
       case "project":
-        return <FolderOpen size={16} weight="bold" className="text-ink-muted" />;
+        return <FolderOpen {...props} />;
       default:
-        return <ArrowRight size={16} weight="bold" className="text-ink-subtle" />;
+        return <ArrowRight {...props} />;
     }
   };
 
@@ -207,57 +209,57 @@ export function CommandPalette({
           className="fixed inset-0 z-[60] flex items-start justify-center pt-[12vh] px-4"
           role="dialog"
           aria-modal="true"
-          aria-label="Command palette"
+          aria-label="Command menu"
         >
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.2, ease: BASE_EASE }}
+            transition={{ duration: 0.16, ease: BASE_EASE }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#040608]/80"
+            className="fixed inset-0 bg-black/65"
             aria-hidden="true"
           />
 
           <motion.div
-            initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.98 }}
-            animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
-            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.98 }}
-            transition={{ duration: 0.25, ease: BASE_EASE }}
-            className="hud-panel hud-corners relative z-10 w-full max-w-[560px] overflow-hidden shadow-[0_0_60px_-18px_rgba(0,240,255,0.5)]"
+            initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}
+            animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
+            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 6 }}
+            transition={{ duration: 0.18, ease: BASE_EASE }}
+            className="relative z-10 w-full max-w-[540px] rounded-xl border border-lineStrong bg-surface overflow-hidden"
           >
-            <div className="flex items-center gap-3 border-b border-cyber-cyan/20 bg-[#060B1E]/90 px-4 py-3">
-              <MagnifyingGlass size={18} weight="bold" className="text-ink-subtle shrink-0" aria-hidden="true" />
+            <div className="flex items-center gap-3 border-b border-line px-4 h-12">
+              <MagnifyingGlass size={16} weight="regular" className="text-ink-muted shrink-0" aria-hidden="true" />
               <input
                 ref={inputRef}
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search commands, systems, or actions"
-                className="w-full bg-transparent body-6 text-ink-primary placeholder:text-ink-subtle focus:outline-none"
+                placeholder="Search"
+                className="w-full bg-transparent text-[14px] text-ink-primary placeholder:text-ink-muted focus:outline-none"
                 aria-label="Search commands"
               />
               <button
                 type="button"
                 onClick={onClose}
-                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-stroke-default bg-surface-card text-ink-muted hover:text-ink-primary"
-                aria-label="Close command palette"
+                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded border border-line bg-raised text-ink-muted hover:text-ink-primary"
+                aria-label="Close"
               >
-                <X size={14} weight="bold" />
+                <X size={14} weight="regular" />
               </button>
             </div>
 
-            <div className="max-h-[340px] overflow-y-auto p-2">
+            <div className="max-h-[320px] overflow-y-auto p-2">
               {copiedNotice ? (
-                <div className="p-6 text-center caption-1 text-signal-ok">
-                  Email copied to clipboard.
+                <div className="p-6 text-center text-[13px] text-status-ok">
+                  Email copied to clipboard
                 </div>
               ) : filtered.length === 0 ? (
-                <div className="p-6 text-center body-6 text-ink-muted">
-                  No matching commands. Try searching for work, resume, or stuck order.
+                <div className="p-6 text-center body-sm text-ink-muted">
+                  No matching commands
                 </div>
               ) : (
-                <ul role="listbox" aria-label="Available commands" className="flex flex-col gap-1">
+                <ul role="listbox" aria-label="Commands" className="flex flex-col gap-0.5">
                   {filtered.map((action, idx) => {
                     const active = idx === selectedIndex;
                     return (
@@ -268,24 +270,19 @@ export function CommandPalette({
                           onClick={action.run}
                           role="option"
                           aria-selected={active}
-                          className={`w-full flex items-center justify-between gap-3 rounded-xl px-3 py-2 text-left font-mono transition-colors duration-150 ${
+                          className={`w-full h-9 flex items-center justify-between gap-3 rounded-md px-3 text-left transition-colors duration-100 ${
                             active
-                              ? "bg-cyber-cyan/15 border border-cyber-cyan/45 text-white"
-                              : "border border-transparent text-ink-secondary hover:bg-white/[0.04]"
+                              ? "bg-raised text-ink-primary"
+                              : "text-ink-secondary hover:bg-raised/60"
                           }`}
                         >
-                          <div className="flex items-center gap-3 min-w-0">
-                            <span className="shrink-0" aria-hidden="true">
+                          <span className="flex items-center gap-2.5 min-w-0">
+                            <span className="w-4 shrink-0" aria-hidden="true">
                               {renderIcon(action.icon)}
                             </span>
-                            <div className="min-w-0">
-                              <div className="title-4 truncate">{action.label}</div>
-                              <div className="caption-5 text-ink-subtle">{action.group}</div>
-                            </div>
-                          </div>
-                          <span className="font-mono text-xs text-ink-subtle shrink-0">
-                            {action.hint}
+                            <span className="text-[14px] truncate">{action.label}</span>
                           </span>
+                          <span className="meta shrink-0">{action.hint}</span>
                         </button>
                       </li>
                     );
@@ -294,8 +291,8 @@ export function CommandPalette({
               )}
             </div>
 
-            <div className="flex items-center justify-between border-t border-cyber-cyan/15 bg-[#040714] px-4 py-2 font-mono text-[11px] text-ink-subtle">
-              <span>Arrow keys to move</span>
+            <div className="flex items-center justify-between border-t border-line bg-canvas px-4 py-2 meta">
+              <span>Arrows to move</span>
               <span>Enter to select · Esc to close</span>
             </div>
           </motion.div>

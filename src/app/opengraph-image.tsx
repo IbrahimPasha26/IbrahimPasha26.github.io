@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const dynamic = "force-static";
-export const alt = "Ibrahim Pasha J — Futuristic Backend Engineer Portfolio";
+export const alt = "Ibrahim Pasha J — Backend Engineer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -15,29 +15,45 @@ export default async function OgImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#04050B",
-          backgroundImage:
-            "radial-gradient(circle at 18% 0%, rgba(0,240,255,0.28), transparent 52%), radial-gradient(circle at 86% 90%, rgba(139,92,246,0.34), transparent 50%)",
+          backgroundColor: "#111112",
           padding: "72px",
-          color: "#F4F8FF",
-          border: "2px solid rgba(0,240,255,0.28)",
+          color: "#EDEDED",
+          border: "1px solid rgba(237,237,237,0.1)",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <div style={{ fontSize: "26px", fontWeight: 700, color: "#00F0FF" }}>
-            IBRAHIM.DEV
+          <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+            <div
+              style={{
+                width: "12px",
+                height: "12px",
+                borderRadius: "9999px",
+                backgroundColor: "#4CC38A",
+              }}
+            />
+            <div style={{ fontSize: "24px", fontWeight: 500, color: "#EDEDED" }}>
+              Ibrahim Pasha J
+            </div>
           </div>
-          <div style={{ fontSize: "18px", color: "#10F5A0" }}>
-            SYSTEM ONLINE // BLR-01
+          <div style={{ fontSize: "18px", color: "#85858B" }}>
+            Bengaluru · IST and US hours
           </div>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: "18px", maxWidth: "920px" }}>
-          <div style={{ fontSize: "66px", fontWeight: 700, lineHeight: 1.04, letterSpacing: "-0.03em" }}>
-            Engineering next-gen backend reliability
+        <div style={{ display: "flex", flexDirection: "column", gap: "20px", maxWidth: "880px" }}>
+          <div
+            style={{
+              fontSize: "64px",
+              fontWeight: 500,
+              lineHeight: 1.06,
+              letterSpacing: "-0.03em",
+              color: "#EDEDED",
+            }}
+          >
+            Backend systems that stay calm under load
           </div>
-          <div style={{ fontSize: "26px", color: "#A78BFA" }}>
-            Java · Spring Boot · IBM Sterling OMS · Enterprise Systems
+          <div style={{ fontSize: "26px", color: "#A1A1A6" }}>
+            Java · Spring Boot · SQL · IBM Sterling OMS
           </div>
         </div>
 
@@ -46,13 +62,13 @@ export default async function OgImage() {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderTop: "1px solid rgba(0,240,255,0.22)",
+            borderTop: "1px solid rgba(237,237,237,0.1)",
             paddingTop: "24px",
             fontSize: "20px",
-            color: "#8B9DC3",
+            color: "#85858B",
           }}
         >
-          <div>Software Engineer Analyst @ Capgemini</div>
+          <div>Software Engineer Analyst at Capgemini</div>
           <div>ibrahimpasha.j26@gmail.com</div>
         </div>
       </div>

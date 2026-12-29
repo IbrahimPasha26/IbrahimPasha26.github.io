@@ -1,34 +1,26 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import {
-  CheckCircle,
-  WarningCircle,
   ArrowCounterClockwise,
+  Check,
   MagnifyingGlass,
+  Warning,
   Wrench,
-  Clock,
-  Info,
 } from "@phosphor-icons/react";
 import { ORDER_STAGES } from "@/lib/portfolio-data";
 import { BASE_EASE, usePrefersReducedMotion } from "./MotionPrimitives";
 
 type SimState = "healthy" | "stuck" | "tracing" | "resolved";
 
-const PLAIN_LABELS: Record<string, { title: string; role: string }> = {
-  created: { title: "Order received", role: "Web / Mobile API" },
-  inventory: { title: "Stock reserved", role: "IBM Sterling OMS" },
-  sap: { title: "SAP ERP sync", role: "OMS ↔ SAP" },
-  fulfillment: { title: "Warehouse ship", role: "Fulfillment center" },
-  settled: { title: "Order completed", role: "Closed & audited" },
+const STAGES_PLAIN: Record<string, { title: string; system: string }> = {
+  created: { title: "Order received", system: "Storefront API" },
+  inventory: { title: "Stock reserved", system: "IBM Sterling OMS" },
+  sap: { title: "SAP handoff", system: "OMS to SAP" },
+  fulfillment: { title: "Fulfillment release", system: "Warehouse" },
+  settled: { title: "Order closed", system: "Audit log" },
 };
-
-const WORKFLOW_STEPS = [
-  { id: "stuck", num: "1", label: "Break order" },
-  { id: "tracing", num: "2", label: "Find cause" },
-  { id: "resolved", num: "3", label: "Fix & resume" },
-] as const;
 
 interface OrderPipelineDemoProps {
   externalTriggerCount: number;
@@ -38,29 +30,23 @@ export function OrderPipelineDemo({ externalTriggerCount }: OrderPipelineDemoPro
   const [simState, setSimState] = useState<SimState>("healthy");
   const [stuckIndex, setStuckIndex] = useState<number>(2);
   const [selectedIndex, setSelectedIndex] = useState<number>(2);
-  const [times, setTimes] = useState<{ ist: string; est: string; utc: string } | null>(null);
+  const [times, setTimes] = useState<{ ist: string; est: string } | null>(null);
   const prefersReducedMotion = usePrefersReducedMotion();
 
   useEffect(() => {
     const updateTimes = () => {
       const now = new Date();
-      const fmt = (tz: string, includeSec = false) =>
+      const fmt = (tz: string) =>
         new Intl.DateTimeFormat("en-GB", {
           timeZone: tz,
           hour: "2-digit",
           minute: "2-digit",
-          ...(includeSec ? { second: "2-digit" } : {}),
           hour12: false,
         }).format(now);
-      setTimes({
-        ist: fmt("Asia/Kolkata"),
-        est: fmt("America/New_York"),
-        utc: fmt("UTC", true),
-      });
+      setTimes({ ist: fmt("Asia/Kolkata"), est: fmt("America/New_York") });
     };
-
     updateTimes();
-    const timer = window.setInterval(updateTimes, 15000);
+    const timer = window.setInterval(updateTimes, 30000);
     return () => window.clearInterval(timer);
   }, []);
 
@@ -73,353 +59,157 @@ export function OrderPipelineDemo({ externalTriggerCount }: OrderPipelineDemoPro
   }, [externalTriggerCount]);
 
   const activeStage = ORDER_STAGES[selectedIndex];
-  const activeMeta = PLAIN_LABELS[activeStage.id] ?? {
+  const activePlain = STAGES_PLAIN[activeStage.id] ?? {
     title: activeStage.label,
-    role: activeStage.system,
+    system: activeStage.system,
   };
-  const isStuckHere =
+  const isAlertTarget =
     simState !== "healthy" && simState !== "resolved" && selectedIndex === stuckIndex;
 
-  const palette = {
-    healthy: {
-      code: "ALL OK",
-      stroke: "#00F0FF",
-      secondaryStroke: "#10F5A0",
-      glow: "rgba(0, 240, 255, 0.30)",
-      text: "text-cyber-emerald",
-      pill: "border-cyber-emerald/45 bg-cyber-emerald/10 text-cyber-emerald",
-      ringTop: "5/5",
-      ringSub: "HEALTHY",
-      activeRow:
-        "border-cyber-cyan/55 bg-cyber-cyan/10 shadow-[0_0_22px_-12px_rgba(0,240,255,0.85)]",
-      stepActive: 0,
-    },
-    stuck: {
-      code: "ORDER STUCK",
-      stroke: "#FF3B6B",
-      secondaryStroke: "#FFB800",
-      glow: "rgba(255, 59, 107, 0.38)",
-      text: "text-cyber-crimson",
-      pill: "border-cyber-crimson/50 bg-cyber-crimson/15 text-cyber-crimson",
-      ringTop: `0${stuckIndex + 1}`,
-      ringSub: "BLOCKED",
-      activeRow:
-        "border-cyber-crimson/60 bg-cyber-crimson/15 shadow-[0_0_24px_-12px_rgba(255,59,107,0.9)]",
-      stepActive: 1,
-    },
-    tracing: {
-      code: "INVESTIGATING",
-      stroke: "#FFB800",
-      secondaryStroke: "#00F0FF",
-      glow: "rgba(255, 184, 0, 0.34)",
-      text: "text-cyber-amber",
-      pill: "border-cyber-amber/50 bg-cyber-amber/15 text-cyber-amber",
-      ringTop: `0${stuckIndex + 1}`,
-      ringSub: "TRACING",
-      activeRow:
-        "border-cyber-amber/60 bg-cyber-amber/15 shadow-[0_0_24px_-12px_rgba(255,184,0,0.85)]",
-      stepActive: 2,
-    },
-    resolved: {
-      code: "RECOVERED",
-      stroke: "#10F5A0",
-      secondaryStroke: "#00F0FF",
-      glow: "rgba(16, 245, 160, 0.38)",
-      text: "text-cyber-emerald",
-      pill: "border-cyber-emerald/45 bg-cyber-emerald/15 text-cyber-emerald",
-      ringTop: "5/5",
-      ringSub: "FIXED",
-      activeRow:
-        "border-cyber-emerald/55 bg-cyber-emerald/10 shadow-[0_0_22px_-12px_rgba(16,245,160,0.85)]",
-      stepActive: 3,
-    },
+  const statusText = {
+    healthy: { label: "Healthy", dot: "bg-status-ok", text: "text-status-ok" },
+    stuck: { label: "Stuck", dot: "bg-status-err", text: "text-status-err" },
+    tracing: { label: "Investigating", dot: "bg-status-warn", text: "text-status-warn" },
+    resolved: { label: "Recovered", dot: "bg-status-ok", text: "text-status-ok" },
   }[simState];
 
-  const logLine = useMemo(() => {
-    const ts = times?.utc ?? "12:00:00";
-    if (simState === "healthy") {
-      return `[OK] ${ts} Sample order flowing normally across all 5 stages.`;
-    }
-    if (simState === "stuck") {
-      return `[ERR] ${ts} ${ORDER_STAGES[stuckIndex].incidentTitle} — click Investigate to trace.`;
-    }
-    if (simState === "tracing") {
-      return `[TRACE] ${ts} Root cause found at step 0${stuckIndex + 1}. Ready to apply fix.`;
-    }
-    return `[FIXED] ${ts} Step 0${stuckIndex + 1} cleared and downstream queue resumed.`;
-  }, [simState, stuckIndex, times]);
-
   return (
-    <div id="pipeline-demo" className="relative">
-      {/* Reactive glow halo */}
-      <div
-        className="pointer-events-none absolute -inset-4 rounded-3xl blur-3xl opacity-55 transition-colors duration-700"
-        style={{ background: `radial-gradient(circle at 50% 30%, ${palette.glow}, transparent 70%)` }}
-        aria-hidden="true"
-      />
-
-      <div className="hud-panel hud-corners overflow-hidden">
-        {/* Crystal-clear Human Title Bar */}
-        <div className="border-b border-cyber-cyan/15 bg-[#060B1E]/90 px-4 sm:px-5 py-3.5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2 min-w-0">
-              <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] rounded border border-cyber-cyan/35 bg-cyber-cyan/10 px-2 py-0.5 text-cyber-cyan shrink-0">
-                Interactive Demo
-              </span>
-              <span
-                className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider ${palette.pill}`}
-              >
-                <span
-                  className={`h-1.5 w-1.5 rounded-full ${
-                    simState === "stuck"
-                      ? "bg-cyber-crimson animate-pulse-dot"
-                      : simState === "tracing"
-                        ? "bg-cyber-amber animate-pulse-dot"
-                        : "bg-cyber-emerald"
-                  }`}
-                  aria-hidden="true"
-                />
-                {palette.code}
-              </span>
-            </div>
-
-            <div className="flex items-center gap-1.5 font-mono text-[11px] text-ink-muted">
-              <Clock size={12} weight="bold" className="text-cyber-cyan" aria-hidden="true" />
-              <span>IST {times ? times.ist : "00:00"}</span>
-              <span className="text-cyber-cyan/40">|</span>
-              <span>EST {times ? times.est : "00:00"}</span>
-            </div>
+    <div id="pipeline-demo" className="panel overflow-hidden">
+      {/* Window header — clean like Linear or Stripe internal tooling */}
+      <div className="flex items-center justify-between gap-4 border-b border-line bg-surface px-5 py-3.5">
+        <div className="min-w-0">
+          <div className="flex items-center gap-2">
+            <span className="text-[14px] font-medium text-ink-primary truncate">
+              Order lifecycle inspector
+            </span>
+            <span className="meta hidden sm:inline">Sample ORD-48291</span>
           </div>
-
-          <h2 className="text-sm sm:text-base font-semibold text-white mt-2">
-            How I debug a stuck order in IBM Sterling OMS
-          </h2>
-          <p className="caption-5 text-ink-muted mt-0.5">
-            Click any stage below to inspect it, or trigger a failure to walk through my fix workflow.
+          <p className="text-[12px] leading-[16px] text-ink-muted mt-0.5">
+            Simulate how a stuck enterprise order is traced and cleared
           </p>
         </div>
 
-        <div className="p-4 sm:p-5">
-          {/* 3-Step Visual Workflow Progress Bar */}
-          <div
-            className="grid grid-cols-3 gap-2 mb-4"
-            aria-label="Troubleshooting demo progress"
-          >
-            {WORKFLOW_STEPS.map((step, i) => {
-              const stepNum = i + 1;
-              const isCompleted = palette.stepActive > stepNum || simState === "resolved";
-              const isCurrent = palette.stepActive === stepNum;
-              return (
-                <div
-                  key={step.id}
-                  className={`rounded-lg border px-2.5 py-1.5 font-mono text-[11px] flex items-center gap-1.5 transition-colors duration-300 ${
-                    isCurrent
-                      ? simState === "stuck"
-                        ? "border-cyber-crimson/60 bg-cyber-crimson/15 text-cyber-crimson"
-                        : simState === "tracing"
-                          ? "border-cyber-amber/60 bg-cyber-amber/15 text-cyber-amber"
-                          : "border-cyber-emerald/55 bg-cyber-emerald/15 text-cyber-emerald"
-                      : isCompleted
-                        ? "border-cyber-emerald/35 bg-cyber-emerald/10 text-cyber-emerald"
-                        : "border-white/10 bg-white/[0.025] text-ink-subtle"
+        <div className="flex items-center gap-2 shrink-0">
+          <span className={`h-2 w-2 rounded-full ${statusText.dot}`} aria-hidden="true" />
+          <span className={`text-[12px] font-mono ${statusText.text}`}>
+            {statusText.label}
+          </span>
+        </div>
+      </div>
+
+      {/* Stage rows — uniform height, hairline dividers, right-aligned status column */}
+      <div className="divide-y divide-line">
+        {ORDER_STAGES.map((stage, idx) => {
+          const plain = STAGES_PLAIN[stage.id] ?? { title: stage.label, system: stage.system };
+          const isSelected = idx === selectedIndex;
+          const isAlert =
+            (simState === "stuck" || simState === "tracing") && idx === stuckIndex;
+          const isWaiting =
+            (simState === "stuck" || simState === "tracing") && idx > stuckIndex;
+          const isFixed = simState === "resolved" && idx === stuckIndex;
+
+          const rowStatus = isAlert
+            ? simState === "tracing"
+              ? { label: "Tracing", color: "text-status-warn", dot: "bg-status-warn" }
+              : { label: "Stuck", color: "text-status-err", dot: "bg-status-err" }
+            : isWaiting
+              ? { label: "Waiting", color: "text-ink-muted", dot: "bg-ink-muted/40" }
+              : isFixed
+                ? { label: "Cleared", color: "text-status-ok", dot: "bg-status-ok" }
+                : { label: "OK", color: "text-ink-secondary", dot: "bg-status-ok" };
+
+          return (
+            <button
+              key={stage.id}
+              type="button"
+              onClick={() => setSelectedIndex(idx)}
+              aria-pressed={isSelected}
+              className={`w-full h-12 px-5 flex items-center justify-between gap-4 text-left transition-colors duration-150 ${
+                isSelected ? "bg-raised" : "hover:bg-raised/60"
+              }`}
+              style={
+                isSelected
+                  ? { boxShadow: "inset 0 1px 0 rgba(255,255,255,0.06)" }
+                  : undefined
+              }
+            >
+              <div className="flex items-center gap-3 min-w-0">
+                <span className="meta w-6 shrink-0">{stage.code}</span>
+                <span
+                  className={`text-[14px] truncate ${
+                    isWaiting
+                      ? "text-ink-muted"
+                      : isSelected
+                        ? "text-ink-primary font-medium"
+                        : "text-ink-primary"
                   }`}
                 >
-                  <span className="font-bold shrink-0">{step.num}.</span>
-                  <span className="truncate">{step.label}</span>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Orbital Status Ring + Plain-English Readout */}
-          <div className="flex items-center gap-4 rounded-2xl border border-cyber-cyan/15 bg-[#040714]/90 p-3.5 sm:p-4 mb-4">
-            <div className="relative h-20 w-20 sm:h-24 sm:w-24 shrink-0 flex items-center justify-center">
-              <svg
-                viewBox="0 0 120 120"
-                className="h-full w-full animate-orbit-spin"
-                aria-hidden="true"
-              >
-                <circle
-                  cx="60"
-                  cy="60"
-                  r="52"
-                  fill="none"
-                  stroke={palette.stroke}
-                  strokeOpacity="0.30"
-                  strokeWidth="1.5"
-                  strokeDasharray="10 8"
-                />
-                <circle cx="60" cy="8" r="3.5" fill={palette.stroke} />
-                <circle cx="112" cy="60" r="2.5" fill={palette.secondaryStroke} />
-              </svg>
-              <svg
-                viewBox="0 0 120 120"
-                className="absolute inset-0 h-full w-full animate-orbit-reverse"
-                aria-hidden="true"
-              >
-                <circle
-                  cx="60"
-                  cy="60"
-                  r="39"
-                  fill="none"
-                  stroke={palette.secondaryStroke}
-                  strokeOpacity="0.45"
-                  strokeWidth="2"
-                  strokeDasharray="48 18"
-                />
-              </svg>
-              <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                <span className={`font-mono text-xs sm:text-sm font-bold ${palette.text}`}>
-                  {palette.ringTop}
-                </span>
-                <span className="font-mono text-[9px] uppercase tracking-wider text-ink-muted">
-                  {palette.ringSub}
+                  {plain.title}
                 </span>
               </div>
-            </div>
 
-            <div className="flex-1 min-w-0">
-              <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-cyber-cyan mb-1">
-                {isStuckHere && simState === "stuck"
-                  ? "What went wrong"
-                  : isStuckHere && simState === "tracing"
-                    ? "How I fix it"
-                    : simState === "resolved"
-                      ? "Outcome"
-                      : `Step 0${selectedIndex + 1} · ${activeMeta.role}`}
+              <div className="flex items-center gap-4 shrink-0">
+                <span className="meta hidden sm:inline whitespace-nowrap">
+                  {plain.system}
+                </span>
+                <span className="inline-flex items-center justify-end gap-1.5 w-20 font-mono text-[12px] tabular-nums">
+                  <span className={`h-1.5 w-1.5 rounded-full ${rowStatus.dot}`} aria-hidden="true" />
+                  <span className={rowStatus.color}>{rowStatus.label}</span>
+                </span>
               </div>
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={`${activeStage.id}-${simState}`}
-                  initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 4 }}
-                  animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
-                  exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
-                  transition={{ duration: 0.18, ease: BASE_EASE }}
-                >
-                  <div className="title-4 text-white font-semibold">
-                    {activeMeta.title}
-                  </div>
-                  {isStuckHere && simState === "stuck" && (
-                    <p className="body-6 text-cyber-crimson mt-0.5 text-xs">
-                      {activeStage.incidentTitle}: {activeStage.incidentCause}
-                    </p>
-                  )}
-                  {isStuckHere && simState === "tracing" && (
-                    <p className="body-6 text-cyber-amber mt-0.5 text-xs">
-                      {activeStage.resolutionStep}
-                    </p>
-                  )}
-                  {!isStuckHere && simState !== "resolved" && (
-                    <p className="body-6 text-ink-muted mt-0.5 text-xs">
-                      {activeStage.normalNote}
-                    </p>
-                  )}
-                  {simState === "resolved" && (
-                    <p className="body-6 text-cyber-emerald mt-0.5 text-xs">
-                      Order resumed cleanly and downstream stages are synchronized again.
-                    </p>
-                  )}
-                </motion.div>
-              </AnimatePresence>
-            </div>
-          </div>
+            </button>
+          );
+        })}
+      </div>
 
-          {/* Connected 5-Stage Order Pipeline */}
-          <ol className="relative flex flex-col" aria-label="Order lifecycle stages">
-            {ORDER_STAGES.map((stage, idx) => {
-              const info = PLAIN_LABELS[stage.id] ?? { title: stage.label, role: stage.system };
-              const isSelected = idx === selectedIndex;
-              const isAlert =
-                (simState === "stuck" || simState === "tracing") && idx === stuckIndex;
-              const isBlocked =
-                (simState === "stuck" || simState === "tracing") && idx > stuckIndex;
-              const isFixed = simState === "resolved" && idx === stuckIndex;
+      {/* Selected stage readout */}
+      <div className="border-t border-line bg-canvas px-5 py-4">
+        <div className="flex items-center justify-between gap-3 mb-2">
+          <span className="meta">
+            {isAlertTarget && simState === "stuck"
+              ? "What happened"
+              : isAlertTarget && simState === "tracing"
+                ? "Resolution step"
+                : simState === "resolved"
+                  ? "Outcome"
+                  : `Step ${activeStage.code} · ${activePlain.system}`}
+          </span>
+          <span className="meta">
+            {times ? `IST ${times.ist} · EST ${times.est}` : "IST · EST"}
+          </span>
+        </div>
 
-              return (
-                <li key={stage.id} className="relative">
-                  {/* Vertical connector line between stages */}
-                  {idx < ORDER_STAGES.length - 1 && (
-                    <span
-                      className={`absolute left-[27px] top-[44px] h-[10px] w-[2px] ${
-                        simState !== "healthy" && simState !== "resolved" && idx >= stuckIndex
-                          ? "bg-white/15"
-                          : "bg-cyber-cyan/40"
-                      }`}
-                      aria-hidden="true"
-                    />
-                  )}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={`${activeStage.id}-${simState}`}
+            initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 4 }}
+            animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
+            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
+            transition={{ duration: 0.16, ease: BASE_EASE }}
+            className="min-h-[44px]"
+          >
+            {isAlertTarget && simState === "stuck" && (
+              <p className="body-sm text-ink-primary">
+                {activeStage.incidentTitle}. {activeStage.incidentCause}
+              </p>
+            )}
+            {isAlertTarget && simState === "tracing" && (
+              <p className="body-sm text-ink-primary">{activeStage.resolutionStep}</p>
+            )}
+            {!isAlertTarget && simState !== "resolved" && (
+              <p className="body-sm text-ink-secondary">{activeStage.normalNote}</p>
+            )}
+            {simState === "resolved" && (
+              <p className="body-sm text-ink-primary">
+                Stage {`0${stuckIndex + 1}`} cleared and downstream processing resumed normally
+              </p>
+            )}
+          </motion.div>
+        </AnimatePresence>
 
-                  <button
-                    type="button"
-                    onClick={() => setSelectedIndex(idx)}
-                    className={`w-full mb-2 last:mb-0 flex items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 text-left transition-[border-color,background-color,box-shadow,transform] duration-200 active:scale-[0.99] ${
-                      isAlert || isFixed
-                        ? palette.activeRow
-                        : isSelected
-                          ? "border-cyber-cyan/55 bg-cyber-cyan/10 shadow-[0_0_22px_-12px_rgba(0,240,255,0.8)]"
-                          : "border-white/[0.08] bg-white/[0.025] hover:border-cyber-violet/45 hover:bg-cyber-violet/[0.08]"
-                    }`}
-                    aria-pressed={isSelected}
-                  >
-                    <div className="flex items-center gap-3 min-w-0">
-                      <span
-                        className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border font-mono text-[11px] font-bold ${
-                          isAlert
-                            ? simState === "tracing"
-                              ? "border-cyber-amber/60 bg-cyber-amber/20 text-cyber-amber"
-                              : "border-cyber-crimson/60 bg-cyber-crimson/20 text-cyber-crimson"
-                            : isSelected || isFixed
-                              ? "border-cyber-cyan/50 bg-cyber-cyan/15 text-cyber-cyan"
-                              : "border-white/10 bg-white/[0.03] text-ink-subtle"
-                        }`}
-                      >
-                        {idx + 1}
-                      </span>
-                      <div className="min-w-0">
-                        <div
-                          className={`text-xs font-semibold truncate ${
-                            isBlocked ? "text-ink-subtle" : "text-white"
-                          }`}
-                        >
-                          {info.title}
-                        </div>
-                        <div className="font-mono text-[11px] text-ink-muted truncate">
-                          {info.role}
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="shrink-0">
-                      {isAlert ? (
-                        <span
-                          className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold ${
-                            simState === "tracing"
-                              ? "border-cyber-amber/50 bg-cyber-amber/15 text-cyber-amber"
-                              : "border-cyber-crimson/50 bg-cyber-crimson/15 text-cyber-crimson"
-                          }`}
-                        >
-                          <WarningCircle size={11} weight="fill" aria-hidden="true" />
-                          {simState === "tracing" ? "TRACING" : "STUCK"}
-                        </span>
-                      ) : isBlocked ? (
-                        <span className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-0.5 font-mono text-[10px] text-ink-subtle">
-                          WAITING
-                        </span>
-                      ) : (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-cyber-emerald/35 bg-cyber-emerald/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-cyber-emerald">
-                          <CheckCircle size={11} weight="fill" aria-hidden="true" />
-                          {isFixed ? "FIXED" : "OK"}
-                        </span>
-                      )}
-                    </div>
-                  </button>
-                </li>
-              );
-            })}
-          </ol>
-
-          {/* Action Buttons */}
-          <div className="mt-4 flex flex-wrap items-center gap-2">
+        {/* Action row + quiet step counter */}
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2">
             {simState === "healthy" && (
               <button
                 type="button"
@@ -429,10 +219,10 @@ export function OrderPipelineDemo({ externalTriggerCount }: OrderPipelineDemoPro
                   setSelectedIndex(target);
                   setSimState("stuck");
                 }}
-                className="btn-primary text-xs py-2 px-4"
+                className="btn-sm"
               >
-                <WarningCircle size={15} weight="bold" aria-hidden="true" />
-                SIMULATE STUCK ORDER
+                <Warning size={14} weight="regular" aria-hidden="true" />
+                Simulate stuck order
               </button>
             )}
             {simState === "stuck" && (
@@ -442,44 +232,56 @@ export function OrderPipelineDemo({ externalTriggerCount }: OrderPipelineDemoPro
                   setSelectedIndex(stuckIndex);
                   setSimState("tracing");
                 }}
-                className="btn-primary text-xs py-2 px-4"
+                className="btn-primary h-8 px-3 text-[13px] rounded-md"
               >
-                <MagnifyingGlass size={15} weight="bold" aria-hidden="true" />
-                INVESTIGATE ROOT CAUSE
+                <MagnifyingGlass size={14} weight="regular" aria-hidden="true" />
+                Investigate cause
               </button>
             )}
             {simState === "tracing" && (
               <button
                 type="button"
                 onClick={() => setSimState("resolved")}
-                className="btn-primary text-xs py-2 px-4"
+                className="btn-primary h-8 px-3 text-[13px] rounded-md"
               >
-                <Wrench size={15} weight="bold" aria-hidden="true" />
-                APPLY FIX &amp; RESUME
+                <Wrench size={14} weight="regular" aria-hidden="true" />
+                Apply fix and resume
               </button>
+            )}
+            {simState === "resolved" && (
+              <span className="inline-flex items-center gap-1.5 text-[13px] text-status-ok">
+                <Check size={14} weight="regular" aria-hidden="true" />
+                Recovered
+              </span>
             )}
             {simState !== "healthy" && (
               <button
                 type="button"
                 onClick={() => setSimState("healthy")}
-                className="btn-secondary text-xs py-2 px-3.5"
+                className="btn-sm text-ink-secondary"
               >
-                <ArrowCounterClockwise size={15} weight="bold" aria-hidden="true" />
-                RESET
+                <ArrowCounterClockwise size={14} weight="regular" aria-hidden="true" />
+                Reset
               </button>
             )}
           </div>
 
-          {/* Live Status Footer */}
-          <div className="mt-3 rounded-xl border border-cyber-cyan/15 bg-[#030510] px-3 py-2 font-mono text-[11px] overflow-x-auto whitespace-nowrap">
-            <span className={palette.text}>{logLine}</span>
-          </div>
-
-          <p className="mt-2.5 flex items-center gap-1.5 font-mono text-[10px] text-ink-subtle">
-            <Info size={12} weight="bold" className="shrink-0 text-cyber-cyan/70" aria-hidden="true" />
-            <span>Simulated example only — no real employer or client data is shown.</span>
-          </p>
+          <span className="meta">
+            {simState === "healthy"
+              ? "Step 0 of 3"
+              : simState === "stuck"
+                ? "Step 1 of 3"
+                : simState === "tracing"
+                  ? "Step 2 of 3"
+                  : "Step 3 of 3"}
+          </span>
         </div>
+      </div>
+
+      <div className="border-t border-line bg-surface px-5 py-2.5">
+        <p className="text-[12px] leading-[16px] text-ink-muted">
+          Simulated workflow based on Sterling OMS support tasks, no confidential data shown
+        </p>
       </div>
     </div>
   );

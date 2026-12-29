@@ -4,9 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { usePrefersReducedMotion } from "./MotionPrimitives";
 
 const TAGLINE_LINES = [
-  "Production reliability is not guesswork.",
-  "It is calm tracing, clear APIs, and",
-  "every order reaching its final state.",
+  "Production reliability is not guesswork",
+  "It is calm tracing, clear contracts, and",
+  "every order reaching its final state",
 ];
 
 export function TaglineReveal() {
@@ -30,8 +30,8 @@ export function TaglineReveal() {
     const updateProgress = () => {
       const rect = node.getBoundingClientRect();
       const viewportH = window.innerHeight || 800;
-      const start = viewportH * 0.92;
-      const end = viewportH * 0.38;
+      const start = viewportH * 0.9;
+      const end = viewportH * 0.36;
       const raw = (start - rect.top) / (start - end);
       const progress = Math.max(0, Math.min(1, raw));
       setActiveCount(Math.round(progress * words.length));
@@ -69,25 +69,22 @@ export function TaglineReveal() {
   return (
     <section
       ref={containerRef}
-      aria-label="Engineering philosophy"
-      className="hud-divider relative py-24 md:py-28 px-4 sm:px-6"
+      aria-label="Engineering principle"
+      className="hairline-t py-24 sm:py-32 px-6"
     >
       <div className="mx-auto max-w-site">
-        <span className="hud-eyebrow mb-5">CORE_DIRECTIVE</span>
-        <h2 className="heading-2 max-w-hero leading-[1.12]">
+        <p className="meta mb-5">Working principle</p>
+        <h2 className="text-[30px] sm:text-[42px] lg:text-[48px] leading-[1.1] font-medium tracking-[-0.025em] max-w-[680px] text-ink-primary">
           {TAGLINE_LINES.map((line, lineIdx) => (
             <span key={lineIdx} className="block">
               {line.split(" ").map((word, wIdx) => {
                 const index = wordCursor++;
                 const isRevealed = prefersReducedMotion || index < activeCount;
-                const isAccent = lineIdx === 2 && wIdx >= 2;
                 return (
                   <span
                     key={`${lineIdx}-${wIdx}`}
-                    className={`inline-block mr-[0.26em] transition-opacity duration-500 ease-base ${
-                      isAccent ? "cyber-accent-text" : "text-white"
-                    }`}
-                    style={{ opacity: isRevealed ? 1 : 0.24 }}
+                    className="inline-block mr-[0.26em] transition-opacity duration-300 ease-base"
+                    style={{ opacity: isRevealed ? 1 : 0.26 }}
                   >
                     {word}
                   </span>
