@@ -18,7 +18,7 @@ const geistMono = Geist_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#0B0D14",
+  themeColor: "#09090B",
   width: "device-width",
   initialScale: 1,
 };
@@ -71,10 +71,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${geist.variable} ${geistMono.variable}`}>
-      <body className="font-sans bg-inkbg text-txt-secondary antialiased">
+      <body className="font-sans bg-base text-txt-secondary antialiased">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-md focus:bg-txt-primary focus:px-3 focus:py-2 focus:text-xs focus:font-medium focus:text-inkbg-deep"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-md focus:bg-txt-primary focus:px-3 focus:py-2 focus:text-xs focus:font-medium focus:text-base-deep"
         >
           Skip to main content
         </a>

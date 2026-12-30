@@ -109,8 +109,8 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contact" className="scroll-mt-20 border-t border-line bg-inkbg-deep py-20 sm:py-24 px-6">
-      <div className="mx-auto max-w-site grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+    <section id="contact" className="scroll-mt-16 border-t border-line bg-base-deep py-20 sm:py-24 px-4 sm:px-6">
+      <div className="mx-auto max-w-site grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
         <RevealSection className="lg:col-span-5 flex flex-col gap-6">
           <div>
             <p className="meta-mono mb-3">Contact</p>
@@ -126,7 +126,7 @@ export function ContactSection() {
                 <EnvelopeSimple size={16} weight="regular" className="text-txt-muted shrink-0" aria-hidden="true" />
                 <a
                   href={`mailto:${PROFILE.email}`}
-                  className="text-sm text-txt-primary hover:text-cobalt-soft transition-colors duration-150 truncate"
+                  className="text-sm text-txt-primary hover:text-accent-soft transition-colors duration-150 truncate"
                 >
                   {PROFILE.email}
                 </a>
@@ -134,7 +134,7 @@ export function ContactSection() {
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="btn-secondary-sm h-7 px-2.5 shrink-0"
+                className="btn-secondary-sm h-8 px-2.5 shrink-0"
                 aria-label="Copy email address"
               >
                 {copiedEmail ? (
@@ -153,7 +153,7 @@ export function ContactSection() {
 
             <a
               href={PROFILE.phoneHref}
-              className="py-4 flex items-center gap-3 text-sm text-txt-primary hover:text-cobalt-soft transition-colors duration-150 tabular-nums"
+              className="py-4 flex items-center gap-3 text-sm text-txt-primary hover:text-accent-soft transition-colors duration-150 tabular-nums"
             >
               <Phone size={16} weight="regular" className="text-txt-muted shrink-0" aria-hidden="true" />
               <span>{PROFILE.phone}</span>
@@ -166,14 +166,14 @@ export function ContactSection() {
           </div>
 
           <div>
-            <button type="button" onClick={downloadVCard} className="btn-secondary">
+            <button type="button" onClick={downloadVCard} className="btn-secondary w-full sm:w-auto">
               <AddressBook size={16} weight="regular" aria-hidden="true" />
               Save contact card (.vcf)
             </button>
           </div>
         </RevealSection>
 
-        <RevealSection className="lg:col-span-7 surface-card p-6 sm:p-8" delay={0.05}>
+        <RevealSection className="lg:col-span-7 bento-card p-5 sm:p-8" delay={0.05}>
           <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
@@ -192,7 +192,7 @@ export function ContactSection() {
                     if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
                   }}
                   placeholder="Ananya Rao"
-                  className={`field-ink ${errors.name ? "!border-sem-err" : ""}`}
+                  className={`field-base ${errors.name ? "!border-sem-err" : ""}`}
                 />
                 {errors.name && (
                   <p className="mt-1.5 flex items-center gap-1.5 text-xs text-sem-err">
@@ -218,7 +218,7 @@ export function ContactSection() {
                     if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
                   }}
                   placeholder="ananya@company.com"
-                  className={`field-ink ${errors.email ? "!border-sem-err" : ""}`}
+                  className={`field-base ${errors.email ? "!border-sem-err" : ""}`}
                 />
                 {errors.email && (
                   <p className="mt-1.5 flex items-center gap-1.5 text-xs text-sem-err">
@@ -240,10 +240,10 @@ export function ContactSection() {
                       type="button"
                       onClick={() => setTopic(option)}
                       aria-pressed={active}
-                      className={`relative rounded-md border px-3 h-8 text-xs transition-colors duration-150 ${
+                      className={`relative rounded-md border px-3 h-9 text-xs transition-colors duration-150 ${
                         active
-                          ? "border-txt-primary text-inkbg-deep font-medium"
-                          : "border-line-strong bg-inkbg-deep text-txt-secondary hover:text-txt-primary hover:border-line-bright"
+                          ? "border-txt-primary text-base-deep font-medium"
+                          : "border-line-strong bg-base-deep text-txt-secondary hover:text-txt-primary hover:border-line-bright"
                       }`}
                     >
                       {active && (
@@ -268,7 +268,7 @@ export function ContactSection() {
               <textarea
                 id="contact-message"
                 name="message"
-                rows={5}
+                rows={4}
                 required
                 value={message}
                 onChange={(e) => {
@@ -276,7 +276,7 @@ export function ContactSection() {
                   if (errors.message) setErrors((prev) => ({ ...prev, message: undefined }));
                 }}
                 placeholder="Share the scope, timeline, or role details"
-                className={`field-ink resize-y ${errors.message ? "!border-sem-err" : ""}`}
+                className={`field-base resize-y ${errors.message ? "!border-sem-err" : ""}`}
               />
               {errors.message && (
                 <p className="mt-1.5 flex items-center gap-1.5 text-xs text-sem-err">
@@ -286,11 +286,11 @@ export function ContactSection() {
               )}
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-              <button type="submit" disabled={status === "submitting"} className="btn-primary">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+              <button type="submit" disabled={status === "submitting"} className="btn-primary w-full sm:w-auto">
                 {status === "submitting" ? "Preparing message" : "Send message"}
               </button>
-              <span className="meta-mono">Replies within one business day</span>
+              <span className="meta-mono text-center sm:text-right">Replies within one business day</span>
             </div>
 
             {status === "success" && (

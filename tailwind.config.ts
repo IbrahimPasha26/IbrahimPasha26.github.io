@@ -13,38 +13,39 @@ const config: Config = {
         mono: ["var(--font-geist-mono)", "Geist Mono", "ui-monospace", "monospace"],
       },
       colors: {
-        // Ink dark ramp (unslop tokens.md)
-        inkbg: {
-          deep: "#07080D",
-          DEFAULT: "#0B0D14",
-          card: "#11141C",
-          raised: "#1A1E28",
-          elevated: "#222735",
+        // Matte Obsidian Carbon (Linear / Vercel / Raycast precision ramp)
+        base: {
+          deep: "#060608",
+          DEFAULT: "#09090B",
+          surface: "#0E0E11",
+          card: "#121216",
+          raised: "#19191E",
+          elevated: "#212128",
         },
         txt: {
-          primary: "#EEF0F5",
-          secondary: "#A3A9B8",
-          muted: "#7A8296",
+          primary: "#FAFAFA",
+          secondary: "#A1A1AA",
+          muted: "#787882",
         },
         line: {
-          DEFAULT: "rgba(238, 240, 245, 0.08)",
-          strong: "rgba(238, 240, 245, 0.14)",
-          bright: "rgba(238, 240, 245, 0.22)",
+          DEFAULT: "rgba(255, 255, 255, 0.08)",
+          strong: "rgba(255, 255, 255, 0.14)",
+          bright: "rgba(255, 255, 255, 0.24)",
         },
-        // Single world accent (cobalt telemetry) + semantic states
-        cobalt: {
+        // Single precision accent (electric sapphire) + crisp semantic tones
+        accent: {
           DEFAULT: "#3B82F6",
           soft: "#60A5FA",
-          deep: "#1D4ED8",
+          muted: "rgba(59, 130, 246, 0.14)",
         },
         sem: {
-          ok: "#4CC38A",
-          warn: "#E5A93C",
-          err: "#E5484D",
+          ok: "#34D399",
+          warn: "#FBBF24",
+          err: "#F87171",
         },
       },
       maxWidth: {
-        site: "1240px",
+        site: "1200px",
         prose: "640px",
       },
       transitionTimingFunction: {

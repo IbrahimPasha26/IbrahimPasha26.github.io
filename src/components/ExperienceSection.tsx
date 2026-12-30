@@ -5,9 +5,9 @@ import { RevealSection } from "./MotionPrimitives";
 
 export function ExperienceSection() {
   return (
-    <section id="experience" className="scroll-mt-20 border-t border-line bg-inkbg-deep py-20 sm:py-24 px-6">
+    <section id="experience" className="scroll-mt-16 border-t border-line bg-base-deep py-20 sm:py-24 px-4 sm:px-6">
       <div className="mx-auto max-w-site">
-        <RevealSection className="max-w-prose mb-12">
+        <RevealSection className="max-w-prose mb-10 sm:mb-12">
           <p className="meta-mono mb-3">Experience</p>
           <h2 className="section-heading">Work history and credentials</h2>
         </RevealSection>
@@ -16,25 +16,25 @@ export function ExperienceSection() {
           {EXPERIENCE.map((item, idx) => (
             <article
               key={item.id}
-              className="py-8 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8"
+              className="py-7 sm:py-8 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8"
             >
               <div className="lg:col-span-4 flex flex-col gap-1.5">
-                <div className="flex items-center gap-2.5">
+                <div className="flex flex-wrap items-center gap-2.5">
                   <span className="font-mono text-xs text-txt-primary tabular-nums">
                     {item.period}
                   </span>
                   {idx === 0 && (
-                    <span className="inline-flex items-center gap-1.5 font-mono text-xs text-sem-ok">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-sem-ok/25 bg-sem-ok/10 px-2 py-0.5 font-mono text-[11px] text-sem-ok">
                       <span className="h-1.5 w-1.5 rounded-full bg-sem-ok" aria-hidden="true" />
                       Current
                     </span>
                   )}
                 </div>
-                <div className="text-sm text-txt-muted">{item.location}</div>
+                <div className="text-xs sm:text-sm text-txt-muted">{item.location}</div>
               </div>
 
               <div className="lg:col-span-8">
-                <h3 className="text-xl font-medium tracking-[-0.015em] text-txt-primary">
+                <h3 className="text-lg sm:text-xl font-medium tracking-[-0.015em] text-txt-primary">
                   {item.role}
                 </h3>
                 <p className="text-sm text-txt-secondary mt-1">
@@ -61,14 +61,14 @@ export function ExperienceSection() {
           ))}
         </RevealSection>
 
-        <div className="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <RevealSection className="lg:col-span-7 surface-card p-6">
+        <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
+          <RevealSection className="lg:col-span-7 bento-card p-5 sm:p-6">
             <p className="meta-mono mb-4">Certifications</p>
             <div className="divide-y divide-line">
               {CERTIFICATIONS.map((cert) => (
                 <div
                   key={cert.title}
-                  className="py-4 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2"
+                  className="py-4 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 sm:gap-4"
                 >
                   <div>
                     <h4 className="text-sm font-medium text-txt-primary">
@@ -77,7 +77,7 @@ export function ExperienceSection() {
                     <p className="text-xs text-txt-muted mt-0.5">{cert.issuer}</p>
                   </div>
                   <div className="flex items-center gap-3 shrink-0 meta-mono">
-                    <span className={cert.year === "2026" ? "text-cobalt-soft" : "text-txt-muted"}>
+                    <span className={cert.year === "2026" ? "text-accent-soft" : "text-txt-muted"}>
                       {cert.badge}
                     </span>
                     <span className="text-txt-primary">{cert.year}</span>
@@ -87,7 +87,7 @@ export function ExperienceSection() {
             </div>
           </RevealSection>
 
-          <RevealSection className="lg:col-span-5 surface-card p-6" delay={0.05}>
+          <RevealSection className="lg:col-span-5 bento-card p-5 sm:p-6" delay={0.05}>
             <p className="meta-mono mb-4">Education</p>
             <div className="divide-y divide-line">
               {EDUCATION.map((edu) => (

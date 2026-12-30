@@ -86,20 +86,22 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 h-16 border-b border-line bg-inkbg/80 backdrop-blur-md">
+      <header className="fixed top-0 left-0 right-0 z-50 h-14 border-b border-line bg-base/80 backdrop-blur-md">
         <nav
           aria-label="Primary navigation"
-          className="mx-auto flex h-full max-w-site items-center justify-between gap-4 px-6"
+          className="mx-auto flex h-full max-w-site items-center justify-between gap-3 px-4 sm:px-6"
         >
           <a
             href="#top"
-            className="flex items-center gap-2.5 text-[15px] font-medium tracking-[-0.01em] text-txt-primary transition-opacity duration-150 hover:opacity-80"
+            className="flex items-center gap-2.5 text-sm font-medium tracking-[-0.015em] text-txt-primary transition-opacity duration-150 hover:opacity-80 shrink-0"
           >
             <span
-              className="h-2 w-2 rounded-full bg-sem-ok shrink-0"
+              className="flex h-6 w-6 items-center justify-center rounded-md border border-line-strong bg-base-raised font-mono text-[11px] font-medium text-txt-primary"
               aria-hidden="true"
-            />
-            <span>Ibrahim Pasha J</span>
+            >
+              IP
+            </span>
+            <span className="whitespace-nowrap">Ibrahim Pasha J</span>
           </a>
 
           <ul className="hidden md:flex items-center gap-1">
@@ -120,7 +122,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
                       <motion.span
                         layoutId="nav-active-pill"
                         transition={{ duration: prefersReducedMotion ? 0.01 : 0.28, ease: BASE_EASE }}
-                        className="absolute inset-0 rounded-md bg-inkbg-raised border border-line"
+                        className="absolute inset-0 rounded-md bg-base-raised border border-line"
                         aria-hidden="true"
                       />
                     )}
@@ -131,11 +133,11 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
             })}
           </ul>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={onOpenCommand}
-              className="hidden sm:inline-flex items-center gap-2 rounded-md border border-line-strong bg-inkbg-card px-2.5 h-8 text-xs text-txt-muted transition-colors duration-150 hover:text-txt-primary hover:bg-inkbg-raised"
+              className="hidden sm:inline-flex items-center gap-2 rounded-md border border-line-strong bg-base-card px-2.5 h-8 text-xs text-txt-muted transition-colors duration-150 hover:text-txt-primary hover:bg-base-raised"
               aria-label="Open command menu"
             >
               <span>Search</span>
@@ -149,15 +151,15 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
             <button
               type="button"
               onClick={() => setMenuOpen((prev) => !prev)}
-              className="md:hidden inline-flex h-8 w-8 items-center justify-center rounded-md border border-line-strong bg-inkbg-card text-txt-primary"
+              className="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-md border border-line-strong bg-base-card text-txt-primary"
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
             >
               {menuOpen ? (
-                <X size={16} weight="regular" aria-hidden="true" />
+                <X size={18} weight="regular" aria-hidden="true" />
               ) : (
-                <List size={16} weight="regular" aria-hidden="true" />
+                <List size={18} weight="regular" aria-hidden="true" />
               )}
             </button>
           </div>
@@ -171,12 +173,12 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
             role="dialog"
             aria-modal="true"
             aria-label="Navigation menu"
-            initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: -6 }}
+            initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.98, y: -6 }}
             animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
-            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: -6 }}
+            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.98, y: -6 }}
             transition={{ duration: prefersReducedMotion ? 0.01 : 0.18, ease: BASE_EASE }}
             style={{ transformOrigin: "top right" }}
-            className="fixed inset-0 z-40 flex flex-col justify-between bg-inkbg pt-24 px-6 pb-8 md:hidden"
+            className="fixed inset-0 z-40 flex flex-col justify-between bg-base pt-20 px-5 pb-8 md:hidden"
           >
             <ul className="border-t border-b border-line divide-y divide-line">
               {NAV_ITEMS.map((item, idx) => {
@@ -186,11 +188,11 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
                     <a
                       href={item.href}
                       onClick={() => setMenuOpen(false)}
-                      className="flex items-center justify-between py-4 transition-colors duration-150"
+                      className="flex items-center justify-between py-4 min-h-[56px] transition-colors duration-150 active:opacity-75"
                     >
                       <span
-                        className={`text-2xl font-medium tracking-[-0.02em] ${
-                          isActive ? "text-cobalt-soft" : "text-txt-primary"
+                        className={`text-2xl font-medium tracking-[-0.025em] ${
+                          isActive ? "text-accent-soft" : "text-txt-primary"
                         }`}
                       >
                         {item.label}

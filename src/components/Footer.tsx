@@ -6,7 +6,7 @@ import { PROFILE } from "@/lib/portfolio-data";
 
 export function Footer() {
   return (
-    <footer className="border-t border-line bg-inkbg px-6 py-10">
+    <footer className="border-t border-line bg-base px-4 sm:px-6 py-10">
       <div className="mx-auto max-w-site flex flex-col gap-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-2.5 text-sm">

@@ -29,7 +29,7 @@ const KEYWORDS = new Set([
 function highlightLine(line: string, lineIndex: number) {
   const trimmed = line.trimStart();
   if (trimmed.startsWith("//") || trimmed.startsWith("--")) {
-    return <span className="text-[#5E677B]">{line}</span>;
+    return <span className="text-[#62626E]">{line}</span>;
   }
 
   const parts = line.split(
@@ -40,7 +40,7 @@ function highlightLine(line: string, lineIndex: number) {
     if (!part) return null;
     if (part.startsWith('"') || part.startsWith("'")) {
       return (
-        <span key={`${lineIndex}-${idx}`} className="text-[#7BD8A8]">
+        <span key={`${lineIndex}-${idx}`} className="text-[#6EE7B7]">
           {part}
         </span>
       );
@@ -54,7 +54,7 @@ function highlightLine(line: string, lineIndex: number) {
     }
     if (/^\d+$/.test(part)) {
       return (
-        <span key={`${lineIndex}-${idx}`} className="text-[#E5C597]">
+        <span key={`${lineIndex}-${idx}`} className="text-[#FCD34D]">
           {part}
         </span>
       );
@@ -68,13 +68,13 @@ function highlightLine(line: string, lineIndex: number) {
     }
     if (/^[A-Z][A-Za-z0-9_]+$/.test(part)) {
       return (
-        <span key={`${lineIndex}-${idx}`} className="text-[#E5C597]">
+        <span key={`${lineIndex}-${idx}`} className="text-[#FDE68A]">
           {part}
         </span>
       );
     }
     return (
-      <span key={`${lineIndex}-${idx}`} className="text-[#D4D9E6]">
+      <span key={`${lineIndex}-${idx}`} className="text-[#E4E4E7]">
         {part}
       </span>
     );
@@ -89,7 +89,7 @@ export function SyntaxCode({ code }: SyntaxCodeProps) {
         {lines.map((line, idx) => (
           <div key={idx} className="flex">
             <span
-              className="select-none w-8 pr-4 text-right text-[#464F63] shrink-0"
+              className="select-none w-7 pr-3 text-right text-[#494954] shrink-0"
               aria-hidden="true"
             >
               {idx + 1}

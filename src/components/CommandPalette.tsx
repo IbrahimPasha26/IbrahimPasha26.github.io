@@ -60,7 +60,7 @@ export function CommandPalette({
     const base: CommandAction[] = [
       {
         id: "demo",
-        label: "Simulate stuck order",
+        label: "Simulate incident",
         group: "Actions",
         hint: "Trace",
         icon: "demo",
@@ -217,7 +217,7 @@ export function CommandPalette({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.16, ease: BASE_EASE }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/70 backdrop-blur-sm"
+            className="fixed inset-0 bg-black/75 backdrop-blur-sm"
             aria-hidden="true"
           />
 
@@ -227,7 +227,7 @@ export function CommandPalette({
             exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: -6 }}
             transition={{ duration: prefersReducedMotion ? 0.01 : 0.2, ease: BASE_EASE }}
             style={{ transformOrigin: "72% 0%" }}
-            className="relative z-10 w-full max-w-[540px] rounded-xl border border-line-strong bg-inkbg-card shadow-2xl overflow-hidden"
+            className="relative z-10 w-full max-w-[540px] rounded-xl border border-line-strong bg-base-surface shadow-2xl overflow-hidden"
           >
             <div className="flex items-center gap-3 border-b border-line px-4 h-12">
               <MagnifyingGlass size={16} weight="regular" className="text-txt-muted shrink-0" aria-hidden="true" />
@@ -243,7 +243,7 @@ export function CommandPalette({
               <button
                 type="button"
                 onClick={onClose}
-                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded border border-line-strong bg-inkbg-raised text-txt-muted hover:text-txt-primary"
+                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded border border-line-strong bg-base-card text-txt-muted hover:text-txt-primary"
                 aria-label="Close"
               >
                 <X size={14} weight="regular" />
@@ -271,10 +271,10 @@ export function CommandPalette({
                           onClick={action.run}
                           role="option"
                           aria-selected={active}
-                          className={`w-full h-9 flex items-center justify-between gap-3 rounded-md px-3 text-left transition-colors duration-100 ${
+                          className={`w-full h-10 sm:h-9 flex items-center justify-between gap-3 rounded-md px-3 text-left transition-colors duration-100 ${
                             active
-                              ? "bg-inkbg-raised text-txt-primary"
-                              : "text-txt-secondary hover:bg-inkbg-raised/60"
+                              ? "bg-base-raised text-txt-primary"
+                              : "text-txt-secondary hover:bg-base-raised/60"
                           }`}
                         >
                           <span className="flex items-center gap-2.5 min-w-0">
@@ -292,7 +292,7 @@ export function CommandPalette({
               )}
             </div>
 
-            <div className="flex items-center justify-between border-t border-line bg-inkbg-deep px-4 py-2 meta-mono">
+            <div className="flex items-center justify-between border-t border-line bg-base-deep px-4 py-2 meta-mono">
               <span>Arrows to move</span>
               <span>Enter to select · Esc to close</span>
             </div>

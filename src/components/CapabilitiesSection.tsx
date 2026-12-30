@@ -69,10 +69,10 @@ export function CapabilitiesSection() {
   return (
     <section
       id="capabilities"
-      className="scroll-mt-20 border-t border-line bg-inkbg py-20 sm:py-24 px-6"
+      className="scroll-mt-16 border-t border-line bg-base py-20 sm:py-24 px-4 sm:px-6"
     >
       <div className="mx-auto max-w-site">
-        <RevealSection className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-12">
+        <RevealSection className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-end mb-10 sm:mb-12">
           <div className="lg:col-span-7">
             <p className="meta-mono mb-3">Workbench</p>
             <h2 className="section-heading">
@@ -80,16 +80,18 @@ export function CapabilitiesSection() {
             </h2>
           </div>
           <p className="lg:col-span-5 text-sm leading-6 text-txt-secondary">
-            Select a module and run the sample to preview expected output. All snippets are illustrative and contain no internal employer data.
+            Pick a module and run the sample to preview expected output. All snippets are illustrative and contain no internal employer data.
           </p>
         </RevealSection>
 
-        <RevealSection className="console-shell">
-          {/* Tab bar with cobalt active underline */}
+        <RevealSection className="studio-frame">
+          <div className="studio-top-sheen" aria-hidden="true" />
+
+          {/* Clean single-line scrollable tab bar (never awkwardly wraps on mobile) */}
           <div
             role="tablist"
             aria-label="Backend modules"
-            className="flex flex-wrap items-center gap-1 border-b border-line bg-inkbg-deep px-4 sm:px-6"
+            className="flex items-center gap-1 overflow-x-auto no-scrollbar border-b border-line bg-base-deep px-3 sm:px-5"
           >
             {CAPABILITY_TABS.map((tab) => {
               const isSelected = tab.id === activeTab.id;
@@ -105,7 +107,7 @@ export function CapabilitiesSection() {
                     setCopiedCode(false);
                     setRunState("idle");
                   }}
-                  className={`relative px-3.5 h-12 text-xs sm:text-[13px] transition-colors duration-150 ${
+                  className={`relative shrink-0 whitespace-nowrap px-3.5 h-12 text-xs sm:text-[13px] transition-colors duration-150 ${
                     isSelected
                       ? "text-txt-primary font-medium"
                       : "text-txt-muted hover:text-txt-primary"
@@ -116,7 +118,7 @@ export function CapabilitiesSection() {
                     <motion.span
                       layoutId="workbench-tab-underline"
                       transition={{ duration: prefersReducedMotion ? 0.01 : 0.26, ease: BASE_EASE }}
-                      className="absolute inset-x-3 bottom-0 h-[2px] bg-cobalt-soft"
+                      className="absolute inset-x-3 bottom-0 h-[2px] bg-accent-soft"
                       aria-hidden="true"
                     />
                   )}
@@ -130,7 +132,7 @@ export function CapabilitiesSection() {
             role="tabpanel"
             className="grid grid-cols-1 lg:grid-cols-12"
           >
-            <div className="lg:col-span-5 p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-line flex flex-col justify-between gap-8">
+            <div className="lg:col-span-5 p-5 sm:p-8 border-b lg:border-b-0 lg:border-r border-line flex flex-col justify-between gap-6">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeTab.id}
@@ -139,17 +141,17 @@ export function CapabilitiesSection() {
                   exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
                   transition={{ duration: 0.18, ease: BASE_EASE }}
                 >
-                  <p className="meta-mono mb-3">{activeTab.codeLanguage}</p>
+                  <p className="meta-mono mb-2.5">{activeTab.codeLanguage}</p>
                   <h3 className="text-xl sm:text-2xl font-medium tracking-[-0.02em] text-txt-primary">
                     {activeTab.title}
                   </h3>
-                  <p className="text-sm leading-6 text-txt-secondary mt-3">
+                  <p className="text-sm leading-6 text-txt-secondary mt-2.5">
                     {activeTab.description}
                   </p>
 
-                  <div className="mt-6 flex flex-wrap gap-2">
+                  <div className="mt-5 flex flex-wrap gap-1.5">
                     {activeTab.skills.map((skill) => (
-                      <span key={skill} className="tag-ink">
+                      <span key={skill} className="tag-base">
                         {skill}
                       </span>
                     ))}
@@ -162,27 +164,26 @@ export function CapabilitiesSection() {
               </p>
             </div>
 
-            <div className="lg:col-span-7 bg-inkbg-deep flex flex-col">
-              <div className="flex flex-wrap items-center justify-between gap-3 px-5 sm:px-6 py-3 border-b border-line bg-inkbg-card/60">
+            <div className="lg:col-span-7 bg-base-deep flex flex-col min-w-0">
+              <div className="flex flex-wrap items-center justify-between gap-2.5 px-4 sm:px-6 py-3 border-b border-line bg-base-card/60">
                 <span className="font-mono text-xs text-txt-primary truncate">
                   {activeTab.codeTitle}
                 </span>
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 shrink-0">
                   <button
                     type="button"
                     onClick={handleRun}
                     disabled={runState === "running"}
-                    className="btn-primary-sm relative overflow-hidden min-w-[108px]"
+                    className="btn-primary-sm relative overflow-hidden min-w-[104px]"
                   >
-                    {/* Button-to-Progress inline sweep using scaleX (transform only) */}
                     {runState === "running" && (
                       <motion.span
                         initial={{ scaleX: 0 }}
                         animate={{ scaleX: 1 }}
                         transition={{ duration: prefersReducedMotion ? 0.01 : 0.36, ease: BASE_EASE }}
                         style={{ transformOrigin: "left center" }}
-                        className="absolute inset-0 bg-cobalt-soft/35"
+                        className="absolute inset-0 bg-accent-soft/35"
                         aria-hidden="true"
                       />
                     )}
@@ -222,7 +223,7 @@ export function CapabilitiesSection() {
                 </div>
               </div>
 
-              <div className="p-5 sm:p-6 flex-1">
+              <div className="p-4 sm:p-6 flex-1 min-w-0">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeTab.id}
@@ -236,7 +237,7 @@ export function CapabilitiesSection() {
                 </AnimatePresence>
               </div>
 
-              <div className="border-t border-line bg-inkbg-card/60 px-5 sm:px-6 py-4 min-h-[104px] flex flex-col justify-center">
+              <div className="border-t border-line bg-base-card/60 px-4 sm:px-6 py-4 min-h-[104px] flex flex-col justify-center">
                 <AnimatePresence mode="wait">
                   {runState === "running" ? (
                     <motion.div
@@ -248,14 +249,13 @@ export function CapabilitiesSection() {
                       aria-label="Executing sample"
                       className="flex flex-col gap-2.5"
                     >
-                      {/* Skeleton Handoff shaped like the real status + output rows */}
                       <div className="flex items-center justify-between gap-4">
                         <div className="h-3 w-40 rounded bg-white/[0.08]" />
                         <div className="h-3 w-16 rounded bg-white/[0.05]" />
                       </div>
-                      <div className="h-3 w-full max-w-[360px] rounded bg-white/[0.06]" />
-                      <div className="h-3 w-full max-w-[300px] rounded bg-white/[0.05]" />
-                      <div className="h-3 w-full max-w-[260px] rounded bg-white/[0.04]" />
+                      <div className="h-3 w-full max-w-[340px] rounded bg-white/[0.06]" />
+                      <div className="h-3 w-full max-w-[280px] rounded bg-white/[0.05]" />
+                      <div className="h-3 w-full max-w-[240px] rounded bg-white/[0.04]" />
                     </motion.div>
                   ) : runState === "done" ? (
                     <motion.div
@@ -265,7 +265,7 @@ export function CapabilitiesSection() {
                       exit={{ opacity: 0 }}
                       transition={{ duration: prefersReducedMotion ? 0.01 : 0.2, ease: BASE_EASE }}
                     >
-                      <div className="flex items-center justify-between gap-2 mb-2 font-mono text-xs tabular-nums">
+                      <div className="flex flex-wrap items-center justify-between gap-2 mb-2 font-mono text-xs tabular-nums">
                         <span className="text-sem-ok">{simOutput.status}</span>
                         <span className="text-txt-muted">{simOutput.latency} simulated</span>
                       </div>
@@ -291,11 +291,11 @@ export function CapabilitiesSection() {
           </div>
         </RevealSection>
 
-        <RevealSection className="mt-12 border-t border-b border-line divide-y divide-line">
+        <RevealSection className="mt-10 sm:mt-12 border-t border-b border-line divide-y divide-line">
           {TOOL_GROUPS.map((group) => (
             <div
               key={group.category}
-              className="py-4 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline"
+              className="py-4 grid grid-cols-1 md:grid-cols-12 gap-1.5 md:gap-6 items-baseline"
             >
               <div className="md:col-span-3 meta-mono">
                 {group.category}

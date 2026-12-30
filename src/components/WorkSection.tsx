@@ -28,26 +28,139 @@ const PROJECT_CATEGORY: Record<string, FilterId> = {
   alumninexus: "perf",
 };
 
+function JwtGateMiniWidget() {
+  const [tokenMode, setTokenMode] = useState<"none" | "expired" | "valid">("valid");
+  const resp =
+    tokenMode === "none"
+      ? { code: "401 Unauthorized", cls: "text-sem-err", note: "Missing Bearer header — request blocked before controller." }
+      : tokenMode === "expired"
+      ? { code: "403 Forbidden", cls: "text-sem-warn", note: "JWT signature expired — refresh required." }
+      : { code: "200 OK · 9ms", cls: "text-sem-ok", note: "ROLE_BIDDER verified — active tenders returned." };
+
+  return (
+    <div
+      onClick={(e) => e.stopPropagation()}
+      onKeyDown={(e) => e.stopPropagation()}
+      className="rounded-xl border border-line bg-base-deep p-3.5 sm:p-4 font-mono text-[11px] flex flex-col gap-3"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="text-txt-muted">Try JWT gate</span>
+        <div className="inline-flex rounded-md border border-line bg-base-card p-0.5 gap-0.5">
+          {(
+            [
+              { id: "none", label: "No token" },
+              { id: "expired", label: "Expired" },
+              { id: "valid", label: "Bidder" },
+            ] as const
+          ).map((opt) => (
+            <button
+              key={opt.id}
+              type="button"
+              onClick={() => setTokenMode(opt.id)}
+              className={`rounded px-2.5 h-8 sm:h-7 text-[11px] transition-colors duration-150 ${
+                tokenMode === opt.id
+                  ? "bg-txt-primary text-base-deep font-medium"
+                  : "text-txt-muted hover:text-txt-primary"
+              }`}
+            >
+              {opt.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="pt-2 border-t border-line flex flex-col gap-1">
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-txt-secondary truncate">GET /api/tenders/active</span>
+          <span className={`font-medium shrink-0 tabular-nums ${resp.cls}`}>{resp.code}</span>
+        </div>
+        <p className="font-sans text-[11px] text-txt-muted leading-4">{resp.note}</p>
+      </div>
+    </div>
+  );
+}
+
+function QueryCompareMiniWidget() {
+  const [mode, setMode] = useState<"n1" | "fetch">("fetch");
+  const isFast = mode === "fetch";
+
+  return (
+    <div
+      onClick={(e) => e.stopPropagation()}
+      onKeyDown={(e) => e.stopPropagation()}
+      className="rounded-xl border border-line bg-base-deep p-3.5 sm:p-4 font-mono text-[11px] flex flex-col gap-3"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="text-txt-muted">Hibernate query plan</span>
+        <div className="inline-flex rounded-md border border-line bg-base-card p-0.5 gap-0.5">
+          <button
+            type="button"
+            onClick={() => setMode("n1")}
+            className={`rounded px-2.5 h-8 sm:h-7 text-[11px] transition-colors duration-150 ${
+              !isFast
+                ? "bg-sem-warn/20 text-sem-warn font-medium"
+                : "text-txt-muted hover:text-txt-primary"
+            }`}
+          >
+            Before (N+1)
+          </button>
+          <button
+            type="button"
+            onClick={() => setMode("fetch")}
+            className={`rounded px-2.5 h-8 sm:h-7 text-[11px] transition-colors duration-150 ${
+              isFast
+                ? "bg-sem-ok/20 text-sem-ok font-medium"
+                : "text-txt-muted hover:text-txt-primary"
+            }`}
+          >
+            After (FETCH)
+          </button>
+        </div>
+      </div>
+
+      <div className="flex flex-col gap-2">
+        <div className="flex items-center justify-between gap-3">
+          <span className="text-txt-secondary">SQL round trips</span>
+          <span className={`font-medium tabular-nums ${isFast ? "text-sem-ok" : "text-sem-warn"}`}>
+            {isFast ? "1 query · 14ms" : "41 queries · 186ms"}
+          </span>
+        </div>
+        <div className="h-2 w-full rounded-full bg-white/[0.05] overflow-hidden">
+          <div
+            className={`h-full rounded-full transition-[transform,background-color] duration-300 ease-base origin-left ${
+              isFast ? "bg-sem-ok" : "bg-sem-warn"
+            }`}
+            style={{ transform: `scaleX(${isFast ? 0.08 : 1})` }}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function ProjectPreviewVisual({ id }: { id: string }) {
   if (id === "hpi-galaxy-oms") {
     return (
-      <div className="rounded-lg border border-line bg-inkbg-deep p-4 font-mono text-[11px] flex flex-col gap-2">
+      <div className="rounded-xl border border-line bg-base-deep p-3.5 sm:p-4 font-mono text-[11px] flex flex-col gap-3">
         <div className="flex items-center justify-between text-txt-muted">
           <span>order_lifecycle</span>
-          <span className="text-sem-ok">live flow</span>
+          <span className="text-sem-ok">US hours coverage</span>
         </div>
-        <div className="grid grid-cols-5 gap-1.5 items-center pt-1">
+        <div className="grid grid-cols-5 gap-1.5 items-center">
           {["01", "02", "03", "04", "05"].map((n, i) => (
             <div key={n} className="flex flex-col items-center gap-1">
               <div
-                className={`h-7 w-full rounded border flex items-center justify-center tabular-nums ${
+                className={`h-8 w-full rounded-lg border flex items-center justify-center tabular-nums ${
                   i === 2
-                    ? "border-cobalt-soft/50 bg-cobalt/15 text-cobalt-soft"
-                    : "border-line-strong bg-inkbg-card text-txt-secondary"
+                    ? "border-accent-soft/50 bg-accent-muted text-accent-soft"
+                    : "border-line-strong bg-base-card text-txt-secondary"
                 }`}
               >
                 {n}
               </div>
+              <span className="text-[10px] text-txt-muted hidden sm:block">
+                {["Intake", "Stock", "SAP", "Fulfill", "Closed"][i]}
+              </span>
             </div>
           ))}
         </div>
@@ -56,22 +169,22 @@ function ProjectPreviewVisual({ id }: { id: string }) {
   }
   if (id === "rural-vocational-platform") {
     return (
-      <div className="rounded-lg border border-line bg-inkbg-deep p-4 font-mono text-[11px] flex flex-col gap-2">
+      <div className="rounded-xl border border-line bg-base-deep p-3.5 sm:p-4 font-mono text-[11px] flex flex-col gap-2.5">
         <div className="flex items-center justify-between text-txt-muted">
-          <span>roles_api</span>
-          <span className="text-cobalt-soft">REST · MongoDB</span>
+          <span>roles_rest_api</span>
+          <span className="text-accent-soft">MongoDB</span>
         </div>
-        <div className="flex flex-col gap-1.5 pt-1">
+        <div className="flex flex-col gap-2">
           {[
             { label: "Admin", pct: "100%" },
             { label: "Trainer", pct: "78%" },
             { label: "Trainee", pct: "92%" },
           ].map((row) => (
-            <div key={row.label} className="flex items-center gap-2">
+            <div key={row.label} className="flex items-center gap-3">
               <span className="w-14 text-txt-secondary">{row.label}</span>
-              <div className="flex-1 h-1.5 rounded-full bg-white/5 overflow-hidden">
+              <div className="flex-1 h-1.5 rounded-full bg-white/[0.06] overflow-hidden">
                 <div
-                  className="h-full rounded-full bg-cobalt-soft/80"
+                  className="h-full rounded-full bg-accent-soft/80"
                   style={{ width: row.pct }}
                 />
               </div>
@@ -82,40 +195,9 @@ function ProjectPreviewVisual({ id }: { id: string }) {
     );
   }
   if (id === "tender-booking-system") {
-    return (
-      <div className="rounded-lg border border-line bg-inkbg-deep p-4 font-mono text-[11px] flex flex-col gap-1.5">
-        <div className="flex items-center justify-between">
-          <span className="text-txt-muted">jwt_filter</span>
-          <span className="text-sem-ok">401 blocked</span>
-        </div>
-        <div className="flex items-center justify-between text-txt-secondary pt-1">
-          <span>No token</span>
-          <span className="text-sem-err">401</span>
-        </div>
-        <div className="flex items-center justify-between text-txt-primary">
-          <span>ROLE_BIDDER</span>
-          <span className="text-sem-ok">200</span>
-        </div>
-      </div>
-    );
+    return <JwtGateMiniWidget />;
   }
-  return (
-    <div className="rounded-lg border border-line bg-inkbg-deep p-4 font-mono text-[11px] flex items-end justify-between gap-3">
-      <div>
-        <div className="text-txt-muted">query_latency</div>
-        <div className="text-txt-primary mt-1 tabular-nums">186ms → 14ms</div>
-      </div>
-      <div className="flex items-end gap-1 h-10" aria-hidden="true">
-        {[92, 68, 42, 26, 18].map((h, i) => (
-          <span
-            key={i}
-            className={`w-2 rounded-[2px] ${i === 4 ? "bg-sem-ok" : "bg-white/15"}`}
-            style={{ height: `${Math.round(h * 0.4)}px` }}
-          />
-        ))}
-      </div>
-    </div>
-  );
+  return <QueryCompareMiniWidget />;
 }
 
 export function WorkSection({ selectedProject, onSelectProject }: WorkSectionProps) {
@@ -154,9 +236,9 @@ export function WorkSection({ selectedProject, onSelectProject }: WorkSectionPro
   };
 
   return (
-    <section id="work" className="scroll-mt-20 py-20 sm:py-24 px-6 border-t border-line bg-inkbg">
+    <section id="work" className="scroll-mt-16 py-20 sm:py-24 px-4 sm:px-6 border-t border-line bg-base">
       <div className="mx-auto max-w-site">
-        <RevealSection className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <RevealSection className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12">
           <div className="max-w-prose">
             <p className="meta-mono mb-3">Selected work</p>
             <h2 className="section-heading">
@@ -167,7 +249,7 @@ export function WorkSection({ selectedProject, onSelectProject }: WorkSectionPro
           <div
             role="tablist"
             aria-label="Filter projects"
-            className="inline-flex flex-wrap gap-1 rounded-lg border border-line bg-inkbg-card p-1 self-start md:self-auto"
+            className="flex items-center gap-1 overflow-x-auto no-scrollbar rounded-lg border border-line bg-base-card p-1 self-start md:self-auto max-w-full"
           >
             {FILTERS.map((f) => {
               const active = filter === f.id;
@@ -178,9 +260,9 @@ export function WorkSection({ selectedProject, onSelectProject }: WorkSectionPro
                   role="tab"
                   aria-selected={active}
                   onClick={() => setFilter(f.id)}
-                  className={`relative whitespace-nowrap rounded-md px-3 h-8 text-xs transition-colors duration-150 ${
+                  className={`relative shrink-0 whitespace-nowrap rounded-md px-3 h-8 text-xs transition-colors duration-150 ${
                     active
-                      ? "text-inkbg-deep font-medium"
+                      ? "text-base-deep font-medium"
                       : "text-txt-muted hover:text-txt-primary"
                   }`}
                 >
@@ -199,7 +281,6 @@ export function WorkSection({ selectedProject, onSelectProject }: WorkSectionPro
           </div>
         </RevealSection>
 
-        {/* Varied asymmetric grid (7/5 + 5/7) with embedded mini telemetry previews */}
         <RevealSection className="grid grid-cols-1 lg:grid-cols-12 gap-4">
           {visibleProjects.map((project, idx) => {
             const isWide =
@@ -212,18 +293,25 @@ export function WorkSection({ selectedProject, onSelectProject }: WorkSectionPro
                 : "lg:col-span-5";
 
             return (
-              <button
+              <article
                 key={project.id}
-                type="button"
                 onClick={() => onSelectProject(project)}
-                className={`group text-left surface-card p-6 flex flex-col justify-between gap-6 transition-[border-color,background-color] duration-200 hover:border-line-bright hover:bg-inkbg-raised/60 ${spanClass}`}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    onSelectProject(project);
+                  }
+                }}
+                className={`group cursor-pointer text-left bento-card p-5 sm:p-6 flex flex-col justify-between gap-6 focus-visible:outline-accent-soft ${spanClass}`}
               >
                 <div className="flex flex-col gap-5">
                   <div className="flex items-start justify-between gap-4">
-                    <div className="flex items-center gap-2.5 meta-mono">
+                    <div className="flex items-center gap-2 meta-mono min-w-0">
                       <span>0{idx + 1}</span>
                       <span>·</span>
-                      <span>{project.organization}</span>
+                      <span className="truncate">{project.organization}</span>
                     </div>
                     <ArrowUpRight
                       size={18}
@@ -234,10 +322,10 @@ export function WorkSection({ selectedProject, onSelectProject }: WorkSectionPro
                   </div>
 
                   <div>
-                    <h3 className="text-xl sm:text-2xl font-medium tracking-[-0.02em] text-txt-primary">
+                    <h3 className="text-xl sm:text-[22px] font-medium tracking-[-0.02em] text-txt-primary">
                       {project.title}
                     </h3>
-                    <p className="text-sm leading-6 text-txt-secondary mt-2 max-w-[54ch]">
+                    <p className="text-sm leading-6 text-txt-secondary mt-1.5 max-w-[54ch]">
                       {project.subtitle}
                     </p>
                   </div>
@@ -245,28 +333,28 @@ export function WorkSection({ selectedProject, onSelectProject }: WorkSectionPro
                   <ProjectPreviewVisual id={project.id} />
                 </div>
 
-                <div className="pt-4 border-t border-line flex flex-wrap items-end justify-between gap-4">
+                <div className="pt-4 border-t border-line flex flex-wrap items-end justify-between gap-3">
                   <div className="flex flex-wrap gap-1.5">
                     {project.stack.slice(0, 3).map((tech) => (
-                      <span key={tech} className="tag-ink">
+                      <span key={tech} className="tag-base">
                         {tech}
                       </span>
                     ))}
                   </div>
                   <div className="text-right shrink-0">
-                    <div className="text-base font-medium text-txt-primary tabular-nums">
+                    <div className="text-sm sm:text-base font-medium text-txt-primary tabular-nums">
                       {project.metricValue}
                     </div>
-                    <div className="meta-mono">{project.metricLabel}</div>
+                    <div className="meta-mono text-[11px]">{project.metricLabel}</div>
                   </div>
                 </div>
-              </button>
+              </article>
             );
           })}
         </RevealSection>
       </div>
 
-      {/* Dark ink slide-over case study drawer */}
+      {/* Slide-over case study drawer */}
       <AnimatePresence>
         {selectedProject && (
           <div
@@ -281,7 +369,7 @@ export function WorkSection({ selectedProject, onSelectProject }: WorkSectionPro
               exit={{ opacity: 0 }}
               transition={{ duration: 0.18, ease: BASE_EASE }}
               onClick={() => onSelectProject(null)}
-              className="fixed inset-0 bg-black/70 backdrop-blur-sm"
+              className="fixed inset-0 bg-black/75 backdrop-blur-sm"
               aria-hidden="true"
             />
 
@@ -290,7 +378,7 @@ export function WorkSection({ selectedProject, onSelectProject }: WorkSectionPro
               animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, x: 0 }}
               exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: 28 }}
               transition={{ duration: 0.24, ease: BASE_EASE }}
-              className="relative z-10 flex h-full w-full max-w-[600px] flex-col overflow-y-auto border-l border-line-strong bg-inkbg-card p-6 sm:p-8"
+              className="relative z-10 flex h-full w-full max-w-[600px] flex-col overflow-y-auto border-l border-line-strong bg-base-surface p-5 sm:p-8"
             >
               <div className="flex items-start justify-between gap-4 pb-6 border-b border-line">
                 <div>
@@ -306,7 +394,7 @@ export function WorkSection({ selectedProject, onSelectProject }: WorkSectionPro
                 <button
                   type="button"
                   onClick={() => onSelectProject(null)}
-                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-line-strong bg-inkbg-raised text-txt-primary hover:bg-inkbg-elevated"
+                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-line-strong bg-base-card text-txt-primary hover:bg-base-raised"
                   aria-label="Close case study"
                 >
                   <X size={16} weight="regular" />
@@ -314,9 +402,9 @@ export function WorkSection({ selectedProject, onSelectProject }: WorkSectionPro
               </div>
 
               <div className="flex-1 py-6 flex flex-col gap-7">
-                <div className="rounded-xl border border-line bg-inkbg-deep p-5 flex items-baseline justify-between gap-4">
+                <div className="rounded-xl border border-line bg-base-deep p-5 flex items-baseline justify-between gap-4">
                   <span className="meta-mono">{selectedProject.metricLabel}</span>
-                  <span className="text-3xl font-medium text-txt-primary tabular-nums">
+                  <span className="text-3xl font-semibold text-txt-primary tabular-nums">
                     {selectedProject.metricValue}
                   </span>
                 </div>
@@ -343,10 +431,10 @@ export function WorkSection({ selectedProject, onSelectProject }: WorkSectionPro
                         key={node.step}
                         type="button"
                         onClick={() => setActiveArchStep(index)}
-                        className={`rounded-md border px-3 h-8 text-xs transition-colors duration-150 ${
+                        className={`rounded-md border px-3 h-9 text-xs transition-colors duration-150 ${
                           activeArchStep === index
-                            ? "border-txt-primary bg-txt-primary text-inkbg-deep font-medium"
-                            : "border-line-strong bg-inkbg-deep text-txt-secondary hover:text-txt-primary"
+                            ? "border-txt-primary bg-txt-primary text-base-deep font-medium"
+                            : "border-line-strong bg-base-deep text-txt-secondary hover:text-txt-primary"
                         }`}
                       >
                         <span className="font-mono text-[11px] mr-1.5 opacity-75">
@@ -356,7 +444,7 @@ export function WorkSection({ selectedProject, onSelectProject }: WorkSectionPro
                       </button>
                     ))}
                   </div>
-                  <div className="rounded-lg border border-line bg-inkbg-deep p-4">
+                  <div className="rounded-lg border border-line bg-base-deep p-4">
                     <div className="text-sm font-medium text-txt-primary">
                       {selectedProject.architecture[activeArchStep]?.step}
                     </div>
@@ -382,7 +470,7 @@ export function WorkSection({ selectedProject, onSelectProject }: WorkSectionPro
                   <h4 className="meta-mono mb-3">Stack</h4>
                   <div className="flex flex-wrap gap-2">
                     {selectedProject.stack.map((tech) => (
-                      <span key={tech} className="tag-ink">
+                      <span key={tech} className="tag-base">
                         {tech}
                       </span>
                     ))}
@@ -398,14 +486,14 @@ export function WorkSection({ selectedProject, onSelectProject }: WorkSectionPro
                 <a
                   href="#contact"
                   onClick={() => onSelectProject(null)}
-                  className="btn-primary-sm h-9 px-4"
+                  className="btn-primary-sm h-10 px-4"
                 >
                   Discuss similar work
                 </a>
                 <button
                   type="button"
                   onClick={() => handleCopySummary(selectedProject)}
-                  className="btn-secondary-sm h-9 px-3.5"
+                  className="btn-secondary-sm h-10 px-3.5"
                 >
                   {copiedId === selectedProject.id ? (
                     <>

@@ -18,9 +18,9 @@ export const metadata: Metadata = {
 
 export default function ResumePage() {
   return (
-    <div className="min-h-screen bg-inkbg text-txt-secondary px-6 py-12 print:bg-white print:text-black print:p-0">
+    <div className="min-h-screen bg-base text-txt-secondary px-4 sm:px-6 py-10 sm:py-12 print:bg-white print:text-black print:p-0">
       <div className="mx-auto max-w-[820px]">
-        <div className="no-print flex flex-wrap items-center justify-between gap-4 mb-8">
+        <div className="no-print flex flex-wrap items-center justify-between gap-3 mb-6 sm:mb-8">
           <Link href="/" className="btn-secondary-sm">
             <ArrowLeft size={14} weight="regular" aria-hidden="true" />
             Back to portfolio
@@ -28,17 +28,17 @@ export default function ResumePage() {
           <PrintButton />
         </div>
 
-        <article className="surface-card p-7 sm:p-11 print:border-0 print:bg-white print:shadow-none print:p-4">
+        <article className="bento-card p-6 sm:p-11 print:border-0 print:bg-white print:shadow-none print:p-4">
           <header className="pb-6 border-b border-line print:border-neutral-300">
-            <h1 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-txt-primary print:text-black">
+            <h1 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-txt-primary print:text-black">
               {PROFILE.name}
             </h1>
             <p className="text-sm sm:text-base text-txt-secondary mt-2 print:text-neutral-700">
               {PROFILE.role} · Java, Spring Boot, IBM Sterling OMS, Enterprise Systems
             </p>
-            <div className="mt-3 flex flex-wrap gap-4 meta-mono print:text-neutral-600">
+            <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 meta-mono print:text-neutral-600">
               <span>{PROFILE.city}</span>
-              <a href={`mailto:${PROFILE.email}`} className="hover:text-txt-primary print:text-black">
+              <a href={`mailto:${PROFILE.email}`} className="hover:text-txt-primary print:text-black break-all">
                 {PROFILE.email}
               </a>
               <a href={PROFILE.phoneHref} className="hover:text-txt-primary print:text-black">

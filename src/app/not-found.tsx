@@ -2,10 +2,10 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <main className="min-h-screen bg-inkbg flex items-center justify-center px-6 py-20">
-      <div className="surface-card max-w-[460px] w-full p-8 sm:p-10">
+    <main className="min-h-screen bg-base flex items-center justify-center px-4 sm:px-6 py-20">
+      <div className="bento-card max-w-[460px] w-full p-8 sm:p-10">
         <div className="flex items-center gap-2 mb-4">
-          <span className="h-1.5 w-1.5 rounded-full bg-cobalt-soft" aria-hidden="true" />
+          <span className="h-1.5 w-1.5 rounded-full bg-accent-soft" aria-hidden="true" />
           <p className="meta-mono">404</p>
         </div>
         <h1 className="section-heading text-3xl">

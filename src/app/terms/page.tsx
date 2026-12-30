@@ -10,14 +10,14 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <main className="min-h-screen bg-inkbg text-txt-secondary px-6 py-16">
+    <main className="min-h-screen bg-base text-txt-secondary px-4 sm:px-6 py-16">
       <div className="mx-auto max-w-[700px]">
         <Link href="/" className="btn-secondary-sm mb-8">
           <ArrowLeft size={14} weight="regular" aria-hidden="true" />
           Back to portfolio
         </Link>
 
-        <article className="surface-card p-7 sm:p-10 flex flex-col gap-7">
+        <article className="bento-card p-6 sm:p-10 flex flex-col gap-7">
           <div className="pb-6 border-b border-line">
             <h1 className="section-heading">Terms of use</h1>
             <p className="meta-mono mt-3">Updated December 2026</p>
@@ -33,7 +33,7 @@ export default function TermsPage() {
           <section className="flex flex-col gap-2">
             <h2 className="text-base font-medium text-txt-primary">Code samples and demos</h2>
             <p className="text-sm leading-6 text-txt-secondary">
-              The order trace console, glyph illustration, and workbench snippets are simplified illustrations meant to show engineering approach and are provided as is without warranty.
+              The order trace studio, interactive widgets, and workbench snippets are simplified illustrations meant to show engineering approach and are provided as is without warranty.
             </p>
           </section>
 
@@ -41,7 +41,7 @@ export default function TermsPage() {
             <h2 className="text-base font-medium text-txt-primary">Contact</h2>
             <p className="text-sm leading-6 text-txt-secondary">
               Direct any questions to{" "}
-              <a href={`mailto:${PROFILE.email}`} className="text-txt-primary underline hover:text-cobalt-soft">
+              <a href={`mailto:${PROFILE.email}`} className="text-txt-primary underline hover:text-accent-soft">
                 {PROFILE.email}
               </a>
               .
