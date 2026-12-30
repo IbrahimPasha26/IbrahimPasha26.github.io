@@ -5,10 +5,10 @@ import { RevealSection } from "./MotionPrimitives";
 
 export function ExperienceSection() {
   return (
-    <section id="experience" className="scroll-mt-16 border-t border-line bg-base-deep py-20 sm:py-24 px-4 sm:px-6">
+    <section id="experience" className="scroll-mt-20 border-t border-line bg-base-deep py-24 sm:py-32 px-4 sm:px-6">
       <div className="mx-auto max-w-site">
         <RevealSection className="max-w-prose mb-10 sm:mb-12">
-          <p className="meta-mono mb-3">Experience</p>
+          <p className="meta-mono mb-4"><span className="text-accent">03 /</span> Experience</p>
           <h2 className="section-heading">Work history and credentials</h2>
         </RevealSection>
 

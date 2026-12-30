@@ -34,9 +34,9 @@ const config: Config = {
         },
         // Evergreen accent with legible, muted status colors.
         accent: {
-          DEFAULT: "#14775b",
-          soft: "#14775b",
-          muted: "rgba(20, 119, 91, 0.12)",
+          DEFAULT: "#d85d3f",
+          soft: "#c84f32",
+          muted: "rgba(216, 93, 63, 0.12)",
         },
         sem: {
           ok: "#16805D",

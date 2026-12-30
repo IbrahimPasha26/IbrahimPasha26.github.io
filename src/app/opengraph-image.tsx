@@ -15,10 +15,10 @@ export default async function OgImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#09090B",
+          backgroundColor: "#f5f4ef",
           padding: "72px",
-          color: "#FAFAFA",
-          border: "1px solid rgba(255,255,255,0.1)",
+          color: "#172c26",
+          border: "1px solid rgba(23,44,38,0.12)",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
@@ -28,14 +28,14 @@ export default async function OgImage() {
                 width: "12px",
                 height: "12px",
                 borderRadius: "9999px",
-                backgroundColor: "#34D399",
+                backgroundColor: "#d85d3f",
               }}
             />
-            <div style={{ fontSize: "24px", fontWeight: 500, color: "#FAFAFA" }}>
+            <div style={{ fontSize: "24px", fontWeight: 500, color: "#172c26" }}>
               Ibrahim Pasha J
             </div>
           </div>
-          <div style={{ fontSize: "18px", color: "#787882" }}>
+          <div style={{ fontSize: "18px", color: "#77837c" }}>
             Bengaluru · IST and US hours
           </div>
         </div>
@@ -47,12 +47,12 @@ export default async function OgImage() {
               fontWeight: 600,
               lineHeight: 1.05,
               letterSpacing: "-0.035em",
-              color: "#FAFAFA",
+              color: "#172c26",
             }}
           >
-            Backend systems built to stay calm under load
+            Keeping the world&apos;s orders moving.
           </div>
-          <div style={{ fontSize: "26px", color: "#A1A1AA" }}>
+          <div style={{ fontSize: "26px", color: "#53635c" }}>
             Java · Spring Boot · SQL · IBM Sterling OMS
           </div>
         </div>
@@ -62,10 +62,10 @@ export default async function OgImage() {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderTop: "1px solid rgba(255,255,255,0.1)",
+            borderTop: "1px solid rgba(23,44,38,0.12)",
             paddingTop: "24px",
             fontSize: "20px",
-            color: "#787882",
+            color: "#77837c",
           }}
         >
           <div>Software Engineer Analyst at Capgemini</div>

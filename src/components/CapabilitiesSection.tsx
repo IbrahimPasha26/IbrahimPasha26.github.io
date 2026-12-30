@@ -69,12 +69,12 @@ export function CapabilitiesSection() {
   return (
     <section
       id="capabilities"
-      className="scroll-mt-16 border-t border-line bg-base py-20 sm:py-24 px-4 sm:px-6"
+      className="scroll-mt-20 border-t border-line bg-base py-24 sm:py-32 px-4 sm:px-6"
     >
       <div className="mx-auto max-w-site">
         <RevealSection className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-end mb-10 sm:mb-12">
           <div className="lg:col-span-7">
-            <p className="meta-mono mb-3">Workbench</p>
+            <p className="meta-mono mb-4"><span className="text-accent">02 /</span> Workbench</p>
             <h2 className="section-heading">
               Code patterns from daily backend work
             </h2>

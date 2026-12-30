@@ -236,11 +236,11 @@ export function WorkSection({ selectedProject, onSelectProject }: WorkSectionPro
   };
 
   return (
-    <section id="work" className="scroll-mt-16 py-20 sm:py-24 px-4 sm:px-6 border-t border-line bg-base">
+    <section id="work" className="scroll-mt-20 py-24 sm:py-32 px-4 sm:px-6 border-y border-line bg-[#eeece3]">
       <div className="mx-auto max-w-site">
         <RevealSection className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12">
           <div className="max-w-prose">
-            <p className="meta-mono mb-3">Selected work</p>
+            <p className="meta-mono mb-4 flex items-center gap-3"><span className="text-accent">01 /</span> Selected work</p>
             <h2 className="section-heading">
               Systems built and supported in practice
             </h2>
@@ -283,12 +283,12 @@ export function WorkSection({ selectedProject, onSelectProject }: WorkSectionPro
 
         <RevealSection className="grid grid-cols-1 lg:grid-cols-12 gap-4">
           {visibleProjects.map((project, idx) => {
-            const isWide =
-              visibleProjects.length === 4 && (idx === 0 || idx === 3);
             const spanClass =
               visibleProjects.length === 1
                 ? "lg:col-span-12"
-                : isWide
+                : idx === 0
+                ? "lg:col-span-12"
+                : idx === 3 && visibleProjects.length === 4
                 ? "lg:col-span-7"
                 : "lg:col-span-5";
 
@@ -304,7 +304,7 @@ export function WorkSection({ selectedProject, onSelectProject }: WorkSectionPro
                     onSelectProject(project);
                   }
                 }}
-                className={`group cursor-pointer text-left bento-card p-5 sm:p-6 flex flex-col justify-between gap-6 focus-visible:outline-accent-soft ${spanClass}`}
+                className={`group cursor-pointer text-left bento-card p-6 sm:p-8 flex flex-col justify-between gap-8 focus-visible:outline-accent-soft ${idx === 0 ? "min-h-[390px]" : "min-h-[330px]"} ${spanClass}`}
               >
                 <div className="flex flex-col gap-5">
                   <div className="flex items-start justify-between gap-4">

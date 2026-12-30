@@ -86,7 +86,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 h-14 border-b border-line bg-base/80 backdrop-blur-md">
+      <header className="fixed top-0 left-0 right-0 z-50 h-[72px] border-b border-line/70 bg-base/90 backdrop-blur-xl">
         <nav
           aria-label="Primary navigation"
           className="mx-auto flex h-full max-w-site items-center justify-between gap-3 px-4 sm:px-6"
@@ -96,10 +96,10 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
             className="flex items-center gap-2.5 text-sm font-medium tracking-[-0.015em] text-txt-primary transition-opacity duration-150 hover:opacity-80 shrink-0"
           >
             <span
-              className="flex h-6 w-6 items-center justify-center rounded-md border border-line-strong bg-base-raised font-mono text-[11px] font-medium text-txt-primary"
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-[#17392f] font-serif text-sm font-medium text-[#f7f4eb]"
               aria-hidden="true"
             >
-              IP
+              I
             </span>
             <span className="whitespace-nowrap">Ibrahim Pasha J</span>
           </a>

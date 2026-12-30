@@ -70,15 +70,15 @@ export function TaglineReveal() {
     <section
       ref={containerRef}
       aria-label="Engineering principle"
-      className="border-t border-line bg-base-deep py-20 sm:py-28 px-4 sm:px-6"
+      className="relative overflow-hidden border-y border-[#17392f] bg-[#17392f] py-24 sm:py-36 px-4 sm:px-6"
     >
       <div className="mx-auto max-w-site">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
-          <p className="lg:col-span-3 meta-mono pt-1.5 flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-accent-soft" aria-hidden="true" />
-            Principle
+          <p className="lg:col-span-3 pt-2 font-mono text-xs uppercase tracking-[0.18em] text-[#f27b58] flex items-center gap-2">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#f27b58]" aria-hidden="true" />
+            The principle
           </p>
-          <h2 className="lg:col-span-9 text-[28px] sm:text-4xl lg:text-5xl font-semibold tracking-[-0.035em] leading-[1.12] text-txt-primary max-w-[780px]">
+          <h2 className="lg:col-span-9 text-[34px] sm:text-5xl lg:text-6xl font-medium tracking-[-0.045em] leading-[1.02] text-[#f7f4eb] max-w-[900px]" style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}>
             {TAGLINE_LINES.map((line, lineIdx) => (
               <span key={lineIdx} className="block">
                 {line.split(" ").map((word, wIdx) => {

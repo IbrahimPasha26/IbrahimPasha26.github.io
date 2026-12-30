@@ -109,11 +109,11 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contact" className="scroll-mt-16 border-t border-line bg-base-deep py-20 sm:py-24 px-4 sm:px-6">
+    <section id="contact" className="scroll-mt-20 border-t border-line bg-base-deep py-24 sm:py-32 px-4 sm:px-6">
       <div className="mx-auto max-w-site grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
         <RevealSection className="lg:col-span-5 flex flex-col gap-6">
           <div>
-            <p className="meta-mono mb-3">Contact</p>
+            <p className="meta-mono mb-4"><span className="text-accent">05 /</span> Contact</p>
             <h2 className="section-heading">Start a conversation</h2>
             <p className="text-sm sm:text-base leading-6 text-txt-secondary mt-3 max-w-[42ch]">
               Available for freelance Java and Spring Boot work, Sterling OMS consulting, and backend engineering roles.

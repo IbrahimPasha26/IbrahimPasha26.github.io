@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, AddressBook } from "@phosphor-icons/react";
+import { ArrowRight, ArrowUpRight, AddressBook } from "@phosphor-icons/react";
 import { PROFILE, type ProjectItem } from "@/lib/portfolio-data";
 import { downloadVCard } from "@/lib/vcard";
 import { Navbar } from "./Navbar";
@@ -48,66 +48,74 @@ export function PortfolioShell() {
           />
 
           <div className="relative z-10 mx-auto max-w-site">
-            <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0.96, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.48, ease: BASE_EASE }}
-              className="max-w-[920px] flex flex-col items-start gap-5 sm:gap-6"
-            >
-              <div className="inline-flex items-center gap-2.5 font-mono text-[11px] sm:text-xs text-txt-secondary tabular-nums max-w-full">
-                <span className="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
-                  <span className="absolute inline-flex h-full w-full rounded-full bg-sem-ok/30 animate-ping" />
-                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-sem-ok" />
-                </span>
-                <span className="sm:hidden truncate">Software Engineer · {PROFILE.company}</span>
-                <span className="hidden sm:inline">{PROFILE.role} at {PROFILE.company} · Bengaluru</span>
-              </div>
-
-              <h1 className="hero-display">
-                I build backend systems that stay calm under pressure.
-              </h1>
-
-              <p className="text-base sm:text-lg leading-7 sm:leading-8 text-txt-secondary max-w-[620px] text-pretty">
-                Java, Spring Boot, SQL, and hands-on IBM Sterling OMS operations. I help complex order journeys keep moving, especially when production gets noisy.
-              </p>
-
-              <div className="w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-1">
-                <MagneticWrap maxOffset={3} className="w-full sm:w-auto">
-                  <a href="#contact" className="btn-primary w-full sm:w-auto">
-                    Get in touch
-                    <ArrowRight size={15} weight="regular" aria-hidden="true" />
-                  </a>
-                </MagneticWrap>
-                <button
-                  type="button"
-                  onClick={downloadVCard}
-                  className="btn-secondary w-full sm:w-auto"
-                >
-                  <AddressBook size={15} weight="regular" aria-hidden="true" />
-                  Save contact
-                </button>
-              </div>
-              <div className="mt-5 grid grid-cols-2 sm:grid-cols-3 gap-x-8 gap-y-4 border-t border-line pt-5 w-full max-w-[650px]">
-                {[
-                  ["01", "Production support"],
-                  ["02", "Order management"],
-                  ["03", "Backend engineering"],
-                ].map(([number, label]) => (
-                  <div key={number} className="flex items-center gap-2.5">
-                    <span className="font-mono text-[11px] text-accent">{number}</span>
-                    <span className="text-xs sm:text-sm text-txt-secondary">{label}</span>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              <motion.div
+                initial={prefersReducedMotion ? false : { opacity: 0.96, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.48, ease: BASE_EASE }}
+                className="lg:col-span-8 flex flex-col items-start gap-5 sm:gap-6"
+              >
+                <div className="inline-flex items-center gap-2.5 font-mono text-[11px] sm:text-xs text-txt-secondary tabular-nums">
+                  <span className="h-2 w-2 rounded-full bg-sem-ok" aria-hidden="true" />
+                  {PROFILE.role} / {PROFILE.company} / Bengaluru
+                </div>
+                <h1 className="hero-display max-w-[850px]">Keeping the world&apos;s orders moving.</h1>
+                <p className="text-base sm:text-lg leading-7 sm:leading-8 text-txt-secondary max-w-[600px] text-pretty">
+                  I&apos;m Ibrahim, a backend engineer working where Java, enterprise commerce, and real production systems meet. I find the fault, trace the flow, and get orders moving again.
+                </p>
+                <div className="w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-1">
+                  <MagneticWrap maxOffset={3} className="w-full sm:w-auto">
+                    <a href="#contact" className="btn-primary w-full sm:w-auto">Let&apos;s talk <ArrowRight size={15} weight="regular" aria-hidden="true" /></a>
+                  </MagneticWrap>
+                  <button type="button" onClick={downloadVCard} className="btn-secondary w-full sm:w-auto">
+                    <AddressBook size={15} weight="regular" aria-hidden="true" /> Save contact
+                  </button>
+                </div>
+                <div className="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-x-8 gap-y-3 border-t border-line pt-4 w-full max-w-[630px]">
+                  {[["01", "Production support"], ["02", "Order management"], ["03", "Backend engineering"]].map(([number, label]) => (
+                    <div key={number} className="flex items-center gap-2.5">
+                      <span className="font-mono text-[11px] text-accent">{number}</span>
+                      <span className="text-xs sm:text-sm text-txt-secondary">{label}</span>
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+              <motion.aside
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 14, rotate: 1.5 }}
+                animate={{ opacity: 1, y: 0, rotate: 0 }}
+                transition={{ duration: 0.55, delay: 0.12, ease: BASE_EASE }}
+                className="lg:col-span-4 relative overflow-hidden rounded-[1.75rem] bg-[#17392f] text-[#f7f4eb] p-6 sm:p-8 min-h-[330px] shadow-[0_24px_60px_rgba(23,44,38,0.18)]"
+                aria-label="Order management systems overview"
+              >
+                <div className="absolute -right-16 -top-16 h-48 w-48 rounded-full border border-white/10" aria-hidden="true" />
+                <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full border border-white/10" aria-hidden="true" />
+                <div className="relative flex h-full flex-col justify-between gap-10">
+                  <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-white/60"><span>Order flow / 01</span><span>Live system</span></div>
+                  <div className="relative flex flex-col gap-3.5 pl-5 before:absolute before:bottom-5 before:left-[7px] before:top-5 before:w-px before:bg-white/20">
+                    {["Storefront", "IBM Sterling OMS", "SAP + fulfillment"].map((node, index) => (
+                      <div key={node} className="relative flex items-center gap-3">
+                        <span className={`absolute -left-5 h-3.5 w-3.5 rounded-full border-2 ${index === 1 ? "border-[#f27b58] bg-[#f27b58] shadow-[0_0_16px_rgba(242,123,88,0.6)]" : "border-white/50 bg-[#17392f]"}`} aria-hidden="true" />
+                        <span className={`text-sm ${index === 1 ? "font-medium text-white" : "text-white/65"}`}>{node}</span>
+                      </div>
+                    ))}
                   </div>
-                ))}
-              </div>
-            </motion.div>
-
-            {/* Hero Centerpiece: Real interactive Order Trace Studio */}
+                  <div className="flex items-end justify-between border-t border-white/15 pt-4">
+                    <div><p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/50">Focus</p><p className="mt-1 text-sm">Reliability in motion</p></div>
+                    <ArrowUpRight size={40} weight="light" className="text-[#f27b58]" aria-hidden="true" />
+                  </div>
+                </div>
+              </motion.aside>
+            </div>
             <motion.div
               initial={prefersReducedMotion ? false : { opacity: 0.96, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.56, delay: 0.08, ease: BASE_EASE }}
-              className="mt-12 sm:mt-16"
+              transition={{ duration: 0.56, delay: 0.18, ease: BASE_EASE }}
+              className="mt-16 sm:mt-24"
             >
+              <div className="mb-4 flex items-end justify-between gap-4">
+                <div><p className="meta-mono mb-1">A closer look</p><h2 className="text-lg sm:text-xl font-medium tracking-tight text-txt-primary">Inside an order lifecycle</h2></div>
+                <a href="#work" className="hidden sm:inline-flex items-center gap-1.5 text-sm text-accent hover:underline">Explore selected work <ArrowRight size={14} aria-hidden="true" /></a>
+              </div>
               <OrderTraceStudio externalTriggerCount={demoTriggerCount} />
             </motion.div>
           </div>

@@ -11,10 +11,10 @@ export function FaqSection() {
   const prefersReducedMotion = usePrefersReducedMotion();
 
   return (
-    <section id="faq" className="scroll-mt-16 border-t border-line bg-base py-20 sm:py-24 px-4 sm:px-6">
+    <section id="faq" className="scroll-mt-20 border-t border-line bg-base py-24 sm:py-32 px-4 sm:px-6">
       <div className="mx-auto max-w-site grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
         <RevealSection className="lg:col-span-4">
-          <p className="meta-mono mb-3">Questions</p>
+          <p className="meta-mono mb-4"><span className="text-accent">04 /</span> Questions</p>
           <h2 className="section-heading">Common details</h2>
           <p className="text-sm leading-6 text-txt-muted mt-3 max-w-[300px]">
             Availability, time zones, troubleshooting approach, and how to start a project.
