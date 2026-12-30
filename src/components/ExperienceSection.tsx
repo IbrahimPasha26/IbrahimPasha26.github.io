@@ -62,8 +62,8 @@ export function ExperienceSection() {
         </RevealSection>
 
         <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
-          <RevealSection className="lg:col-span-7 bento-card p-5 sm:p-6">
-            <p className="meta-mono mb-4">Certifications</p>
+          <RevealSection className="lg:col-span-7 border-t border-line pt-5">
+            <p className="meta-mono mb-5">Certifications</p>
             <div className="divide-y divide-line">
               {CERTIFICATIONS.map((cert) => (
                 <div
@@ -87,8 +87,8 @@ export function ExperienceSection() {
             </div>
           </RevealSection>
 
-          <RevealSection className="lg:col-span-5 bento-card p-5 sm:p-6" delay={0.05}>
-            <p className="meta-mono mb-4">Education</p>
+          <RevealSection className="lg:col-span-5 border-t border-line pt-5" delay={0.05}>
+            <p className="meta-mono mb-5">Education</p>
             <div className="divide-y divide-line">
               {EDUCATION.map((edu) => (
                 <div key={edu.degree} className="py-4 first:pt-0 last:pb-0">

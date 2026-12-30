@@ -40,8 +40,8 @@ export function PortfolioShell() {
 
       <main id="main-content">
         {/* Editorial introduction with a live systems case study */}
-        <section className="relative overflow-x-clip pt-24 sm:pt-32 pb-16 sm:pb-24 px-4 sm:px-6 bg-base">
-          {/* Fine drafting grid adds depth without competing with the introduction. */}
+        <section className="relative overflow-x-clip pt-28 sm:pt-36 pb-16 sm:pb-24 px-4 sm:px-6 bg-[#17392f] text-[#f7f4eb]">
+          {/* A quiet technical grid sits behind the main statement. */}
           <div
             className="architect-grid pointer-events-none absolute inset-x-0 top-0 h-[560px]"
             aria-hidden="true"
@@ -55,27 +55,30 @@ export function PortfolioShell() {
                 transition={{ duration: 0.48, ease: BASE_EASE }}
                 className="lg:col-span-8 flex flex-col items-start gap-5 sm:gap-6"
               >
-                <div className="inline-flex items-center gap-2.5 font-mono text-[11px] sm:text-xs text-txt-secondary tabular-nums">
-                  <span className="h-2 w-2 rounded-full bg-sem-ok" aria-hidden="true" />
+                <div className="inline-flex items-center gap-2.5 font-mono text-[11px] sm:text-xs text-white/70 tabular-nums">
+                  <span className="h-2 w-2 rounded-full bg-[#f27b58]" aria-hidden="true" />
                   {PROFILE.role} / {PROFILE.company} / Bengaluru
                 </div>
-                <h1 className="hero-display max-w-[850px]">Keeping the world&apos;s orders moving.</h1>
-                <p className="text-base sm:text-lg leading-7 sm:leading-8 text-txt-secondary max-w-[600px] text-pretty">
-                  I&apos;m Ibrahim, a backend engineer working where Java, enterprise commerce, and real production systems meet. I find the fault, trace the flow, and get orders moving again.
+                <h1 className="hero-display max-w-[850px] text-[#f7f4eb]">
+                  <span className="block">Orders don&apos;t</span>
+                  <span className="block italic text-[#f27b58]">move themselves.</span>
+                </h1>
+                <p className="text-base sm:text-lg leading-7 sm:leading-8 text-white/75 max-w-[600px] text-pretty">
+                  I&apos;m Ibrahim, a backend engineer working where Java, enterprise commerce, and production systems meet. I trace the fault, align the teams, and get the order moving again.
                 </p>
                 <div className="w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-1">
                   <MagneticWrap maxOffset={3} className="w-full sm:w-auto">
-                    <a href="#contact" className="btn-primary w-full sm:w-auto">Let&apos;s talk <ArrowRight size={15} weight="regular" aria-hidden="true" /></a>
+                    <a href="#contact" className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#f27b58] px-5 text-sm font-semibold text-[#17392f] shadow-[0_8px_20px_rgba(0,0,0,0.16)] transition-transform hover:-translate-y-0.5 active:translate-y-0 sm:w-auto">Let&apos;s talk <ArrowRight size={15} weight="regular" aria-hidden="true" /></a>
                   </MagneticWrap>
-                  <button type="button" onClick={downloadVCard} className="btn-secondary w-full sm:w-auto">
+                  <button type="button" onClick={downloadVCard} className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-white/25 bg-white/[0.06] px-5 text-sm font-medium text-white transition-colors hover:bg-white/10 sm:w-auto">
                     <AddressBook size={15} weight="regular" aria-hidden="true" /> Save contact
                   </button>
                 </div>
-                <div className="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-x-8 gap-y-3 border-t border-line pt-4 w-full max-w-[630px]">
+                <div className="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-x-8 gap-y-3 border-t border-white/15 pt-4 w-full max-w-[630px]">
                   {[["01", "Production support"], ["02", "Order management"], ["03", "Backend engineering"]].map(([number, label]) => (
                     <div key={number} className="flex items-center gap-2.5">
-                      <span className="font-mono text-[11px] text-accent">{number}</span>
-                      <span className="text-xs sm:text-sm text-txt-secondary">{label}</span>
+                      <span className="font-mono text-[11px] text-[#f27b58]">{number}</span>
+                      <span className="text-xs sm:text-sm text-white/75">{label}</span>
                     </div>
                   ))}
                 </div>
@@ -84,7 +87,7 @@ export function PortfolioShell() {
                 initial={prefersReducedMotion ? false : { opacity: 0, y: 14, rotate: 1.5 }}
                 animate={{ opacity: 1, y: 0, rotate: 0 }}
                 transition={{ duration: 0.55, delay: 0.12, ease: BASE_EASE }}
-                className="lg:col-span-4 relative overflow-hidden rounded-[1.75rem] bg-[#17392f] text-[#f7f4eb] p-6 sm:p-8 min-h-[330px] shadow-[0_24px_60px_rgba(23,44,38,0.18)]"
+                className="lg:col-span-4 relative overflow-hidden rounded-[1.75rem] bg-[#285245] text-[#f7f4eb] p-6 sm:p-8 min-h-[330px] shadow-[0_24px_60px_rgba(0,0,0,0.18)]"
                 aria-label="Order management systems overview"
               >
                 <div className="absolute -right-16 -top-16 h-48 w-48 rounded-full border border-white/10" aria-hidden="true" />
@@ -112,9 +115,9 @@ export function PortfolioShell() {
               transition={{ duration: 0.56, delay: 0.18, ease: BASE_EASE }}
               className="mt-16 sm:mt-24"
             >
-              <div className="mb-4 flex items-end justify-between gap-4">
-                <div><p className="meta-mono mb-1">A closer look</p><h2 className="text-lg sm:text-xl font-medium tracking-tight text-txt-primary">Inside an order lifecycle</h2></div>
-                <a href="#work" className="hidden sm:inline-flex items-center gap-1.5 text-sm text-accent hover:underline">Explore selected work <ArrowRight size={14} aria-hidden="true" /></a>
+                <div className="mb-4 flex items-end justify-between gap-4">
+                <div><p className="mb-1 font-mono text-[10px] uppercase tracking-[0.18em] text-white/50">A closer look</p><h2 className="text-lg sm:text-xl font-medium tracking-tight text-white">Inside an order lifecycle</h2></div>
+                <a href="#work" className="hidden sm:inline-flex items-center gap-1.5 text-sm text-[#f27b58] hover:underline">Explore selected work <ArrowRight size={14} aria-hidden="true" /></a>
               </div>
               <OrderTraceStudio externalTriggerCount={demoTriggerCount} />
             </motion.div>

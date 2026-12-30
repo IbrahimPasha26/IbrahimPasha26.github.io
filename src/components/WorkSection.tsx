@@ -281,76 +281,56 @@ export function WorkSection({ selectedProject, onSelectProject }: WorkSectionPro
           </div>
         </RevealSection>
 
-        <RevealSection className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-          {visibleProjects.map((project, idx) => {
-            const spanClass =
-              visibleProjects.length === 1
-                ? "lg:col-span-12"
-                : idx === 0
-                ? "lg:col-span-12"
-                : idx === 3 && visibleProjects.length === 4
-                ? "lg:col-span-7"
-                : "lg:col-span-5";
+        <RevealSection className="border-t-2 border-txt-primary">
+          {visibleProjects.map((project, idx) => (
+            <article
+              key={project.id}
+              onClick={() => onSelectProject(project)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  onSelectProject(project);
+                }
+              }}
+              className="group grid cursor-pointer grid-cols-1 gap-5 border-b border-line py-7 text-left transition-colors duration-200 hover:bg-white/55 focus-visible:outline-accent-soft sm:py-9 lg:grid-cols-12 lg:gap-8 lg:py-10"
+            >
+              <div className="flex items-start justify-between gap-3 lg:col-span-2 lg:flex-col lg:justify-start">
+                <span className="font-mono text-xs text-accent tabular-nums">0{idx + 1}</span>
+                <span className="meta-mono text-right lg:text-left">{project.organization}</span>
+              </div>
 
-            return (
-              <article
-                key={project.id}
-                onClick={() => onSelectProject(project)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    onSelectProject(project);
-                  }
-                }}
-                className={`group cursor-pointer text-left bento-card p-6 sm:p-8 flex flex-col justify-between gap-8 focus-visible:outline-accent-soft ${idx === 0 ? "min-h-[390px]" : "min-h-[330px]"} ${spanClass}`}
-              >
-                <div className="flex flex-col gap-5">
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="flex items-center gap-2 meta-mono min-w-0">
-                      <span>0{idx + 1}</span>
-                      <span>·</span>
-                      <span className="truncate">{project.organization}</span>
-                    </div>
-                    <ArrowUpRight
-                      size={18}
-                      weight="regular"
-                      className="text-txt-muted transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-txt-primary shrink-0"
-                      aria-hidden="true"
-                    />
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl sm:text-[22px] font-medium tracking-[-0.02em] text-txt-primary">
-                      {project.title}
-                    </h3>
-                    <p className="text-sm leading-6 text-txt-secondary mt-1.5 max-w-[54ch]">
-                      {project.subtitle}
-                    </p>
-                  </div>
-
-                  <ProjectPreviewVisual id={project.id} />
+              <div className="flex flex-col items-start gap-4 lg:col-span-5">
+                <div>
+                  <h3 className="font-serif text-2xl font-medium leading-tight tracking-[-0.035em] text-txt-primary sm:text-[30px]">
+                    {project.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-6 text-txt-secondary max-w-[48ch]">{project.subtitle}</p>
+                  <p className="mt-3 text-sm leading-6 text-txt-muted max-w-[52ch]">{project.summary}</p>
                 </div>
-
-                <div className="pt-4 border-t border-line flex flex-wrap items-end justify-between gap-3">
-                  <div className="flex flex-wrap gap-1.5">
-                    {project.stack.slice(0, 3).map((tech) => (
-                      <span key={tech} className="tag-base">
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                  <div className="text-right shrink-0">
-                    <div className="text-sm sm:text-base font-medium text-txt-primary tabular-nums">
-                      {project.metricValue}
-                    </div>
-                    <div className="meta-mono text-[11px]">{project.metricLabel}</div>
-                  </div>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-[10px] uppercase tracking-[0.08em] text-txt-muted">
+                  {project.stack.slice(0, 4).map((tech, techIdx) => (
+                    <span key={tech} className="inline-flex items-center gap-3">
+                      {techIdx > 0 && <span className="h-1 w-1 rounded-full bg-accent/60" aria-hidden="true" />}
+                      {tech}
+                    </span>
+                  ))}
                 </div>
-              </article>
-            );
-          })}
+                <span className="mt-1 inline-flex items-center gap-1.5 text-sm font-medium text-accent">
+                  Read case study <ArrowUpRight size={15} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+                </span>
+              </div>
+
+              <div className="flex flex-col gap-3 lg:col-span-5">
+                <div className="flex items-baseline justify-between gap-3">
+                  <span className="meta-mono">{project.metricLabel}</span>
+                  <span className="font-mono text-xs font-medium text-txt-primary">{project.metricValue}</span>
+                </div>
+                <ProjectPreviewVisual id={project.id} />
+              </div>
+            </article>
+          ))}
         </RevealSection>
       </div>
 

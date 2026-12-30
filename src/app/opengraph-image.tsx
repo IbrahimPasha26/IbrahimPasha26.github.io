@@ -50,7 +50,7 @@ export default async function OgImage() {
               color: "#172c26",
             }}
           >
-            Keeping the world&apos;s orders moving.
+            Orders don&apos;t move themselves.
           </div>
           <div style={{ fontSize: "26px", color: "#53635c" }}>
             Java · Spring Boot · SQL · IBM Sterling OMS

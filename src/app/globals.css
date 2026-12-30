@@ -59,7 +59,7 @@
 @layer components {
   /* Fine drafting grid for a quiet editorial hero. */
   .architect-grid {
-    background-image: radial-gradient(rgba(23, 44, 38, 0.13) 1px, transparent 1px);
+    background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
     background-size: 28px 28px;
     -webkit-mask-image: radial-gradient(ellipse 78% 68% at 22% 0%, #000 5%, transparent 100%);
     mask-image: radial-gradient(ellipse 78% 68% at 22% 0%, #000 5%, transparent 100%);
