@@ -4,20 +4,20 @@
 
 @layer base {
   html {
-    color-scheme: dark;
-    background-color: #09090b;
-    color: #fafafa;
+    color-scheme: light;
+    background-color: #f5f4ef;
+    color: #172c26;
     scroll-behavior: smooth;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    scrollbar-color: #27272e #09090b;
+    scrollbar-color: #c4c8bd #f5f4ef;
     scrollbar-width: thin;
   }
 
   body {
-    background-color: #09090b;
-    color: #a1a1aa;
+    background-color: #f5f4ef;
+    color: #53635c;
     overflow-x: clip;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
@@ -28,16 +28,16 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: #09090b;
+    background: #f5f4ef;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #27272e;
+    background: #c4c8bd;
     border-radius: 4px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #3a3a45;
+    background: #87958a;
   }
 
   em,
@@ -46,30 +46,30 @@
   }
 
   ::selection {
-    background-color: rgba(96, 165, 250, 0.28);
-    color: #fafafa;
+    background-color: rgba(20, 119, 91, 0.2);
+    color: #172c26;
   }
 
   :focus-visible {
-    outline: 2px solid #60a5fa;
+    outline: 2px solid #14775b;
     outline-offset: 2px;
   }
 }
 
 @layer components {
-  /* Whisper-quiet architectural surface grid for hero depth only */
+  /* Fine drafting grid for a quiet editorial hero. */
   .architect-grid {
-    background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
-    background-size: 24px 24px;
-    -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 0%, #000 35%, transparent 100%);
-    mask-image: radial-gradient(ellipse 75% 65% at 50% 0%, #000 35%, transparent 100%);
+    background-image: radial-gradient(rgba(23, 44, 38, 0.12) 1px, transparent 1px);
+    background-size: 26px 26px;
+    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 15%, transparent 100%);
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 15%, transparent 100%);
   }
 
   /* Precision display typography */
   .hero-display {
-    @apply font-sans text-[38px] sm:text-5xl lg:text-[64px] font-semibold tracking-[-0.04em] text-balance;
-    line-height: 1.04;
-    background-image: linear-gradient(180deg, #ffffff 0%, #d4d4d8 68%, #9898a3 100%);
+    @apply font-sans text-[42px] sm:text-6xl lg:text-[76px] font-semibold tracking-[-0.055em] text-balance;
+    line-height: 0.99;
+    background-image: linear-gradient(112deg, #172c26 8%, #345c4b 62%, #14775b 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -90,23 +90,23 @@
 
   /* Tactile Linear-style buttons */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-txt-primary px-5 h-11 text-sm font-medium text-base-deep transition-[background-color,transform] duration-150 ease-base hover:bg-white active:scale-[0.98] disabled:opacity-40 disabled:pointer-events-none;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 1px 2px rgba(0, 0, 0, 0.4);
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-txt-primary px-5 h-11 text-sm font-medium text-base-surface transition-[background-color,transform] duration-150 ease-base hover:brightness-110 active:scale-[0.98] disabled:opacity-40 disabled:pointer-events-none;
+    box-shadow: 0 5px 14px rgba(23, 44, 38, 0.13), inset 0 1px 0 rgba(255, 255, 255, 0.55);
   }
 
   .btn-secondary {
     @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line-strong bg-base-card px-5 h-11 text-sm font-medium text-txt-primary transition-[background-color,border-color,transform] duration-150 ease-base hover:bg-base-raised hover:border-line-bright active:scale-[0.98] disabled:opacity-40 disabled:pointer-events-none;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
   }
 
   .btn-primary-sm {
-    @apply inline-flex items-center justify-center gap-1.5 rounded-md bg-txt-primary px-3.5 h-8 text-xs font-medium text-base-deep transition-[background-color,transform] duration-150 ease-base hover:bg-white active:scale-[0.98] disabled:opacity-40 disabled:pointer-events-none;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md bg-txt-primary px-3.5 h-8 text-xs font-medium text-base-surface transition-[background-color,transform] duration-150 ease-base hover:brightness-110 active:scale-[0.98] disabled:opacity-40 disabled:pointer-events-none;
+    box-shadow: 0 3px 8px rgba(23, 44, 38, 0.12);
   }
 
   .btn-secondary-sm {
     @apply inline-flex items-center justify-center gap-1.5 rounded-md border border-line-strong bg-base-card px-3 h-8 text-xs font-medium text-txt-primary transition-[background-color,border-color,transform] duration-150 ease-base hover:bg-base-raised hover:border-line-bright active:scale-[0.98] disabled:opacity-40 disabled:pointer-events-none;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
   }
 
   .field-base {
@@ -120,19 +120,21 @@
   /* Crisp framed surfaces with whisper-subtle 1px top specular highlight */
   .bento-card {
     @apply relative rounded-2xl border border-line bg-base-card overflow-hidden transition-[border-color,background-color] duration-200 ease-base;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    box-shadow: 0 8px 28px rgba(23, 44, 38, 0.035), inset 0 1px 0 rgba(255, 255, 255, 0.9);
   }
 
   .bento-card:hover {
-    border-color: rgba(255, 255, 255, 0.16);
+    border-color: rgba(20, 119, 91, 0.32);
+    box-shadow: 0 14px 36px rgba(23, 44, 38, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    transform: translateY(-2px);
   }
 
   .studio-frame {
     @apply relative rounded-2xl border border-line-strong bg-base-surface overflow-hidden;
     box-shadow:
-      0 32px 96px rgba(0, 0, 0, 0.72),
-      0 0 0 1px rgba(255, 255, 255, 0.03),
-      inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      0 24px 72px rgba(23, 44, 38, 0.13),
+      0 0 0 1px rgba(23, 44, 38, 0.03),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
   }
 
   .studio-top-sheen {
@@ -141,7 +143,7 @@
     left: 12%;
     right: 12%;
     height: 1px;
-    background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.28) 50%, transparent 100%);
+    background: linear-gradient(90deg, transparent 0%, rgba(20, 119, 91, 0.25) 50%, transparent 100%);
     pointer-events: none;
   }
 

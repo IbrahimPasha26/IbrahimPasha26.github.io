@@ -150,9 +150,9 @@ export function OrderTraceStudio({ externalTriggerCount = 0 }: OrderTraceStudioP
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-base-deep/90 px-4 sm:px-5 min-h-[44px] py-2.5">
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="hidden sm:flex items-center gap-1.5" aria-hidden="true">
-            <span className="h-2.5 w-2.5 rounded-full bg-white/[0.09]" />
-            <span className="h-2.5 w-2.5 rounded-full bg-white/[0.09]" />
-            <span className="h-2.5 w-2.5 rounded-full bg-white/[0.09]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-sem-err/70" />
+            <span className="h-2.5 w-2.5 rounded-full bg-sem-warn/70" />
+            <span className="h-2.5 w-2.5 rounded-full bg-sem-ok/70" />
           </div>
           <span className="font-mono text-xs text-txt-primary truncate">
             HPI Galaxy · Order Trace

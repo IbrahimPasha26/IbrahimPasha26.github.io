@@ -125,7 +125,7 @@ function QueryCompareMiniWidget() {
             {isFast ? "1 query · 14ms" : "41 queries · 186ms"}
           </span>
         </div>
-        <div className="h-2 w-full rounded-full bg-white/[0.05] overflow-hidden">
+        <div className="h-2 w-full rounded-full bg-txt-primary/10 overflow-hidden">
           <div
             className={`h-full rounded-full transition-[transform,background-color] duration-300 ease-base origin-left ${
               isFast ? "bg-sem-ok" : "bg-sem-warn"
@@ -182,7 +182,7 @@ function ProjectPreviewVisual({ id }: { id: string }) {
           ].map((row) => (
             <div key={row.label} className="flex items-center gap-3">
               <span className="w-14 text-txt-secondary">{row.label}</span>
-              <div className="flex-1 h-1.5 rounded-full bg-white/[0.06] overflow-hidden">
+              <div className="flex-1 h-1.5 rounded-full bg-txt-primary/10 overflow-hidden">
                 <div
                   className="h-full rounded-full bg-accent-soft/80"
                   style={{ width: row.pct }}

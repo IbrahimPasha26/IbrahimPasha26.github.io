@@ -39,9 +39,9 @@ export function PortfolioShell() {
       <Navbar onOpenCommand={() => setCommandOpen(true)} />
 
       <main id="main-content">
-        {/* Precision Linear-caliber Centered Hero + Studio Frame */}
+        {/* Editorial introduction with a live systems case study */}
         <section className="relative overflow-x-clip pt-24 sm:pt-32 pb-16 sm:pb-24 px-4 sm:px-6 bg-base">
-          {/* Whisper-subtle dot-matrix architectural depth fading into #09090B */}
+          {/* Fine drafting grid adds depth without competing with the introduction. */}
           <div
             className="architect-grid pointer-events-none absolute inset-x-0 top-0 h-[560px]"
             aria-hidden="true"
@@ -52,21 +52,23 @@ export function PortfolioShell() {
               initial={prefersReducedMotion ? false : { opacity: 0.96, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.48, ease: BASE_EASE }}
-              className="mx-auto max-w-[760px] flex flex-col items-start sm:items-center sm:text-center gap-5 sm:gap-6"
+              className="max-w-[920px] flex flex-col items-start gap-5 sm:gap-6"
             >
-              {/* Crisp single-line availability eyebrow pill */}
-              <div className="inline-flex items-center gap-2 rounded-full border border-line-strong bg-base-card px-3 py-1 font-mono text-[11px] sm:text-xs text-txt-secondary tabular-nums max-w-full">
-                <span className="h-1.5 w-1.5 rounded-full bg-sem-ok shrink-0" aria-hidden="true" />
+              <div className="inline-flex items-center gap-2.5 font-mono text-[11px] sm:text-xs text-txt-secondary tabular-nums max-w-full">
+                <span className="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
+                  <span className="absolute inline-flex h-full w-full rounded-full bg-sem-ok/30 animate-ping" />
+                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-sem-ok" />
+                </span>
                 <span className="sm:hidden truncate">Software Engineer · {PROFILE.company}</span>
                 <span className="hidden sm:inline">{PROFILE.role} at {PROFILE.company} · Bengaluru</span>
               </div>
 
               <h1 className="hero-display">
-                Backend systems built to stay calm under load
+                I build backend systems that stay calm under pressure.
               </h1>
 
-              <p className="text-[15px] sm:text-lg leading-6 sm:leading-7 text-txt-secondary max-w-[560px] text-pretty">
-                Java, Spring Boot, SQL, and daily IBM Sterling OMS production operations across US business hours.
+              <p className="text-base sm:text-lg leading-7 sm:leading-8 text-txt-secondary max-w-[620px] text-pretty">
+                Java, Spring Boot, SQL, and hands-on IBM Sterling OMS operations. I help complex order journeys keep moving, especially when production gets noisy.
               </p>
 
               <div className="w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-1">
@@ -85,6 +87,18 @@ export function PortfolioShell() {
                   Save contact
                 </button>
               </div>
+              <div className="mt-5 grid grid-cols-2 sm:grid-cols-3 gap-x-8 gap-y-4 border-t border-line pt-5 w-full max-w-[650px]">
+                {[
+                  ["01", "Production support"],
+                  ["02", "Order management"],
+                  ["03", "Backend engineering"],
+                ].map(([number, label]) => (
+                  <div key={number} className="flex items-center gap-2.5">
+                    <span className="font-mono text-[11px] text-accent">{number}</span>
+                    <span className="text-xs sm:text-sm text-txt-secondary">{label}</span>
+                  </div>
+                ))}
+              </div>
             </motion.div>
 
             {/* Hero Centerpiece: Real interactive Order Trace Studio */}
@@ -92,7 +106,7 @@ export function PortfolioShell() {
               initial={prefersReducedMotion ? false : { opacity: 0.96, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.56, delay: 0.08, ease: BASE_EASE }}
-              className="mt-10 sm:mt-14"
+              className="mt-12 sm:mt-16"
             >
               <OrderTraceStudio externalTriggerCount={demoTriggerCount} />
             </motion.div>

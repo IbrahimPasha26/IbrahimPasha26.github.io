@@ -13,35 +13,35 @@ const config: Config = {
         mono: ["var(--font-geist-mono)", "Geist Mono", "ui-monospace", "monospace"],
       },
       colors: {
-        // Matte Obsidian Carbon (Linear / Vercel / Raycast precision ramp)
+        // Warm editorial paper with deep evergreen ink.
         base: {
-          deep: "#060608",
-          DEFAULT: "#09090B",
-          surface: "#0E0E11",
-          card: "#121216",
-          raised: "#19191E",
-          elevated: "#212128",
+          deep: "#eae9e1",
+          DEFAULT: "#f5f4ef",
+          surface: "#fbfaf6",
+          card: "#ffffff",
+          raised: "#eeede6",
+          elevated: "#e4e3da",
         },
         txt: {
-          primary: "#FAFAFA",
-          secondary: "#A1A1AA",
-          muted: "#787882",
+          primary: "#172c26",
+          secondary: "#53635c",
+          muted: "#77837c",
         },
         line: {
-          DEFAULT: "rgba(255, 255, 255, 0.08)",
-          strong: "rgba(255, 255, 255, 0.14)",
-          bright: "rgba(255, 255, 255, 0.24)",
+          DEFAULT: "rgba(23, 44, 38, 0.09)",
+          strong: "rgba(23, 44, 38, 0.16)",
+          bright: "rgba(23, 44, 38, 0.28)",
         },
-        // Single precision accent (electric sapphire) + crisp semantic tones
+        // Evergreen accent with legible, muted status colors.
         accent: {
-          DEFAULT: "#3B82F6",
-          soft: "#60A5FA",
-          muted: "rgba(59, 130, 246, 0.14)",
+          DEFAULT: "#14775b",
+          soft: "#14775b",
+          muted: "rgba(20, 119, 91, 0.12)",
         },
         sem: {
-          ok: "#34D399",
-          warn: "#FBBF24",
-          err: "#F87171",
+          ok: "#16805D",
+          warn: "#9A6700",
+          err: "#BA443D",
         },
       },
       maxWidth: {

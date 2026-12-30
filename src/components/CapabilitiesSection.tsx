@@ -250,12 +250,12 @@ export function CapabilitiesSection() {
                       className="flex flex-col gap-2.5"
                     >
                       <div className="flex items-center justify-between gap-4">
-                        <div className="h-3 w-40 rounded bg-white/[0.08]" />
-                        <div className="h-3 w-16 rounded bg-white/[0.05]" />
+                        <div className="h-3 w-40 rounded bg-txt-primary/10" />
+                        <div className="h-3 w-16 rounded bg-txt-primary/10" />
                       </div>
-                      <div className="h-3 w-full max-w-[340px] rounded bg-white/[0.06]" />
-                      <div className="h-3 w-full max-w-[280px] rounded bg-white/[0.05]" />
-                      <div className="h-3 w-full max-w-[240px] rounded bg-white/[0.04]" />
+                      <div className="h-3 w-full max-w-[340px] rounded bg-txt-primary/10" />
+                      <div className="h-3 w-full max-w-[280px] rounded bg-txt-primary/10" />
+                      <div className="h-3 w-full max-w-[240px] rounded bg-txt-primary/10" />
                     </motion.div>
                   ) : runState === "done" ? (
                     <motion.div
