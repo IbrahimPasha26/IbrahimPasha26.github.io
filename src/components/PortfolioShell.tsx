@@ -40,7 +40,7 @@ export function PortfolioShell() {
 
       <main id="main-content">
         {/* Editorial introduction with a live systems case study */}
-        <section className="relative overflow-x-clip pt-28 sm:pt-36 pb-16 sm:pb-24 px-4 sm:px-6 bg-[#17392f] text-[#f7f4eb]">
+        <section className="relative overflow-x-clip pt-28 sm:pt-36 pb-16 sm:pb-24 px-4 sm:px-6 bg-[#111a30] text-[#f4f6fb]">
           {/* A quiet technical grid sits behind the main statement. */}
           <div
             className="architect-grid pointer-events-none absolute inset-x-0 top-0 h-[560px]"
@@ -56,19 +56,19 @@ export function PortfolioShell() {
                 className="lg:col-span-8 flex flex-col items-start gap-5 sm:gap-6"
               >
                 <div className="inline-flex items-center gap-2.5 font-mono text-[11px] sm:text-xs text-white/70 tabular-nums">
-                  <span className="h-2 w-2 rounded-full bg-[#f27b58]" aria-hidden="true" />
+                  <span className="h-2 w-2 rounded-full bg-[#a9bcff]" aria-hidden="true" />
                   {PROFILE.role} / {PROFILE.company} / Bengaluru
                 </div>
-                <h1 className="hero-display max-w-[850px] text-[#f7f4eb]">
+                <h1 className="hero-display max-w-[850px] text-[#f4f6fb]">
                   <span className="block">Orders don&apos;t</span>
-                  <span className="block italic text-[#f27b58]">move themselves.</span>
+                  <span className="block italic text-[#a9bcff]">move themselves.</span>
                 </h1>
                 <p className="text-base sm:text-lg leading-7 sm:leading-8 text-white/75 max-w-[600px] text-pretty">
                   I&apos;m Ibrahim, a backend engineer working where Java, enterprise commerce, and production systems meet. I trace the fault, align the teams, and get the order moving again.
                 </p>
                 <div className="w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-1">
                   <MagneticWrap maxOffset={3} className="w-full sm:w-auto">
-                    <a href="#contact" className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#f27b58] px-5 text-sm font-semibold text-[#17392f] shadow-[0_8px_20px_rgba(0,0,0,0.16)] transition-transform hover:-translate-y-0.5 active:translate-y-0 sm:w-auto">Let&apos;s talk <ArrowRight size={15} weight="regular" aria-hidden="true" /></a>
+                    <a href="#contact" className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#a9bcff] px-5 text-sm font-semibold text-[#111a30] shadow-[0_8px_20px_rgba(0,0,0,0.16)] transition-transform hover:-translate-y-0.5 active:translate-y-0 sm:w-auto">Let&apos;s talk <ArrowRight size={15} weight="regular" aria-hidden="true" /></a>
                   </MagneticWrap>
                   <button type="button" onClick={downloadVCard} className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-white/25 bg-white/[0.06] px-5 text-sm font-medium text-white transition-colors hover:bg-white/10 sm:w-auto">
                     <AddressBook size={15} weight="regular" aria-hidden="true" /> Save contact
@@ -77,7 +77,7 @@ export function PortfolioShell() {
                 <div className="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-x-8 gap-y-3 border-t border-white/15 pt-4 w-full max-w-[630px]">
                   {[["01", "Production support"], ["02", "Order management"], ["03", "Backend engineering"]].map(([number, label]) => (
                     <div key={number} className="flex items-center gap-2.5">
-                      <span className="font-mono text-[11px] text-[#f27b58]">{number}</span>
+                      <span className="font-mono text-[11px] text-[#a9bcff]">{number}</span>
                       <span className="text-xs sm:text-sm text-white/75">{label}</span>
                     </div>
                   ))}
@@ -87,7 +87,7 @@ export function PortfolioShell() {
                 initial={prefersReducedMotion ? false : { opacity: 0, y: 14, rotate: 1.5 }}
                 animate={{ opacity: 1, y: 0, rotate: 0 }}
                 transition={{ duration: 0.55, delay: 0.12, ease: BASE_EASE }}
-                className="lg:col-span-4 relative overflow-hidden rounded-[1.75rem] bg-[#285245] text-[#f7f4eb] p-6 sm:p-8 min-h-[330px] shadow-[0_24px_60px_rgba(0,0,0,0.18)]"
+                className="lg:col-span-4 relative overflow-hidden rounded-[1.75rem] bg-[#1c2a46] text-[#f4f6fb] p-6 sm:p-8 min-h-[330px] shadow-[0_24px_60px_rgba(0,0,0,0.18)]"
                 aria-label="Order management systems overview"
               >
                 <div className="absolute -right-16 -top-16 h-48 w-48 rounded-full border border-white/10" aria-hidden="true" />
@@ -97,14 +97,14 @@ export function PortfolioShell() {
                   <div className="relative flex flex-col gap-3.5 pl-5 before:absolute before:bottom-5 before:left-[7px] before:top-5 before:w-px before:bg-white/20">
                     {["Storefront", "IBM Sterling OMS", "SAP + fulfillment"].map((node, index) => (
                       <div key={node} className="relative flex items-center gap-3">
-                        <span className={`absolute -left-5 h-3.5 w-3.5 rounded-full border-2 ${index === 1 ? "border-[#f27b58] bg-[#f27b58] shadow-[0_0_16px_rgba(242,123,88,0.6)]" : "border-white/50 bg-[#17392f]"}`} aria-hidden="true" />
+                        <span className={`absolute -left-5 h-3.5 w-3.5 rounded-full border-2 ${index === 1 ? "border-[#a9bcff] bg-[#a9bcff] shadow-[0_0_16px_rgba(169,188,255,0.6)]" : "border-white/50 bg-[#111a30]"}`} aria-hidden="true" />
                         <span className={`text-sm ${index === 1 ? "font-medium text-white" : "text-white/65"}`}>{node}</span>
                       </div>
                     ))}
                   </div>
                   <div className="flex items-end justify-between border-t border-white/15 pt-4">
                     <div><p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/50">Focus</p><p className="mt-1 text-sm">Reliability in motion</p></div>
-                    <ArrowUpRight size={40} weight="light" className="text-[#f27b58]" aria-hidden="true" />
+                    <ArrowUpRight size={40} weight="light" className="text-[#a9bcff]" aria-hidden="true" />
                   </div>
                 </div>
               </motion.aside>
@@ -117,7 +117,7 @@ export function PortfolioShell() {
             >
                 <div className="mb-4 flex items-end justify-between gap-4">
                 <div><p className="mb-1 font-mono text-[10px] uppercase tracking-[0.18em] text-white/50">A closer look</p><h2 className="text-lg sm:text-xl font-medium tracking-tight text-white">Inside an order lifecycle</h2></div>
-                <a href="#work" className="hidden sm:inline-flex items-center gap-1.5 text-sm text-[#f27b58] hover:underline">Explore selected work <ArrowRight size={14} aria-hidden="true" /></a>
+                <a href="#work" className="hidden sm:inline-flex items-center gap-1.5 text-sm text-[#a9bcff] hover:underline">Explore selected work <ArrowRight size={14} aria-hidden="true" /></a>
               </div>
               <OrderTraceStudio externalTriggerCount={demoTriggerCount} />
             </motion.div>

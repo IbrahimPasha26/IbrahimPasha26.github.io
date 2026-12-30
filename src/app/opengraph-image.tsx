@@ -15,10 +15,10 @@ export default async function OgImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#f5f4ef",
+          backgroundColor: "#f6f7fb",
           padding: "72px",
-          color: "#172c26",
-          border: "1px solid rgba(23,44,38,0.12)",
+          color: "#101828",
+          border: "1px solid rgba(16,24,40,0.12)",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
@@ -28,14 +28,14 @@ export default async function OgImage() {
                 width: "12px",
                 height: "12px",
                 borderRadius: "9999px",
-                backgroundColor: "#d85d3f",
+                backgroundColor: "#385be8",
               }}
             />
-            <div style={{ fontSize: "24px", fontWeight: 500, color: "#172c26" }}>
+            <div style={{ fontSize: "24px", fontWeight: 500, color: "#101828" }}>
               Ibrahim Pasha J
             </div>
           </div>
-          <div style={{ fontSize: "18px", color: "#77837c" }}>
+          <div style={{ fontSize: "18px", color: "#77839a" }}>
             Bengaluru · IST and US hours
           </div>
         </div>
@@ -47,12 +47,12 @@ export default async function OgImage() {
               fontWeight: 600,
               lineHeight: 1.05,
               letterSpacing: "-0.035em",
-              color: "#172c26",
+              color: "#101828",
             }}
           >
             Orders don&apos;t move themselves.
           </div>
-          <div style={{ fontSize: "26px", color: "#53635c" }}>
+          <div style={{ fontSize: "26px", color: "#4b5870" }}>
             Java · Spring Boot · SQL · IBM Sterling OMS
           </div>
         </div>
@@ -62,10 +62,10 @@ export default async function OgImage() {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderTop: "1px solid rgba(23,44,38,0.12)",
+            borderTop: "1px solid rgba(16,24,40,0.12)",
             paddingTop: "24px",
             fontSize: "20px",
-            color: "#77837c",
+            color: "#77839a",
           }}
         >
           <div>Software Engineer Analyst at Capgemini</div>

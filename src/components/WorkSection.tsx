@@ -236,7 +236,7 @@ export function WorkSection({ selectedProject, onSelectProject }: WorkSectionPro
   };
 
   return (
-    <section id="work" className="scroll-mt-20 py-24 sm:py-32 px-4 sm:px-6 border-y border-line bg-[#eeece3]">
+    <section id="work" className="scroll-mt-20 py-24 sm:py-32 px-4 sm:px-6 border-y border-line bg-[#edf0f6]">
       <div className="mx-auto max-w-site">
         <RevealSection className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12">
           <div className="max-w-prose">

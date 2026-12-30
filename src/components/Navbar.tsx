@@ -96,7 +96,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
             className="flex items-center gap-2.5 text-sm font-medium tracking-[-0.015em] text-txt-primary transition-opacity duration-150 hover:opacity-80 shrink-0"
           >
             <span
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-[#17392f] font-serif text-sm font-medium text-[#f7f4eb]"
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-[#111a30] font-serif text-sm font-medium text-[#f4f6fb]"
               aria-hidden="true"
             >
               I

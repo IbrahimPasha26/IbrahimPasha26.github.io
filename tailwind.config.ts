@@ -15,28 +15,28 @@ const config: Config = {
       colors: {
         // Warm editorial paper with deep evergreen ink.
         base: {
-          deep: "#eae9e1",
-          DEFAULT: "#f5f4ef",
-          surface: "#fbfaf6",
+          deep: "#e9edf4",
+          DEFAULT: "#f6f7fb",
+          surface: "#ffffff",
           card: "#ffffff",
-          raised: "#eeede6",
-          elevated: "#e4e3da",
+          raised: "#edf0f6",
+          elevated: "#dfe5ef",
         },
         txt: {
-          primary: "#172c26",
-          secondary: "#53635c",
-          muted: "#77837c",
+          primary: "#101828",
+          secondary: "#4b5870",
+          muted: "#77839a",
         },
         line: {
-          DEFAULT: "rgba(23, 44, 38, 0.09)",
-          strong: "rgba(23, 44, 38, 0.16)",
-          bright: "rgba(23, 44, 38, 0.28)",
+          DEFAULT: "rgba(16, 24, 40, 0.10)",
+          strong: "rgba(16, 24, 40, 0.16)",
+          bright: "rgba(16, 24, 40, 0.28)",
         },
-        // Evergreen accent with legible, muted status colors.
+        // Cobalt signal accent with legible status colors.
         accent: {
-          DEFAULT: "#d85d3f",
-          soft: "#c84f32",
-          muted: "rgba(216, 93, 63, 0.12)",
+          DEFAULT: "#385be8",
+          soft: "#2e4ac4",
+          muted: "rgba(56, 91, 232, 0.12)",
         },
         sem: {
           ok: "#16805D",
